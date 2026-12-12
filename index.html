@@ -4,9 +4,8 @@
 <title>Hyundai Quick Quote</title>
 <meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items and a simple EMI. Looks like a colour-banded quotation sheet.">
 <style>
-:root{--bg:#fff;--fg:#111;--mut:#666;--card:#f3f4f6;--line:#d5d8de;--navy:#1f3864;--inp:#fff2cc;--inpfg:#0000ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#eceef2;--mut:#9aa0aa;--card:#23262c;--line:#3a3e46;--navy:#3a5a9a}}
-:root[data-theme="dark"]{--bg:#15171b;--fg:#eceef2;--mut:#9aa0aa;--card:#23262c;--line:#3a3e46;--navy:#3a5a9a}
+:root{--bg:#f5f7fa;--fg:#14202e;--mut:#6b7785;--card:#fff;--line:#e3e8ee;--navy:#002c5f;--inp:#fff;--inpfg:#002c5f;--rowa:#e8f1fb;--tot:#d4e4f7;--rowb:#eff2f6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0f141b;--fg:#e8eef5;--mut:#93a0b0;--card:#1a222d;--line:#2b3644;--navy:#4d86e8;--inp:#1f2a38;--inpfg:#9cc2ff;--rowa:#1d3050;--tot:#27406a;--rowb:#222d3b;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 Arial,Helvetica,sans-serif}
@@ -40,11 +39,46 @@ button{font:inherit;cursor:pointer}
 .it{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 10px;margin:4px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 .it span:last-child{white-space:nowrap;font-weight:700}.it small{display:block;color:var(--mut)}
 .none{color:var(--mut);padding:20px 4px}
-@media print{.pick,.sec,.cp,.avail,.sub,h1,#ov{display:none!important}body{background:#fff;color:#000}.r{-webkit-print-color-adjust:exact;print-color-adjust:exact}.r input,.r select{border:0;background:none;color:#000;-webkit-appearance:none;appearance:none}}.lnk{display:block;text-align:center;text-decoration:none;color:var(--fg);line-height:1.2}textarea{width:100%;font:13px/1.4 Arial,sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px}@media print{body.rpt main>*:not(#reportBox){display:none!important}body.rpt #ov{display:none!important}body.rpt #reportBox{display:block!important;border:0!important}}</style></head><body><main>
-<h1>Hyundai Quick Quote</h1><div style="display:flex;justify-content:flex-end;margin-bottom:6px"><select id="lang" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><div class="sub" id="rdy">Loading… if this line does not change, open this file in Chrome or Safari</div><div id="err" class="avail" style="color:#c00"></div>
-<div class="sec" style="margin:0 0 12px"><h2>Your details (printed on quote)</h2><div class="f"><div style="grid-column:1/3"><label>Your name / dealer</label><input id="yn" placeholder="e.g. Ravi Motors"></div><div style="grid-column:1/3"><label>Your contact number</label><input id="yc" type="tel" inputmode="tel" placeholder="e.g. 98765 43210"></div></div></div><button class="pick" id="pick">Select variant<small id="cur">Tap to search model or variant</small></button>
-<div id="q"></div><div id="cartBox" class="sec" style="display:none"></div><div class="sec"><h2>Follow-ups due</h2><div id="dueBox"></div></div><div class="sec"><h2>Saved quotes</h2><div id="savedBox"></div></div><div class="sec"><h2>Quote report and dealer summary</h2><div class="f"><div style="grid-column:1/3"><label>Month</label><input id="rm" type="month"></div></div><div class="btn-row"><button class="cp" id="rshow">Show report</button><button class="cp" id="rcopy">Copy report</button></div><button class="cp" id="rprint" style="margin-top:8px">Print report</button></div><div id="reportBox" style="display:none;margin-top:12px;padding:12px;background:#fff;color:#000;border:1px solid #999;border-radius:8px"></div>
+@media print{.pick,.sec,.cp,.avail,.sub,h1,#ov{display:none!important}body{background:#fff;color:#000}.r{-webkit-print-color-adjust:exact;print-color-adjust:exact}.r input,.r select{border:0;background:none;color:#000;-webkit-appearance:none;appearance:none}}.lnk{display:block;text-align:center;text-decoration:none;color:var(--fg);line-height:1.2}textarea{width:100%;font:13px/1.4 Arial,sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px}@media print{body.rpt main>*:not(#reportBox){display:none!important}body.rpt #ov{display:none!important}body.rpt #reportBox{display:block!important;border:0!important}}
+.hdrx{}
+.tgb{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700;font-size:13px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;gap:4px;margin:0 0 12px;padding:4px;background:var(--line);border-radius:12px}
+.tabs button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;font-weight:700;color:var(--mut);font-size:14px}
+.tabs button.on{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+body[data-tab="q"] [data-tab]:not([data-tab="q"]),body[data-tab="s"] [data-tab]:not([data-tab="s"]),body[data-tab="r"] [data-tab]:not([data-tab="r"]){display:none!important}
+main{padding-bottom:130px}
+.sec{border-radius:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.bar .pick{max-width:492px;margin:0 auto;display:block;padding:12px}
+.mg,.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 0}
+.mc,.chip{display:flex;flex-direction:column;justify-content:space-between;min-height:76px;text-align:left;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font-weight:700;font-size:16px}
+.mc small{font-weight:500;color:var(--mut);font-size:12px;margin-top:10px}
+.mc.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(0,44,95,.15)}
+.it{padding:10px 12px;border-radius:12px;margin:6px 0}
+@media print{.bar,.tabs,#mgrid,.tgb{display:none!important}}
+
+.blk{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.blk .r{color:var(--fg);border-bottom:1px solid var(--line)}
+.blk .r:last-child{border-bottom:0}
+.blk .r>div:first-child{border-right:1px solid var(--line);font-weight:600;font-size:13px;letter-spacing:.2px}
+.blk .r.g,.blk .r.o{background:var(--rowa)}
+.blk .r.b{background:var(--card)}
+.blk .r.y{background:var(--tot)}
+.blk .r.gr{background:var(--rowb)}
+.blk .r.dg{background:var(--navy);color:#fff}
+.blk .r input,.blk .r select{border:1px solid var(--line);border-radius:8px}
+body.hasq #mgrid{display:none!important}
+body.hasq main{display:flex;flex-direction:column}
+body.hasq .dsec{order:5}
+body[data-tab="a"] [data-tab]:not([data-tab="a"]){display:none!important}
+#admin select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);margin-bottom:8px}
+#admin h2{margin:14px 0 4px}
+</style></head><body><main>
+<h1>Hyundai Quick Quote</h1><div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px"><button id="theme" class="tgb" type="button">🌙 Dark</button><select id="lang" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><div class="sub" id="rdy">Loading… if this line does not change, open this file in Chrome or Safari</div><div id="err" class="avail" style="color:#c00"></div><nav class="tabs"><button data-t="q" class="on">Quote</button><button data-t="s">Saved</button><button data-t="r">Report</button><button data-t="a" id="admtab" style="display:none">Admin</button></nav><div class="sec" data-tab="a" id="admin"><h2>Admin – only the owner sees this</h2><select id="admP"><option value="0">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select><div id="admBody"></div></div>
+<div class="sec dsec" data-tab="q" style="margin:0 0 12px"><h2>Your details (printed on quote)</h2><div class="f"><div style="grid-column:1/3"><label>Your name / dealer</label><input id="yn"></div><div style="grid-column:1/3"><label>Your contact number</label><input id="yc" type="tel" inputmode="tel"></div></div></div><div id="mgrid" data-tab="q"></div>
+<div id="q" data-tab="q"></div><div id="cartBox" class="sec" data-tab="q" style="display:none"></div><div class="sec" data-tab="s"><h2>Follow-ups due</h2><div id="dueBox"></div></div><div class="sec" data-tab="s"><h2>Saved quotes</h2><div id="savedBox"></div></div><div class="sec" data-tab="r"><h2>Quote report and dealer summary</h2><div class="f"><div style="grid-column:1/3"><label>Month</label><input id="rm" type="month"></div></div><div class="btn-row"><button class="cp" id="rshow">Show report</button><button class="cp" id="rcopy">Copy report</button></div><button class="cp" id="rprint" style="margin-top:8px">Print report</button></div><div id="reportBox" data-tab="r" style="display:none;margin-top:12px;padding:12px;background:#fff;color:#000;border:1px solid #999;border-radius:8px"></div>
 </main>
+<div class="bar" data-tab="q"><button class="pick" id="pick">Select variant<small id="cur">Tap to search model or variant</small></button></div>
 <div id="ov"><div class="top"><input id="s" type="search" placeholder="Search model, e.g. Venue, Creta, diesel" autocomplete="off"><button id="x">Close</button></div><div id="res"></div></div>
 <script>
 window.onerror=(m)=>{const e=document.getElementById('err');if(e)e.textContent='Error: '+m};
@@ -72,9 +106,9 @@ function build(){const v=cur,m=v[0];$('cur').textContent=m+' · '+lab(v)+' · '+
  +'<div class="r o"><div>REGISTATION</div><div><input id="reg" value="GJ05"></div></div>';
  for(const [l,i,c,k] of rows)h+='<div class="r '+c+'"><div>'+l+'</div><div id="v'+i+'"></div></div>';
  h+='<div class="r y"><div>TOTAL ONROAD PRICE</div><div id="tot"></div></div><div class="r gr"><div>CONSUMER OFFER</div><div><input id="off" type="number" inputmode="numeric"></div></div><div class="r gr"><div>ADD DISCOUNT</div><div><input id="dis" type="number" inputmode="numeric"></div></div><div class="r dg"><div>FINAL ONROAD PRICE</div><div id="fin"></div></div></div>'
- +'<div class="sec"><h2>Quote</h2><div class="f" style="margin-bottom:8px"><div style="grid-column:1/3"><label>Salesman name</label><input id="sm" placeholder="e.g. Amit"></div><div style="grid-column:1/3"><label>Call customer on (follow-up date)</label><input id="fu" type="date"></div></div><div class="btn-row"><button class="cp" id="addq">Add to quote list</button><button class="cp pri" id="saveq">Save quote</button></div></div><div class="sec"><h2>PDF header – Yes / No</h2><div class="tg"><span>Hyundai Quick Quote title</span><div class="sw" data-k="ht"><button data-v="1">Yes</button><button data-v="0">No</button></div></div><div class="tg"><span>Monarch Hyundai line</span><div class="sw" data-k="hc"><button data-v="1">Yes</button><button data-v="0">No</button></div></div></div><div class="sec" id="featSec"><h2>Car features</h2><div class="btn-row"><button class="cp" id="feat">Show features</button><button class="cp" id="fshare">Share features</button></div><button class="cp" id="brsend" style="margin-top:8px">Send brochure</button><a class="cp" id="brdl" download style="display:block;text-align:center;text-decoration:none;color:var(--fg);margin-top:8px">Download brochure</a><div class="tg" id="faRow" style="margin-top:8px"><span>Attach features to quote PDF (page 2)</span><div class="sw" data-k="fa"><button data-v="1">Yes</button><button data-v="0">No</button></div></div><div id="featBox"></div></div><div class="sec"><h2>Quote colours</h2><div class="f"><div><label>Box colour</label><input type="color" id="bc" value="#ffffff"></div><div><label>Text colour</label><input type="color" id="tc" value="#000000"></div></div><button class="cp" id="rs" style="margin-top:8px">Reset to default colours</button></div>'+'<div class="sec"><h2>Customer name (for PDF)</h2><div class="f"><div style="grid-column:1/3"><input id="cn" placeholder="Optional"></div></div></div><div class="sec"><h2>Items in the price – Yes / No</h2>'+[['smc','SMC (municipal tax)'],['pp','Paint protection'],['ew','Extended warranty (4th year)'],['sot','SOT 2 year'],['acc','Basic accessories']].map(([k,t])=>'<div class="tg"><span>'+t+'</span><div class="sw" data-k="'+k+'"><button data-v="1">Yes</button><button data-v="0">No</button></div></div>').join('')+'</div>'
+ +'<div class="sec"><h2>Quote</h2><div class="f" style="margin-bottom:8px"><div style="grid-column:1/3"><label>Salesman name</label><input id="sm"></div><div style="grid-column:1/3"><label>Call customer on (follow-up date)</label><input id="fu" type="date"></div></div><div class="btn-row"><button class="cp" id="addq">Add to quote list</button><button class="cp pri" id="saveq">Save quote</button></div></div><div class="sec"><h2>PDF header – Yes / No</h2><div class="tg"><span>Hyundai Quick Quote title</span><div class="sw" data-k="ht"><button data-v="1">Yes</button><button data-v="0">No</button></div></div><div class="tg"><span>Monarch Hyundai line</span><div class="sw" data-k="hc"><button data-v="1">Yes</button><button data-v="0">No</button></div></div></div><div class="sec" id="featSec"><h2>Car features</h2><div class="btn-row"><button class="cp" id="feat">Show features</button><button class="cp" id="fshare">Share features</button></div><button class="cp" id="brsend" style="margin-top:8px">Send brochure</button><a class="cp" id="brdl" download style="display:block;text-align:center;text-decoration:none;color:var(--fg);margin-top:8px">Download brochure</a><div class="tg" id="faRow" style="margin-top:8px"><span>Attach features to quote PDF (page 2)</span><div class="sw" data-k="fa"><button data-v="1">Yes</button><button data-v="0">No</button></div></div><div id="featBox"></div></div><div class="sec"><h2>Quote colours</h2><div class="f"><div><label>Box colour</label><input type="color" id="bc" value="#ffffff"></div><div><label>Text colour</label><input type="color" id="tc" value="#000000"></div></div><button class="cp" id="rs" style="margin-top:8px">Reset to default colours</button></div>'+'<div class="sec"><h2>Customer name (for PDF)</h2><div class="f"><div style="grid-column:1/3"><input id="cn"></div></div></div><div class="sec"><h2>Items in the price – Yes / No</h2>'+[['smc','SMC (municipal tax)'],['pp','Paint protection'],['ew','Extended warranty (4th year)'],['sot','SOT 2 year'],['acc','Basic accessories']].map(([k,t])=>'<div class="tg"><span>'+t+'</span><div class="sw" data-k="'+k+'"><button data-v="1">Yes</button><button data-v="0">No</button></div></div>').join('')+'</div>'
  +'<div class="sec"><h2>EMI</h2><div class="tg" style="border:0;padding-top:0"><span>Show EMI on quote</span><div class="sw" data-k="emi"><button data-v="1">Yes</button><button data-v="0">No</button></div></div><div id="emiBox"><div class="f" style="margin-bottom:8px;font-size:13px"><div class="f"><div><label>Loan amount</label><input id="ln" type="number" inputmode="numeric"></div><div><label>Interest % per year</label><input id="rt" type="number" inputmode="decimal" value="9"></div><div><label>Years</label><input id="yr" type="number" inputmode="decimal" value="5"></div><div><label>Years (2nd option)</label><input id="yr2" type="number" inputmode="decimal" value="3"></div></div><div class="emi"><span>Monthly EMI</span><b id="emi"></b></div><div class="emi"><span>Monthly EMI (2nd option)</span><b id="emi2"></b></div><div class="emi"><span>Down payment needed</span><b id="dp"></b></div></div></div>'
- +'<div class="avail">Colours for this model: '+(cl.join(', ')||'-')+'</div><div class="sec"><h2>Send PDF on WhatsApp</h2><div class="f"><div style="grid-column:1/3"><label>Customer WhatsApp number</label><input id="wn" type="tel" inputmode="tel" placeholder="e.g. 98765 43210"></div></div><button class="cp" id="wa" style="background:#25d366;color:#fff;border-color:#25d366">Share PDF on WhatsApp</button></div><button class="cp" id="sh" style="background:var(--navy);color:#fff">Share quote</button><a class="cp lnk" id="dla">Download PDF</a><a class="cp lnk" id="opa" target="_blank">Open PDF in new tab</a><button class="cp" id="pr">Print / Save as PDF</button><div class="sec"><h2>Quote text – long-press to copy</h2><textarea id="tx" readonly rows="10"></textarea></div><div class="avail" id="st"></div>';
+ +'<div class="avail">Colours for this model: '+(cl.join(', ')||'-')+'</div><div class="sec"><h2>Send PDF on WhatsApp</h2><div class="f"><div style="grid-column:1/3"><label>Customer WhatsApp number</label><input id="wn" type="tel" inputmode="tel"></div></div><button class="cp" id="wa" style="background:#25d366;color:#fff;border-color:#25d366">Share PDF on WhatsApp</button></div><button class="cp" id="sh" style="background:var(--navy);color:#fff">Share quote</button><a class="cp lnk" id="dla">Download PDF</a><a class="cp lnk" id="opa" target="_blank">Open PDF in new tab</a><button class="cp" id="pr">Print / Save as PDF</button><div class="sec"><textarea id="tx" readonly rows="10"></textarea></div><div class="avail" id="st"></div>';
  $('q').innerHTML=h;calc()}
 function calc(){const v=cur;if(!v)return;paintDesign();$('emiBox').style.display=o.emi?'':'none';let t=0;
  for(const [l,i,c,k] of rows){const on=k?o[k]:1,x=on?v[i]:0;$('v'+i).textContent=N(x)||'-';$('v'+i).parentNode.style.display=on?'':'none';t+=x}
@@ -88,12 +122,12 @@ document.addEventListener('click',e=>{if(handleNew(e))return;if(e.target.closest
  if(e.target.id==='pr')window.print();if(e.target.id==='sh')share();if(e.target.id==='wa')waShare();if(e.target.id==='rs'){CUST={box:null,text:null};$('bc').value='#ffffff';$('tc').value='#000000';calc()}});
 function paintDesign(){document.querySelectorAll('.blk .r').forEach(r=>r.querySelectorAll(':scope>div').forEach(d=>{d.style.background=CUST.box||'';d.style.color=CUST.text||'';d.querySelectorAll('input,select').forEach(i=>i.style.color=CUST.text||'')}))}
 function hx(h){return [1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3))}
-const COL={g:[.776,.878,.706],o:[.957,.694,.514],b:[.616,.765,.902],y:[1,.851,.4],gr:[.663,.663,.663],dg:[.329,.51,.208]};
+const COL={g:[.91,.945,.984],o:[.91,.945,.984],b:[1,1,1],y:[.831,.894,.969],gr:[.937,.949,.965],dg:[0,.173,.373]};
 function pdfOld(d){
  const cl=s=>String(s).replace(/[^\x20-\x7E]/g,'-').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
  let c='';const T=(x,y,s,z,bd,w)=>{c+='BT /'+(bd?'F2':'F1')+' '+z+' Tf '+(d.text?d.text.join(' '):(w?'1 1 1':'0 0 0'))+' rg '+x.toFixed(1)+' '+y.toFixed(1)+' Td ('+cl(s)+') Tj ET\n'};
  const W=(s,z)=>cl(s).length*z*.53;
- const R=(x,y,w,h,k)=>{c+=(d.box||COL[k]).join(' ')+' rg '+x+' '+y+' '+w+' '+h+' re f\n0 0 0 RG .6 w '+x+' '+y+' '+w+' '+h+' re S\n'};
+ const R=(x,y,w,h,k)=>{c+=(d.box||COL[k]).join(' ')+' rg '+x+' '+y+' '+w+' '+h+' re f\n.8 .84 .89 RG .6 w '+x+' '+y+' '+w+' '+h+' re S\n'};
  T(60,792,'HYUNDAI - QUOTATION',20,1);T(60,774,'Monarch Automotive Pvt Ltd, Surat  |  Price list dated 01-12-2026',9);
  T(60,760,'Date: '+d.date+(d.cust?'    Customer: '+d.cust:''),10);if(d.seller)T(60,746,'From: '+d.seller+(d.contact?'    Contact: '+d.contact:''),10);
  let y=728;const X=60,W1=230,W2=245,H=24;
@@ -677,7 +711,7 @@ function pdfBuild(d){
  const pages=[];let c='';
  const W=(s,z)=>cl(s).length*z*.53;
  const T=(x,y,s,z,bd,w)=>{const k=d.text?d.text.join(' '):(w?'1 1 1':'0 0 0');c+='BT /'+(bd?'F2':'F1')+' '+z+' Tf '+k+' rg '+x.toFixed(1)+' '+y.toFixed(1)+' Td ('+cl(s)+') Tj ET\n'};
- const R=(x,y,w,h,k)=>{const f=d.box||COL[k];c+=f.join(' ')+' rg '+x+' '+y+' '+w+' '+h+' re f\n0 0 0 RG .6 w '+x+' '+y+' '+w+' '+h+' re S\n'};
+ const R=(x,y,w,h,k)=>{const f=d.box||COL[k];c+=f.join(' ')+' rg '+x+' '+y+' '+w+' '+h+' re f\n.8 .84 .89 RG .6 w '+x+' '+y+' '+w+' '+h+' re S\n'};
  if(d.ht)T(MX,800,'HYUNDAI - QUOTATION',20,1);
  if(d.hc)T(MX,782,'Monarch Automotive Pvt Ltd, Surat  |  Price list dated 01-12-2026',9);
  T(MX,764,'Date: '+d.date,10,1);
@@ -737,4 +771,46 @@ document.addEventListener('change',e=>{if(e.target.id==='lang'){LS.set('hq_lang'
 const _build=build;build=function(){_build.apply(this,arguments);if($('sm')&&!$('sm').value)$('sm').value=LS.get('hq_sm','');applyLang()};
 const _renderSaved=renderSaved;renderSaved=function(){_renderSaved.apply(this,arguments);applyLang()};
 $('rm').value=curYM();renderCart();renderSaved();renderDue();applyLang();
+
+(function(){
+ var g=$('mgrid');
+ g.innerHTML='<div class="gh">Models</div><div class="mg">'+models.map(function(m){return '<button class="mc" data-m="'+m+'"><span>'+m+'</span><small>Tap to choose</small></button>'}).join('')+'</div>';
+ g.onclick=function(e){var c=e.target.closest('.mc');if(!c)return;open_();$('s').value=c.dataset.m;search()};
+ function mark(){document.querySelectorAll('.mc').forEach(function(b){b.classList.toggle('on',!!cur&&b.dataset.m===cur[0])})}
+ var _b2=build;build=function(){_b2.apply(this,arguments);mark();document.body.classList.add('hasq');setTab('q')};
+ function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});window.scrollTo(0,0)}
+ document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+ setTab('q');
+ var tb=$('theme');
+ function setTheme(d){document.documentElement.setAttribute('data-theme',d?'dark':'light');tb.textContent=d?'\u2600\uFE0F Light':'\uD83C\uDF19 Dark';try{localStorage.setItem('hq_theme',d?'dark':'light')}catch(e){}}
+ var sv=null;try{sv=localStorage.getItem('hq_theme')}catch(e){}
+ setTheme(sv==='dark');
+ tb.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')!=='dark')};
+})();
+
+(function(){
+ var db=null,uid=null,last='';
+ function dev(){var d=null;try{d=localStorage.getItem('hq_dev')}catch(e){}if(!d){d=Math.random().toString(36).slice(2,10);try{localStorage.setItem('hq_dev',d)}catch(e){}}return d}
+ if(window.claude&&claude.use){
+  claude.use('db').then(function(d){db=d;return claude.use('user')}).then(function(u){if(!u)return false;return Promise.resolve(u.id?u.id():null).then(function(i){uid=i;return u.isOwner()})}).then(function(o){
+   if(o){$('admtab').style.display=''}else if(db){$('rdy').textContent+=' \u00B7 quote activity is shared with the owner'}
+  }).catch(function(){});
+ }
+ function log(){try{var items=quoteItems();if(!items.length)return;
+  var rows=items.map(function(it){var c=calcItem(it);return{model:String(it.v[0]),variant:String(it.v[1]),fuel:String(it.v[2]),final:c.final,disc:(c.off||0)+(c.dis||0)}});
+  var sig=JSON.stringify(rows);if(sig===last)return;last=sig;
+  if(!uid)return;var ref=db.doc('qlog/'+uid),dn=($('yn').value||'').trim().slice(0,60);ref.get().then(function(sn){var en=(sn.exists&&sn.data().entries)||[];en=en.slice(-400);en.push({ts:Date.now(),items:rows});return ref.set({dealer:dn,entries:en})}).catch(function(){})}catch(e){}}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[id]');var id=b&&b.id;
+  if(['saveq','dla','opa','pr','sh','wa'].indexOf(id)>-1&&db&&cur)log();
+  var t=e.target.closest&&e.target.closest('.tabs button');if(t&&t.dataset.t==='a')adm()},true);
+ $('admP').onchange=function(){adm()};
+ function adm(){if(!db)return;var box=$('admBody');box.textContent='Loading...';var per=+$('admP').value,t0=per?Date.now()-per*864e5:0;
+  db.collection('qlog').get().then(function(s){var q=0,cars=0,val=0,dis=0,M={},V={},D={};
+   s.docs.forEach(function(x){var r=x.data();if(!r)return;var dn=r.dealer||'(no name)';(r.entries||[]).forEach(function(e){if(!e.ts||e.ts<t0)return;q++;D[dn]=(D[dn]||0)+1;
+    (e.items||[]).forEach(function(i){cars++;val+=+i.final||0;dis+=+i.disc||0;M[i.model]=(M[i.model]||0)+1;var k=i.model+' '+i.variant+' '+i.fuel;V[k]=(V[k]||0)+1})})});
+   function top(o){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,10);return k.length?k.map(function(x){return '<div class="tg"><span>'+esc(x)+'</span><b>'+o[x]+'</b></div>'}).join(''):'<div class="avail">No data yet</div>'}
+   function row(l,v){return '<div class="tg"><span>'+l+'</span><b>'+v+'</b></div>'}
+   box.innerHTML=row('Quotes made',q)+row('Cars quoted',cars)+row('Total quoted value','Rs '+N(val))+row('Total discount given','Rs '+N(dis))+'<h2>Top cars</h2>'+top(M)+'<h2>Top variants</h2>'+top(V)+'<h2>By dealer</h2>'+top(D);
+  }).catch(function(){box.textContent='Could not load data.'})}
+})();
 </script></body></html>

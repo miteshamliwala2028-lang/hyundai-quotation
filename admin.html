@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Quote Admin">
 <link rel="icon" href="data:,">
 <title>Hyundai Quote Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root{
     --bg:#000d21;
@@ -204,6 +205,78 @@
   .live-device{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(0,10,28,.55);border:1px solid var(--line-soft);font-size:13.5px}
   .live-device .where{min-width:0;word-break:break-word;color:var(--text);font-weight:600}
   .live-device .ago{flex:0 0 auto;color:#4ade80;font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums}
+
+  /* ---------- all quotation locations map ---------- */
+  .map-panel{
+    margin-bottom:16px;padding:16px;border-radius:18px;
+    background:var(--panel);border:1px solid var(--line);
+    box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(140,220,255,.14);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    scroll-margin-top:14px;
+  }
+  .map-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .map-head h2{margin:0;font-size:17px;font-weight:800}
+  .map-summary{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+  .map-head .btn{flex:0 0 auto}
+  .map-body{margin-top:14px}
+  #quoteMap{
+    height:420px;border-radius:14px;overflow:hidden;position:relative;z-index:0;
+    border:1px solid var(--line-soft);background:#0a2a4d;font:inherit;
+  }
+  .map-note{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+  .loc-list-wrap{margin-top:16px}
+  .loc-list-wrap h3{margin:0 0 8px;font-size:14.5px;font-weight:800}
+  .loc-list{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:720px){ .loc-list{grid-template-columns:repeat(2,1fr)} }
+  .loc-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 13px;border-radius:12px;background:rgba(0,10,28,.55);
+    border:1px solid var(--line-soft);font-size:13.5px;
+  }
+  .loc-row .loc-main{min-width:0}
+  .loc-row .loc-car{font-weight:800;color:var(--text);word-break:break-word}
+  .loc-row .loc-where{margin-top:2px;color:var(--muted);word-break:break-word;line-height:1.45}
+  .loc-row .loc-side{flex:0 0 auto;text-align:right}
+  .loc-row .loc-price{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  .loc-row .loc-open{display:inline-block;margin-top:3px;color:var(--cyan2);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+  /* map pins + popup */
+  .quote-pin-wrap{background:transparent;border:none}
+  .quote-pin{
+    position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(145deg,#00aad2,#0077b6);border:2.5px solid #fff;color:#fff;
+    font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;
+    box-shadow:0 4px 14px rgba(0,0,0,.5);
+  }
+  .quote-pin::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+  .quote-pin.multi::before{display:none}
+  .quote-pin::after{
+    content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
+    border:4.5px solid transparent;border-top:7px solid #0077b6;border-bottom:0;
+  }
+  #quoteMap .leaflet-popup-content-wrapper{
+    background:#06264d;color:var(--text);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 14px 36px rgba(0,0,0,.55);
+  }
+  #quoteMap .leaflet-popup-tip{background:#06264d}
+  #quoteMap .leaflet-popup-content{margin:14px 16px;line-height:1.45;font-family:inherit;font-size:13.5px}
+  #quoteMap .leaflet-popup-close-button{color:var(--muted) !important}
+  #quoteMap .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.82)}
+  .quote-popup{max-height:300px;overflow:auto;min-width:212px}
+  .quote-popup .qp-head{font-size:14px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .quote-popup .qp-item{padding:8px 0;border-top:1px dashed var(--line-soft)}
+  .quote-popup .qp-item:first-of-type{border-top:none;padding-top:0}
+  .quote-popup .qp-car{font-size:15px;font-weight:800}
+  .quote-popup .qp-car .car-variant{color:var(--cyan2)}
+  .quote-popup .qp-when{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+  .quote-popup .qp-row{display:flex;justify-content:space-between;gap:14px;padding:2px 0;color:var(--muted)}
+  .quote-popup .qp-row .v{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .quote-popup .qp-row .v.green{color:#4ade80}
+  .quote-popup .qp-where{margin-top:6px;color:var(--text);word-break:break-word;line-height:1.45}
+  .quote-popup .qp-open{display:inline-block;margin-top:6px;color:var(--cyan2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:560px){
+    #quoteMap{height:340px}
+    .map-head .btn{width:100%}
+  }
 
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .search-box{position:relative;flex:1 1 240px}
@@ -451,6 +524,28 @@
       <div class="live-list" id="liveList"></div>
     </section>
 
+    <section id="mapPanel" class="map-panel" aria-label="All quotation locations">
+      <div class="map-head">
+        <div>
+          <h2>All Quotation Locations</h2>
+          <p class="map-summary" id="mapSummary">See every quotation location together on one map.</p>
+        </div>
+        <button type="button" id="mapToggleBtn" class="btn btn-primary" aria-expanded="false" aria-controls="mapBody">📍 Show Map</button>
+      </div>
+      <div id="mapBody" class="map-body hidden">
+        <div id="quoteMap" role="application" aria-label="Map of quotation locations"></div>
+        <p class="map-note" id="mapNote"></p>
+        <div id="mapFallback" class="loc-list-wrap hidden">
+          <h3 id="exactListTitle">Exact Locations</h3>
+          <div id="exactList" class="loc-list"></div>
+        </div>
+        <div id="cityOnlyWrap" class="loc-list-wrap hidden">
+          <h3 id="cityOnlyTitle">City Only</h3>
+          <div id="cityOnlyList" class="loc-list"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="modelsSection" aria-label="Car models">
       <div class="models-head">
         <h2>Models</h2>
@@ -497,6 +592,7 @@
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -541,6 +637,18 @@
   var liveTodayEl     = document.getElementById("liveToday");
   var liveNoteEl      = document.getElementById("liveNote");
   var liveListEl      = document.getElementById("liveList");
+  var mapPanel        = document.getElementById("mapPanel");
+  var mapSummaryEl    = document.getElementById("mapSummary");
+  var mapToggleBtn    = document.getElementById("mapToggleBtn");
+  var mapBody         = document.getElementById("mapBody");
+  var quoteMapEl      = document.getElementById("quoteMap");
+  var mapNoteEl       = document.getElementById("mapNote");
+  var mapFallbackEl   = document.getElementById("mapFallback");
+  var exactListTitleEl = document.getElementById("exactListTitle");
+  var exactListEl     = document.getElementById("exactList");
+  var cityOnlyWrapEl  = document.getElementById("cityOnlyWrap");
+  var cityOnlyTitleEl = document.getElementById("cityOnlyTitle");
+  var cityOnlyListEl  = document.getElementById("cityOnlyList");
 
   var DEALERS = [
     { key: "monarch",  label: "Monarch Hyundai" },
@@ -557,6 +665,13 @@
   var sortMode = "discount";     /* "discount" | "newest" */
   var liveTimer = null;
   var liveLoading = false;
+  var mapOpen = false;
+  var leafletMap = null;
+  var markerLayer = null;
+  var mapTilesLoaded = false;
+  var mapTilesFailed = false;
+  var mapNoteDefault = "";
+  var lastMapSignature = "";
 
   /* Rows saved before dealer sections existed have no dealer value;
      those are Monarch quotations / Monarch app users. */
@@ -565,9 +680,6 @@
     for (var i = 0; i < DEALERS.length; i++){
       if (DEALERS[i].key === v) return v;
     }
-    var tx = ((row && row.quote_text) || "").toString();
-    if (tx.indexOf("Navjivan Hyundai") !== -1) return "navjivan";
-    if (tx.indexOf("Ganesh Hyundai") !== -1) return "ganesh";
     return "monarch";
   }
   function dealerLabel(key){
@@ -582,13 +694,12 @@
     });
   }
   /* App link for a dealership, built from this page's own address:
-     admin.html becomes index.html, with ?dealer= for the chosen dealer
-     (Monarch included, so the link overrides a dealer remembered on
-     that phone from an earlier Navjivan/Ganesh link). */
+     admin.html becomes index.html, with ?dealer= for the new dealers.
+     Monarch is the plain app link with no dealer value. */
   function appLinkFor(dealer){
     var url;
     try { url = new URL(window.location.href); }
-    catch(e){ return "index.html?dealer=" + dealer; }
+    catch(e){ return dealer === "monarch" ? "index.html" : "index.html?dealer=" + dealer; }
     url.search = "";
     url.hash = "";
     if (/admin\.html$/i.test(url.pathname)){
@@ -596,7 +707,7 @@
     } else if (!/index\.html$/i.test(url.pathname)){
       url.pathname = url.pathname.replace(/\/?$/, "/") + "index.html";
     }
-    url.search = "?dealer=" + dealer;
+    if (dealer !== "monarch") url.search = "?dealer=" + dealer;
     return url.toString();
   }
   function updateDealerUI(){
@@ -768,6 +879,14 @@
     sortMode = "discount";
     updateSortButtons();
     updateDealerUI();
+    mapOpen = false;
+    lastMapSignature = "";
+    mapBody.classList.add("hidden");
+    mapToggleBtn.textContent = "📍 Show Map";
+    mapToggleBtn.setAttribute("aria-expanded", "false");
+    exactListEl.textContent = "";
+    cityOnlyListEl.textContent = "";
+    if (markerLayer) markerLayer.clearLayers();
     grid.textContent = "";
     modelGrid.textContent = "";
     searchInput.value = "";
@@ -956,6 +1075,243 @@
     if (liveTimer) clearInterval(liveTimer);
     liveTimer = null;
   }
+
+  /* ---------- all quotation locations map ---------- */
+  /* Exact GPS coordinates only. City-only quotations have no coordinates
+     and are never given a guessed pin. */
+  function coordsOf(q){
+    if (!q || q.latitude === null || q.latitude === undefined || q.latitude === "" ||
+        q.longitude === null || q.longitude === undefined || q.longitude === "") return null;
+    var lat = Number(q.latitude), lng = Number(q.longitude);
+    if (!isFinite(lat) || !isFinite(lng)) return null;
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+    if (lat === 0 && lng === 0) return null;
+    return { lat: lat, lng: lng };
+  }
+  function locationTextOf(q){
+    var t = (q && q.location) ? String(q.location).trim() : "";
+    if (t) return t;
+    var c = coordsOf(q);
+    return c ? (c.lat.toFixed(5) + ", " + c.lng.toFixed(5)) : "";
+  }
+  function splitByLocation(quotes){
+    var exact = [], city = [], none = 0;
+    quotes.forEach(function(q){
+      if (coordsOf(q)) exact.push(q);
+      else if (locationTextOf(q)) city.push(q);
+      else none++;
+    });
+    return { exact: exact, city: city, none: none };
+  }
+
+  function updateMapSummary(quotes){
+    var parts = splitByLocation(quotes);
+    var text = dealerLabel(selectedDealer) + " · " +
+      parts.exact.length + " exact pin" + (parts.exact.length === 1 ? "" : "s") +
+      " · " + parts.city.length + " city only";
+    if (parts.none > 0) text += " · " + parts.none + " no location";
+    mapSummaryEl.textContent = text;
+  }
+
+  function buildLocationRow(q){
+    var row = el("div", "loc-row");
+    var main = el("div", "loc-main");
+    main.appendChild(el("div", "loc-car",
+      ((q.model || "Hyundai") + " " + (q.variant || "")).trim()));
+    main.appendChild(el("div", "loc-where",
+      "📍 " + locationTextOf(q) + " · " + fmtDate(q.created_at) + ", " + fmtTime(q.created_at)));
+    row.appendChild(main);
+    var side = el("div", "loc-side");
+    side.appendChild(el("div", "loc-price", money(q.final_price)));
+    var c = coordsOf(q);
+    if (c){
+      var open = el("a", "loc-open", "Open in Maps ↗");
+      open.href = "https://www.google.com/maps?q=" + c.lat + "," + c.lng;
+      open.target = "_blank";
+      open.rel = "noopener";
+      side.appendChild(open);
+    }
+    row.appendChild(side);
+    return row;
+  }
+
+  function buildPinPopup(quotesAtPin){
+    var box = el("div", "quote-popup");
+    if (quotesAtPin.length > 1){
+      box.appendChild(el("div", "qp-head", quotesAtPin.length + " quotations at this location"));
+    }
+    quotesAtPin.forEach(function(q){
+      var item = el("div", "qp-item");
+      var car = el("div", "qp-car");
+      car.appendChild(document.createTextNode((q.model || "Hyundai") + " "));
+      car.appendChild(el("span", "car-variant", q.variant || ""));
+      item.appendChild(car);
+      item.appendChild(el("div", "qp-when", fmtDate(q.created_at) + " · " + fmtTime(q.created_at)));
+
+      var disc = totalDiscount(q);
+      var priceRowEl = el("div", "qp-row");
+      priceRowEl.appendChild(el("span", null, "Final Price"));
+      priceRowEl.appendChild(el("span", "v", money(q.final_price)));
+      item.appendChild(priceRowEl);
+      var discRow = el("div", "qp-row");
+      discRow.appendChild(el("span", null, "Discount"));
+      discRow.appendChild(el("span", "v" + (disc > 0 ? " green" : ""),
+        disc > 0 ? money(disc) : "No discount"));
+      item.appendChild(discRow);
+
+      item.appendChild(el("div", "qp-where", "📍 " + locationTextOf(q)));
+      var c = coordsOf(q);
+      if (c){
+        var open = el("a", "qp-open", "Open in Maps ↗");
+        open.href = "https://www.google.com/maps?q=" + c.lat + "," + c.lng;
+        open.target = "_blank";
+        open.rel = "noopener";
+        item.appendChild(open);
+      }
+      box.appendChild(item);
+    });
+    return box;
+  }
+
+  function showMapFallback(note){
+    mapFallbackEl.classList.remove("hidden");
+    if (note) mapNoteEl.textContent = note;
+  }
+
+  function renderMap(quotes){
+    var dealerName = dealerLabel(selectedDealer);
+    var parts = splitByLocation(quotes);
+
+    /* city-only list is always shown under the map */
+    cityOnlyListEl.textContent = "";
+    if (parts.city.length){
+      cityOnlyTitleEl.textContent = "City Only — No Exact Pin (" + parts.city.length + ")";
+      var cityFrag = document.createDocumentFragment();
+      parts.city.forEach(function(q){ cityFrag.appendChild(buildLocationRow(q)); });
+      cityOnlyListEl.appendChild(cityFrag);
+      cityOnlyWrapEl.classList.remove("hidden");
+    } else {
+      cityOnlyWrapEl.classList.add("hidden");
+    }
+
+    /* exact list, revealed only if the map itself cannot load */
+    exactListEl.textContent = "";
+    exactListTitleEl.textContent = "Exact Locations (" + parts.exact.length + ")";
+    var exactFrag = document.createDocumentFragment();
+    parts.exact.forEach(function(q){ exactFrag.appendChild(buildLocationRow(q)); });
+    exactListEl.appendChild(exactFrag);
+    mapFallbackEl.classList.add("hidden");
+
+    if (!parts.exact.length){
+      quoteMapEl.classList.add("hidden");
+      mapNoteDefault = parts.city.length
+        ? "No exact GPS pins yet for " + dealerName + ". The quotations below have city location only — an exact pin saves when phone location is allowed for the app."
+        : "No locations saved yet for " + dealerName + " quotations.";
+      mapNoteEl.textContent = mapNoteDefault;
+      return;
+    }
+
+    if (!window.L || !window.L.map){
+      quoteMapEl.classList.add("hidden");
+      mapNoteDefault = "Map could not load. All " + dealerName + " quotation locations are listed below.";
+      showMapFallback(mapNoteDefault);
+      return;
+    }
+
+    quoteMapEl.classList.remove("hidden");
+    mapNoteDefault = "Tap a pin to see the quotation. Showing " + parts.exact.length +
+      " quotation" + (parts.exact.length === 1 ? "" : "s") + " with exact location for " + dealerName + ".";
+    mapNoteEl.textContent = mapNoteDefault;
+    if (mapTilesFailed && !mapTilesLoaded){
+      showMapFallback("Map could not load. All " + dealerName + " quotation locations are listed below.");
+    }
+
+    if (!leafletMap){
+      leafletMap = window.L.map(quoteMapEl, { scrollWheelZoom: true });
+      var tiles = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      });
+      tiles.on("tileload", function(){
+        mapTilesLoaded = true;
+        mapTilesFailed = false;
+        if (mapOpen){
+          mapFallbackEl.classList.add("hidden");
+          mapNoteEl.textContent = mapNoteDefault;
+        }
+      });
+      tiles.on("tileerror", function(){
+        if (!mapTilesLoaded){
+          mapTilesFailed = true;
+          if (mapOpen){
+            showMapFallback("Map could not load. All " + dealerLabel(selectedDealer) +
+              " quotation locations are listed below.");
+          }
+        }
+      });
+      tiles.addTo(leafletMap);
+      markerLayer = window.L.layerGroup().addTo(leafletMap);
+    }
+
+    /* one pin per spot — quotations at the same spot share a pin with a count */
+    var groups = {}, order = [];
+    parts.exact.forEach(function(q){
+      var c = coordsOf(q);
+      var key = c.lat.toFixed(5) + "," + c.lng.toFixed(5);
+      if (!groups[key]){
+        groups[key] = { lat: c.lat, lng: c.lng, quotes: [] };
+        order.push(key);
+      }
+      groups[key].quotes.push(q);
+    });
+
+    markerLayer.clearLayers();
+    var bounds = [];
+    order.forEach(function(key){
+      var g = groups[key];
+      var count = g.quotes.length;
+      var icon = window.L.divIcon({
+        className: "quote-pin-wrap",
+        html: '<span class="quote-pin' + (count > 1 ? " multi" : "") + '">' +
+          (count > 1 ? count : "") + "</span>",
+        iconSize: [30, 38],
+        iconAnchor: [15, 36],
+        popupAnchor: [0, -34]
+      });
+      window.L.marker([g.lat, g.lng], { icon: icon })
+        .bindPopup(buildPinPopup(g.quotes), { maxWidth: 300 })
+        .addTo(markerLayer);
+      bounds.push([g.lat, g.lng]);
+    });
+
+    /* refit only when the dealer or the pin set changes, so typing in
+       search does not move a map the user has panned */
+    var signature = selectedDealer + "|" + order.join(";") + "|" + parts.exact.length;
+    if (signature !== lastMapSignature){
+      lastMapSignature = signature;
+      if (bounds.length === 1){
+        leafletMap.setView(bounds[0], 13);
+      } else {
+        leafletMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 15 });
+      }
+    }
+    setTimeout(function(){
+      if (leafletMap && mapOpen) leafletMap.invalidateSize();
+    }, 60);
+  }
+
+  mapToggleBtn.addEventListener("click", function(){
+    mapOpen = !mapOpen;
+    mapBody.classList.toggle("hidden", !mapOpen);
+    mapToggleBtn.textContent = mapOpen ? "📍 Hide Map" : "📍 Show Map";
+    mapToggleBtn.setAttribute("aria-expanded", mapOpen ? "true" : "false");
+    if (mapOpen){
+      renderMap(dealerQuotes());
+      if (mapPanel.scrollIntoView){
+        mapPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  });
 
   /* ---------- search ---------- */
   searchInput.addEventListener("input", function(){
@@ -1157,6 +1513,11 @@
       frag.appendChild(buildCard(q, isTop));
     });
     grid.appendChild(frag);
+
+    /* map always covers every quotation in this dealership section,
+       whatever model or search is selected below */
+    updateMapSummary(quotes);
+    if (mapOpen) renderMap(quotes);
   }
 
   function priceRow(label, value, cls){
@@ -1213,17 +1574,14 @@
     }
 
     /* location (when saved) + Google Maps link */
-    var lat = Number(q.latitude), lng = Number(q.longitude);
-    var hasCoords = q.latitude !== null && q.latitude !== undefined && q.latitude !== "" &&
-                    q.longitude !== null && q.longitude !== undefined && q.longitude !== "" &&
-                    isFinite(lat) && isFinite(lng);
-    if (q.location || hasCoords){
+    var coords = coordsOf(q);
+    if (q.location || coords){
       var loc = el("div", "loc");
       loc.appendChild(el("span", "loc-label", "Location"));
-      var locText = q.location ? String(q.location) : (lat.toFixed(5) + ", " + lng.toFixed(5));
-      if (hasCoords){
+      var locText = locationTextOf(q);
+      if (coords){
         var mapLink = el("a", "loc-link", "📍 " + locText);
-        mapLink.href = "https://www.google.com/maps?q=" + lat + "," + lng;
+        mapLink.href = "https://www.google.com/maps?q=" + coords.lat + "," + coords.lng;
         mapLink.target = "_blank";
         mapLink.rel = "noopener";
         mapLink.setAttribute("aria-label", "Open location in Google Maps: " + locText);

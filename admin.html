@@ -66,14 +66,13 @@
   .titles{flex:1 1 200px;min-width:0}
   .titles h1{margin:0;font-size:22px;line-height:1.15;letter-spacing:.2px}
   .titles h1 .accent{color:var(--cyan2)}
-  .titles p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
-  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green);vertical-align:1px}
+  .back-btn{flex:0 0 auto;text-decoration:none}
 
   /* ---------- buttons ---------- */
   .btn{
     min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);
     background:rgba(0,60,120,.45);color:var(--text);font-weight:600;font-size:15px;
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
     transition:background .15s,border-color .15s,transform .05s;
     -webkit-tap-highlight-color:transparent;
   }
@@ -99,8 +98,7 @@
     box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(140,220,255,.18);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
-  .login-card h2{margin:0 0 6px;font-size:20px}
-  .login-card .sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.5}
+  .login-card h2{margin:0 0 20px;font-size:20px}
   .field{margin-bottom:14px}
   .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
   .field input{
@@ -117,7 +115,7 @@
     min-height:36px;padding:6px 12px;border-radius:9px;border:none;
     background:rgba(0,90,160,.4);color:var(--cyan2);font-size:13px;font-weight:600;
   }
-  .login-note{margin:16px 0 0;font-size:12.5px;color:var(--faint);line-height:1.55;text-align:center}
+  input:-webkit-autofill{-webkit-text-fill-color:var(--text);-webkit-box-shadow:0 0 0 1000px #06264d inset;caret-color:var(--text);transition:background-color 9999s ease-in-out 0s}
 
   /* ---------- messages ---------- */
   .msg{
@@ -139,6 +137,74 @@
   .stat .num .accent{color:var(--cyan2)}
   .stat .lbl{margin-top:3px;font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
 
+  /* ---------- dealership sections ---------- */
+  .dealer-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .dealer-btn{
+    display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+    min-height:78px;text-align:left;padding:13px 14px;border-radius:16px;
+    border:1.5px solid var(--line-soft);background:var(--panel);color:var(--text);
+    box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(140,220,255,.10);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:border-color .15s,background .15s,transform .05s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dealer-btn:active{transform:scale(.98)}
+  .dealer-btn:hover{border-color:var(--cyan)}
+  .dealer-btn.on{
+    border-color:var(--cyan2);
+    background:linear-gradient(145deg,rgba(0,119,182,.6),rgba(0,170,210,.3));
+    box-shadow:0 0 0 2px rgba(56,214,245,.35),0 10px 28px rgba(0,170,210,.30);
+  }
+  .dealer-name{font-size:16px;font-weight:800;line-height:1.25;word-break:break-word}
+  .dealer-count{color:var(--muted);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .dealer-btn.on .dealer-count{color:#d6f2ff}
+  .share-panel{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-bottom:16px;padding:14px 16px;border-radius:16px;
+    background:var(--panel);border:1px solid var(--line-soft);
+    box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(140,220,255,.10);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .share-info{flex:1 1 240px;min-width:0}
+  .share-title{font-size:15px;font-weight:800}
+  .share-url{margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.5;word-break:break-all}
+  .share-actions{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+  @media (max-width:560px){
+    .dealer-bar{gap:8px}
+    .dealer-btn{min-height:84px;padding:11px 10px}
+    .dealer-name{font-size:14.5px}
+    .dealer-count{font-size:11.5px}
+    .share-actions{width:100%}
+    .share-actions .btn{flex:1 1 0;padding-left:8px;padding-right:8px}
+  }
+
+  /* ---------- live users ---------- */
+  .live-panel{
+    margin-bottom:16px;padding:16px;border-radius:18px;
+    background:linear-gradient(145deg,rgba(0,90,70,.42),rgba(6,38,78,.78));
+    border:1px solid rgba(74,222,128,.45);
+    box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(160,255,200,.16);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .live-main{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .live-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#bbf7d0}
+  .live-dot{width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18),0 0 14px rgba(74,222,128,.9);animation:livePulse 1.8s ease-in-out infinite}
+  @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){ .live-dot{animation:none} }
+  .live-count{margin-top:4px;font-size:20px;font-weight:700;color:#d1fae5}
+  .live-count .big-num{font-size:44px;line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;vertical-align:-4px;margin-right:6px}
+  .live-today{flex:0 0 auto;text-align:center;padding:10px 16px;border-radius:14px;background:rgba(0,10,28,.5);border:1px solid rgba(74,222,128,.3)}
+  .live-today .n{font-size:26px;font-weight:900;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+  .live-today .t{margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+  .live-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .live-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+  .live-list:empty{display:none}
+  @media (min-width:720px){ .live-list{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1080px){ .live-list{grid-template-columns:repeat(3,1fr)} }
+  .live-device{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(0,10,28,.55);border:1px solid var(--line-soft);font-size:13.5px}
+  .live-device .where{min-width:0;word-break:break-word;color:var(--text);font-weight:600}
+  .live-device .ago{flex:0 0 auto;color:#4ade80;font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums}
+
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .search-box{position:relative;flex:1 1 240px}
   .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.65;pointer-events:none}
@@ -156,7 +222,64 @@
   .search-clear.show{display:block}
   .toolbar .btn{flex:0 0 auto}
 
-  .result-line{color:var(--muted);font-size:13.5px;margin:0 2px 12px;min-height:18px}
+  /* ---------- model cards (quotation app layout) ---------- */
+  .models-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 2px 10px}
+  .models-head h2{margin:0;font-size:17px;font-weight:800}
+  .models-head span{color:var(--muted);font-size:12.5px;text-align:right}
+  .model-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  @media (min-width:720px){ .model-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:1080px){ .model-grid{grid-template-columns:repeat(4,1fr)} }
+  .model-card{
+    display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+    min-height:92px;text-align:left;padding:14px;border-radius:16px;
+    border:1.5px solid var(--line-soft);background:var(--panel);color:var(--text);
+    box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(140,220,255,.10);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:border-color .15s,background .15s,transform .05s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .model-card:active{transform:scale(.98)}
+  .model-card:hover{border-color:var(--cyan)}
+  .model-card.on{
+    border-color:var(--cyan2);
+    background:linear-gradient(145deg,rgba(0,119,182,.55),rgba(0,170,210,.28));
+    box-shadow:0 0 0 2px rgba(56,214,245,.35),0 10px 28px rgba(0,170,210,.30);
+  }
+  .model-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%}
+  .model-name{font-size:17px;font-weight:800;line-height:1.25;word-break:break-word}
+  .model-count{
+    flex:0 0 auto;min-width:28px;text-align:center;padding:3px 9px;border-radius:999px;
+    background:rgba(0,90,160,.45);border:1px solid var(--line-soft);
+    color:#cfeeff;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  .model-card.on .model-count{background:rgba(0,20,45,.55);border-color:rgba(56,214,245,.6);color:#fff}
+  .model-sub{display:block;width:100%}
+  .model-sub .tap{display:block;color:var(--muted);font-size:12px;font-weight:500}
+  .model-card.on .model-sub .tap{color:#d6f2ff;font-weight:700}
+  .model-sub .best{display:block;margin-top:3px;color:#4ade80;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .model-sub .best.none{color:var(--faint);font-weight:500}
+
+  /* ---------- list head + sort toggle ---------- */
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 12px;scroll-margin-top:14px}
+  .result-line{color:var(--muted);font-size:13.5px;margin:0;min-height:18px;flex:1 1 180px}
+  .sort-bar{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(0,10,28,.65);border:1px solid var(--line-soft);flex:0 0 auto}
+  .sort-bar button{
+    border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;
+    min-height:38px;padding:8px 13px;border-radius:9px;-webkit-tap-highlight-color:transparent;
+  }
+  .sort-bar button.on{background:linear-gradient(135deg,#0077b6,#00aad2);color:#fff;box-shadow:0 4px 14px rgba(0,170,210,.35)}
+
+  /* ---------- discount banner on quotation card ---------- */
+  .discount-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:2px 0 12px;padding:11px 13px;border-radius:12px;
+    background:rgba(34,197,94,.13);border:1px solid rgba(74,222,128,.45);
+  }
+  .discount-banner.top{background:rgba(34,197,94,.22);border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.35),0 6px 20px rgba(34,197,94,.22)}
+  .discount-banner .d-label{font-size:13px;font-weight:800;color:#bbf7d0;letter-spacing:.2px}
+  .discount-banner .d-break{margin-top:2px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .discount-banner .d-amount{flex:0 0 auto;font-size:20px;font-weight:800;color:#4ade80;font-variant-numeric:tabular-nums}
+  .no-discount{margin:2px 0 12px;font-size:12.5px;color:var(--faint)}
 
   .grid{display:grid;grid-template-columns:1fr;gap:14px}
   @media (min-width:720px){ .grid{grid-template-columns:repeat(2,1fr)} }
@@ -173,13 +296,19 @@
   .car-variant{color:var(--cyan2);font-weight:700}
   .when{flex:0 0 auto;text-align:right;color:var(--muted);font-size:12px;line-height:1.45}
   .when .d{color:var(--text);font-weight:600;font-size:12.5px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
   .chip{
     font-size:12px;font-weight:600;color:#cfeeff;
     background:rgba(0,90,160,.35);border:1px solid var(--line-soft);
     padding:4px 10px;border-radius:999px;
   }
   .chip.reg{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(120,85,0,.25)}
+  .chip.dealer{color:#bbf7d0;border-color:rgba(74,222,128,.4);background:rgba(34,197,94,.13);font-weight:700}
+  .loc{display:flex;align-items:baseline;gap:8px;margin:2px 0 12px;font-size:13.5px;line-height:1.45}
+  .loc-label{flex:0 0 auto;color:var(--muted);font-weight:600}
+  .loc-text{color:var(--text);word-break:break-word}
+  .loc-link{color:var(--cyan2);font-weight:600;text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+  .loc-link:hover{color:#fff}
 
   .prices{border-top:1px dashed var(--line-soft);padding-top:10px;margin-top:auto}
   .prow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:3px 0;color:var(--muted)}
@@ -217,7 +346,6 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){ .spinner{animation-duration:2.4s} }
 
-  footer{margin-top:30px;text-align:center;color:var(--faint);font-size:12px;line-height:1.6}
   @media (max-width:480px){
     .wrap{padding:14px 12px 34px}
     .titles h1{font-size:19px}
@@ -235,37 +363,35 @@
 <div class="wrap">
 
   <header class="top">
+    <a class="btn back-btn" href="index.html" aria-label="Back to quotation app">← Back</a>
     <div class="badge" aria-hidden="true">H</div>
     <div class="titles">
-      <h1>Hyundai Quote <span class="accent">Admin</span></h1>
-      <p><span class="live-dot" aria-hidden="true"></span>Sabki quotations — sirf aapke liye</p>
+      <h1>Admin</h1>
     </div>
   </header>
 
   <!-- ============ LOGIN ============ -->
   <section id="loginView" class="login-shell" aria-label="Admin login">
     <form id="loginForm" class="login-card" autocomplete="on">
-      <h2>Admin Login 🔐</h2>
-      <p class="sub">Apna admin email aur password daalo. Login ke baad sabki banayi hui quotations yahan dikhengi.</p>
+      <h2>Admin Login</h2>
 
       <div id="loginMsg" class="msg msg-error" role="alert"></div>
 
       <div class="field">
         <label for="email">Email</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="username"
-               placeholder="aapka@email.com" required>
+               placeholder="your@email.com" required>
       </div>
       <div class="field">
         <label for="password">Password</label>
         <div class="pw-row">
           <input id="password" name="password" type="password" autocomplete="current-password"
-                 placeholder="Password daalo" required>
-          <button type="button" id="pwToggle" class="pw-toggle" aria-label="Password dikhao">Dikhao</button>
+                 placeholder="Enter password" required>
+          <button type="button" id="pwToggle" class="pw-toggle" aria-label="Show password">Show</button>
         </div>
       </div>
 
-      <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login karo</button>
-      <p class="login-note">Ye page sirf admin ke liye hai. Naya account yahan nahi banta —<br>admin user Supabase dashboard se banta hai.</p>
+      <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login</button>
     </form>
   </section>
 
@@ -273,43 +399,102 @@
   <main id="dashView" class="hidden" aria-label="Quotations">
     <div id="dashMsg" class="msg msg-error" role="alert"></div>
 
+    <section aria-label="Dealership">
+      <div class="models-head">
+        <h2>Dealership</h2>
+        <span>Tap a dealership to see its quotations</span>
+      </div>
+      <div class="dealer-bar" role="group" aria-label="Choose a dealership">
+        <button type="button" class="dealer-btn on" data-dealer="monarch" aria-pressed="true">
+          <span class="dealer-name">Monarch Hyundai</span>
+          <span class="dealer-count" id="dealerCount-monarch">0 quotations</span>
+        </button>
+        <button type="button" class="dealer-btn" data-dealer="navjivan" aria-pressed="false">
+          <span class="dealer-name">Navjivan Hyundai</span>
+          <span class="dealer-count" id="dealerCount-navjivan">0 quotations</span>
+        </button>
+        <button type="button" class="dealer-btn" data-dealer="ganesh" aria-pressed="false">
+          <span class="dealer-name">Ganesh Hyundai</span>
+          <span class="dealer-count" id="dealerCount-ganesh">0 quotations</span>
+        </button>
+      </div>
+      <div class="share-panel">
+        <div class="share-info">
+          <div class="share-title" id="shareTitle">Monarch Hyundai app link</div>
+          <div class="share-url" id="shareUrl"></div>
+        </div>
+        <div class="share-actions">
+          <a id="openAppLink" class="btn btn-primary" href="index.html" target="_blank" rel="noopener">Open app link ↗</a>
+          <button type="button" id="copyShareBtn" class="btn">Copy share link</button>
+        </div>
+      </div>
+    </section>
+
     <div class="stats" aria-label="Summary">
       <div class="stat"><div class="num" id="statTotal">–</div><div class="lbl">Total Quotations</div></div>
-      <div class="stat"><div class="num" id="statToday">–</div><div class="lbl">Aaj Ki</div></div>
-      <div class="stat"><div class="num" id="statModels">–</div><div class="lbl">Alag Models</div></div>
+      <div class="stat"><div class="num" id="statToday">–</div><div class="lbl">Today</div></div>
+      <div class="stat"><div class="num" id="statModels">–</div><div class="lbl">Models</div></div>
     </div>
+
+    <section id="livePanel" class="live-panel" aria-label="Live users">
+      <div class="live-main">
+        <div>
+          <div class="live-label"><span class="live-dot" aria-hidden="true"></span> Live now <span id="liveDealer"></span></div>
+          <div class="live-count" aria-live="polite"><span class="big-num" id="liveNow">–</span><span id="liveUnit">people using the app</span></div>
+        </div>
+        <div class="live-today">
+          <div class="n" id="liveToday">–</div>
+          <div class="t">Today devices</div>
+        </div>
+      </div>
+      <p class="live-note" id="liveNote">Checking live users…</p>
+      <div class="live-list" id="liveList"></div>
+    </section>
+
+    <section id="modelsSection" aria-label="Car models">
+      <div class="models-head">
+        <h2>Models</h2>
+        <span>Tap a car to see its quotations</span>
+      </div>
+      <div id="modelGrid" class="model-grid" role="group" aria-label="Choose a car model"></div>
+    </section>
 
     <div class="toolbar">
       <div class="search-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9db8d6" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Search: model, variant, fuel, colour…" aria-label="Quotation search karo" autocomplete="off">
-        <button type="button" id="searchClear" class="search-clear" aria-label="Search saaf karo">✕</button>
+        <input id="search" type="search" placeholder="Search model, variant, fuel, colour, location…" aria-label="Search quotations" autocomplete="off">
+        <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
       </div>
       <button type="button" id="refreshBtn" class="btn">↻ Refresh</button>
       <button type="button" id="logoutBtn" class="btn btn-danger">Logout</button>
     </div>
 
-    <p class="result-line" id="resultLine" aria-live="polite"></p>
+    <div class="list-head" id="listHead">
+      <p class="result-line" id="resultLine" aria-live="polite"></p>
+      <div class="sort-bar" role="group" aria-label="Sort quotations">
+        <button type="button" id="sortDiscount" class="on" aria-pressed="true">Highest discount</button>
+        <button type="button" id="sortNewest" aria-pressed="false">Newest</button>
+      </div>
+    </div>
 
     <div id="loadingBox" class="loading hidden">
       <div class="spinner" aria-hidden="true"></div>
-      Quotations load ho rahi hain…
+      Loading quotations…
     </div>
 
     <div id="emptyBox" class="empty hidden">
-      <div class="big">Abhi koi quotation nahi hai</div>
-      <p>Quotation app mein ek quotation banao, phir yahan aakar <strong>Refresh</strong> dabao — woh quotation yahan dikh jayegi.</p>
+      <div class="big" id="emptyTitle">No quotations yet</div>
+      <p id="emptyText">Make a quotation in the app, then tap <strong>Refresh</strong> here.</p>
     </div>
 
     <div id="noResultBox" class="empty hidden">
-      <div class="big">Kuch nahi mila</div>
-      <p>Is search se koi quotation nahi mili. Model ya variant ka naam dobara check karke likho, ya search saaf karke saari quotations dekho.</p>
+      <div class="big">No results</div>
+      <p>No quotation matches. Clear the search, or tap <strong>All Cars</strong> above to see every quotation.</p>
     </div>
 
     <div id="grid" class="grid"></div>
   </main>
 
-  <footer>Hyundai Quick Quote — Admin view<br>Quotation banane wala sirf save kar sakta hai, dekhna sirf admin login se hota hai.</footer>
 </div>
 
 <script>
@@ -338,9 +523,114 @@
   var emptyBox    = document.getElementById("emptyBox");
   var noResultBox = document.getElementById("noResultBox");
   var resultLine  = document.getElementById("resultLine");
+  var modelsSection = document.getElementById("modelsSection");
+  var modelGrid   = document.getElementById("modelGrid");
+  var listHead    = document.getElementById("listHead");
+  var sortDiscountBtn = document.getElementById("sortDiscount");
+  var sortNewestBtn   = document.getElementById("sortNewest");
+  var shareTitleEl    = document.getElementById("shareTitle");
+  var shareUrlEl      = document.getElementById("shareUrl");
+  var openAppLinkEl   = document.getElementById("openAppLink");
+  var copyShareBtn    = document.getElementById("copyShareBtn");
+  var liveDealerEl    = document.getElementById("liveDealer");
+  var emptyTitleEl    = document.getElementById("emptyTitle");
+  var emptyTextEl     = document.getElementById("emptyText");
+  var dealerBtns      = document.querySelectorAll(".dealer-btn");
+  var liveNowEl       = document.getElementById("liveNow");
+  var liveUnitEl      = document.getElementById("liveUnit");
+  var liveTodayEl     = document.getElementById("liveToday");
+  var liveNoteEl      = document.getElementById("liveNote");
+  var liveListEl      = document.getElementById("liveList");
+
+  var DEALERS = [
+    { key: "monarch",  label: "Monarch Hyundai" },
+    { key: "navjivan", label: "Navjivan Hyundai" },
+    { key: "ganesh",   label: "Ganesh Hyundai" }
+  ];
 
   var allQuotes = [];
+  var allPresence = [];
+  var presenceState = "loading"; /* "loading" | "ok" | "unavailable" */
   var loading = false;
+  var selectedDealer = "monarch";
+  var selectedModel = "";        /* "" = All cars */
+  var sortMode = "discount";     /* "discount" | "newest" */
+  var liveTimer = null;
+  var liveLoading = false;
+
+  /* Rows saved before dealer sections existed have no dealer value;
+     those are Monarch quotations / Monarch app users. */
+  function dealerKeyOf(row){
+    var v = ((row && row.dealer) || "").toString().trim().toLowerCase();
+    for (var i = 0; i < DEALERS.length; i++){
+      if (DEALERS[i].key === v) return v;
+    }
+    var tx = ((row && row.quote_text) || "").toString();
+    if (tx.indexOf("Navjivan Hyundai") !== -1) return "navjivan";
+    if (tx.indexOf("Ganesh Hyundai") !== -1) return "ganesh";
+    return "monarch";
+  }
+  function dealerLabel(key){
+    for (var i = 0; i < DEALERS.length; i++){
+      if (DEALERS[i].key === key) return DEALERS[i].label;
+    }
+    return "Monarch Hyundai";
+  }
+  function dealerQuotes(){
+    return allQuotes.filter(function(q){
+      return dealerKeyOf(q) === selectedDealer;
+    });
+  }
+  /* App link for a dealership, built from this page's own address:
+     admin.html becomes index.html, with ?dealer= for the chosen dealer
+     (Monarch included, so the link overrides a dealer remembered on
+     that phone from an earlier Navjivan/Ganesh link). */
+  function appLinkFor(dealer){
+    var url;
+    try { url = new URL(window.location.href); }
+    catch(e){ return "index.html?dealer=" + dealer; }
+    url.search = "";
+    url.hash = "";
+    if (/admin\.html$/i.test(url.pathname)){
+      url.pathname = url.pathname.replace(/admin\.html$/i, "index.html");
+    } else if (!/index\.html$/i.test(url.pathname)){
+      url.pathname = url.pathname.replace(/\/?$/, "/") + "index.html";
+    }
+    url.search = "?dealer=" + dealer;
+    return url.toString();
+  }
+  function updateDealerUI(){
+    var counts = { monarch: 0, navjivan: 0, ganesh: 0 };
+    allQuotes.forEach(function(q){ counts[dealerKeyOf(q)]++; });
+    DEALERS.forEach(function(d){
+      var countEl = document.getElementById("dealerCount-" + d.key);
+      if (countEl){
+        countEl.textContent = counts[d.key] + " quotation" + (counts[d.key] === 1 ? "" : "s");
+      }
+    });
+    for (var i = 0; i < dealerBtns.length; i++){
+      var on = dealerBtns[i].getAttribute("data-dealer") === selectedDealer;
+      dealerBtns[i].classList.toggle("on", on);
+      dealerBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var link = appLinkFor(selectedDealer);
+    shareTitleEl.textContent = dealerLabel(selectedDealer) + " app link";
+    shareUrlEl.textContent = link;
+    openAppLinkEl.href = link;
+    liveDealerEl.textContent = "· " + dealerLabel(selectedDealer);
+  }
+  function selectDealer(key){
+    selectedDealer = key;
+    selectedModel = "";
+    sortMode = "discount";
+    updateSortButtons();
+    searchInput.value = "";
+    searchClear.classList.remove("show");
+    copyShareBtn.textContent = "Copy share link";
+    updateDealerUI();
+    renderPresence();
+    render();
+  }
 
   /* ---------- helpers ---------- */
   function showMsg(el, text, kind){
@@ -399,22 +689,24 @@
   }
 
   /* ---------- views ---------- */
-  function showLogin(message){
+  function showLogin(message, kind){
+    stopLive();
     dashView.classList.add("hidden");
     loginView.classList.remove("hidden");
-    if (message) showMsg(loginMsg, message); else hideMsg(loginMsg);
+    if (message) showMsg(loginMsg, message, kind); else hideMsg(loginMsg);
   }
   function showDash(){
     loginView.classList.add("hidden");
     dashView.classList.remove("hidden");
+    startLive();
   }
 
   /* ---------- login ---------- */
   pwToggle.addEventListener("click", function(){
     var show = pwInput.type === "password";
     pwInput.type = show ? "text" : "password";
-    pwToggle.textContent = show ? "Chhupao" : "Dikhao";
-    pwToggle.setAttribute("aria-label", show ? "Password chhupao" : "Password dikhao");
+    pwToggle.textContent = show ? "Hide" : "Show";
+    pwToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
     pwInput.focus();
   });
 
@@ -423,12 +715,12 @@
     var email = emailInput.value.trim();
     var password = pwInput.value;
     if (!email || !password){
-      showMsg(loginMsg, "Email aur password dono daalo, phir Login dabao.");
+      showMsg(loginMsg, "Enter your email and password.");
       return;
     }
     hideMsg(loginMsg);
     loginBtn.disabled = true;
-    loginBtn.textContent = "Login ho raha hai…";
+    loginBtn.textContent = "Logging in…";
 
     fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -450,18 +742,18 @@
       } else {
         var detail = (r.data && (r.data.error_description || r.data.msg || r.data.message)) || "";
         if (/invalid login credentials/i.test(detail)){
-          showMsg(loginMsg, "Email ya password galat hai. Dobara check karke try karo.");
+          showMsg(loginMsg, "Wrong email or password. Please check and try again.");
         } else if (/email not confirmed/i.test(detail)){
-          showMsg(loginMsg, "Ye email abhi confirm nahi hua hai. Supabase dashboard mein user ko confirm karo, phir login karo.");
+          showMsg(loginMsg, "This email is not confirmed yet. Confirm the user in the Supabase dashboard, then log in.");
         } else {
-          showMsg(loginMsg, "Login nahi hua. Email-password check karo aur internet bhi dekh lo, phir dobara try karo." + (detail ? " (" + detail + ")" : ""));
+          showMsg(loginMsg, "Login failed. Check your email, password and internet, then try again." + (detail ? " (" + detail + ")" : ""));
         }
       }
     }).catch(function(){
-      showMsg(loginMsg, "Internet se connect nahi ho paya. Internet check karke dobara try karo.");
+      showMsg(loginMsg, "Could not connect. Check your internet and try again.");
     }).then(function(){
       loginBtn.disabled = false;
-      loginBtn.textContent = "Login karo";
+      loginBtn.textContent = "Login";
     });
   });
 
@@ -469,23 +761,52 @@
   logoutBtn.addEventListener("click", function(){
     setToken("");
     allQuotes = [];
+    allPresence = [];
+    presenceState = "loading";
+    selectedDealer = "monarch";
+    selectedModel = "";
+    sortMode = "discount";
+    updateSortButtons();
+    updateDealerUI();
     grid.textContent = "";
+    modelGrid.textContent = "";
     searchInput.value = "";
     searchClear.classList.remove("show");
-    showLogin("Logout ho gaya. Dobara dekhne ke liye login karo.");
+    showLogin("Logged out. Log in again to view quotations.", "info");
+  });
+
+  /* ---------- dealership sections ---------- */
+  for (var db = 0; db < dealerBtns.length; db++){
+    (function(btn){
+      btn.addEventListener("click", function(){
+        selectDealer(btn.getAttribute("data-dealer"));
+      });
+    })(dealerBtns[db]);
+  }
+  copyShareBtn.addEventListener("click", function(){
+    var link = appLinkFor(selectedDealer);
+    function done(){
+      copyShareBtn.textContent = "Copied ✓";
+      setTimeout(function(){ copyShareBtn.textContent = "Copy share link"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done); });
+    } else {
+      fallbackCopy(link, done);
+    }
   });
 
   /* ---------- load quotations ---------- */
-  refreshBtn.addEventListener("click", function(){ loadQuotes(); });
+  refreshBtn.addEventListener("click", function(){ loadQuotes(); loadPresence(); });
 
   function loadQuotes(){
     if (loading) return;
     var token = getToken();
-    if (!token){ showLogin("Pehle login karo, phir quotations dikhengi."); return; }
+    if (!token){ showLogin("Please log in first."); return; }
 
     loading = true;
     refreshBtn.disabled = true;
-    refreshBtn.textContent = "↻ Load ho raha hai…";
+    refreshBtn.textContent = "↻ Loading…";
     hideMsg(dashMsg);
     loadingBox.classList.remove("hidden");
     emptyBox.classList.add("hidden");
@@ -504,19 +825,19 @@
     }).then(function(r){
       if (r.status === 401 || r.status === 403){
         setToken("");
-        showLogin("Login ka time khatam ho gaya hai. Dobara login karo.");
+        showLogin("Your session has expired. Please log in again.");
         return;
       }
       if (!r.ok || !Array.isArray(r.data)){
         var detail = (r.data && (r.data.message || r.data.hint)) || "";
-        showMsg(dashMsg, "Quotations load nahi hui. Thodi der baad Refresh dabao." + (detail ? " (" + detail + ")" : ""));
+        showMsg(dashMsg, "Could not load quotations. Tap Refresh to try again." + (detail ? " (" + detail + ")" : ""));
         render();
         return;
       }
       allQuotes = r.data;
       render();
     }).catch(function(){
-      showMsg(dashMsg, "Internet se connect nahi ho paya. Internet check karke Refresh dabao.");
+      showMsg(dashMsg, "Could not connect. Check your internet and tap Refresh.");
       render();
     }).then(function(){
       loading = false;
@@ -524,6 +845,116 @@
       refreshBtn.textContent = "↻ Refresh";
       loadingBox.classList.add("hidden");
     });
+  }
+
+  /* ---------- live users ---------- */
+  function agoText(iso){
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return "";
+    var sec = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (sec < 5) return "just now";
+    if (sec < 60) return sec + " sec ago";
+    var min = Math.round(sec / 60);
+    return min + " min ago";
+  }
+
+  function renderPresence(){
+    if (presenceState === "unavailable"){
+      liveNowEl.textContent = "–";
+      liveUnitEl.textContent = "people using the app";
+      liveTodayEl.textContent = "–";
+      liveListEl.textContent = "";
+      liveNoteEl.textContent = "Live tracking is not set up yet. Quotations below still work as normal.";
+      return;
+    }
+    /* only the selected dealership's app users (no dealer value = Monarch) */
+    var rows = allPresence.filter(function(r){
+      return dealerKeyOf(r) === selectedDealer;
+    });
+    var now = Date.now();
+    var midnight = new Date();
+    midnight.setHours(0, 0, 0, 0);
+    var live = [], todayDevices = {};
+    rows.forEach(function(r){
+      var t = new Date(r.last_seen).getTime();
+      if (isNaN(t)) return;
+      if (now - t <= 2 * 60 * 1000) live.push(r);
+      if (t >= midnight.getTime()){
+        todayDevices[String(r.device_id || t)] = true;
+      }
+    });
+    live.sort(function(a, b){
+      return new Date(b.last_seen).getTime() - new Date(a.last_seen).getTime();
+    });
+
+    liveNowEl.textContent = live.length;
+    liveUnitEl.textContent = live.length === 1 ? "person using the app" : "people using the app";
+    liveTodayEl.textContent = Object.keys(todayDevices).length;
+    liveNoteEl.textContent = live.length
+      ? "Showing " + dealerLabel(selectedDealer) + " only. Updates automatically every 30 seconds."
+      : "Nobody is using the " + dealerLabel(selectedDealer) + " app right now. Updates automatically every 30 seconds.";
+
+    liveListEl.textContent = "";
+    var frag = document.createDocumentFragment();
+    live.forEach(function(r){
+      var row = el("div", "live-device");
+      row.appendChild(el("span", "where", "📍 " + (r.location ? String(r.location) : "Location not available")));
+      row.appendChild(el("span", "ago", agoText(r.last_seen)));
+      frag.appendChild(row);
+    });
+    liveListEl.appendChild(frag);
+  }
+
+  function fetchPresence(token, withDealer){
+    var select = withDealer
+      ? "device_id,last_seen,location,dealer"
+      : "device_id,last_seen,location";
+    return fetch(SUPABASE_URL + "/rest/v1/app_presence?select=" + select + "&order=last_seen.desc&limit=500", {
+      method: "GET",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + token
+      }
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok && Array.isArray(data), data: data };
+      });
+    });
+  }
+
+  function loadPresence(){
+    if (liveLoading) return;
+    var token = getToken();
+    if (!token || dashView.classList.contains("hidden")) return;
+    liveLoading = true;
+    fetchPresence(token, true).then(function(r){
+      if (r.ok) return r;
+      /* dealer column not added yet — fall back so Monarch live still works */
+      return fetchPresence(token, false);
+    }).then(function(r){
+      if (r.ok){
+        allPresence = r.data;
+        presenceState = "ok";
+      } else {
+        presenceState = "unavailable";
+      }
+      renderPresence();
+    }).catch(function(){
+      presenceState = "unavailable";
+      renderPresence();
+    }).then(function(){
+      liveLoading = false;
+    });
+  }
+
+  function startLive(){
+    loadPresence();
+    if (liveTimer) clearInterval(liveTimer);
+    liveTimer = setInterval(loadPresence, 30000);
+  }
+  function stopLive(){
+    if (liveTimer) clearInterval(liveTimer);
+    liveTimer = null;
   }
 
   /* ---------- search ---------- */
@@ -540,7 +971,7 @@
 
   function matches(q, term){
     if (!term) return true;
-    var hay = [q.model, q.variant, q.fuel, q.colour]
+    var hay = [q.model, q.variant, q.fuel, q.colour, q.location]
       .map(function(v){ return (v || "").toString().toLowerCase(); })
       .join(" ");
     return term.split(/\s+/).every(function(word){
@@ -548,40 +979,183 @@
     });
   }
 
+  /* ---------- discount + model helpers ---------- */
+  function amount(v){
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function totalDiscount(q){
+    return amount(q.consumer_offer) + amount(q.discount);
+  }
+  function modelLabel(q){
+    var m = (q.model || "").toString().trim();
+    return m || "Hyundai";
+  }
+  function modelKey(q){
+    return modelLabel(q).toLowerCase();
+  }
+  function quoteTime(q){
+    var t = new Date(q.created_at).getTime();
+    return isNaN(t) ? 0 : t;
+  }
+
+  /* ---------- sort toggle ---------- */
+  function updateSortButtons(){
+    var byDiscount = sortMode === "discount";
+    sortDiscountBtn.classList.toggle("on", byDiscount);
+    sortDiscountBtn.setAttribute("aria-pressed", byDiscount ? "true" : "false");
+    sortNewestBtn.classList.toggle("on", !byDiscount);
+    sortNewestBtn.setAttribute("aria-pressed", byDiscount ? "false" : "true");
+  }
+  sortDiscountBtn.addEventListener("click", function(){
+    sortMode = "discount";
+    updateSortButtons();
+    render();
+  });
+  sortNewestBtn.addEventListener("click", function(){
+    sortMode = "newest";
+    updateSortButtons();
+    render();
+  });
+
+  /* ---------- model cards ---------- */
+  function buildModelCard(key, label, count, bestDiscount){
+    var selected = selectedModel === key;
+    var card = el("button", "model-card" + (selected ? " on" : ""));
+    card.type = "button";
+    card.setAttribute("aria-pressed", selected ? "true" : "false");
+    card.setAttribute("aria-label", label + " — " + count + " quotation" + (count === 1 ? "" : "s"));
+
+    var top = el("span", "model-top");
+    top.appendChild(el("span", "model-name", label));
+    top.appendChild(el("span", "model-count", count));
+    card.appendChild(top);
+
+    var sub = el("span", "model-sub");
+    sub.appendChild(el("span", "tap", selected ? "Showing quotations" : "Tap to view"));
+    if (bestDiscount > 0){
+      sub.appendChild(el("span", "best", "Highest discount " + money(bestDiscount)));
+    } else {
+      sub.appendChild(el("span", "best none", "No discount yet"));
+    }
+    card.appendChild(sub);
+
+    card.addEventListener("click", function(){
+      selectedModel = key;
+      /* Tapping a car always puts its highest discount on top. */
+      sortMode = "discount";
+      updateSortButtons();
+      render();
+      if (listHead.scrollIntoView){
+        listHead.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    return card;
+  }
+
+  function renderModelCards(quotes){
+    /* group this dealership's quotations by model, keeping first-seen casing */
+    var groups = {}, order = [];
+    var bestOverall = 0;
+    quotes.forEach(function(q){
+      var key = modelKey(q);
+      if (!groups[key]){
+        groups[key] = { key: key, label: modelLabel(q), count: 0, best: 0 };
+        order.push(key);
+      }
+      groups[key].count++;
+      var d = totalDiscount(q);
+      if (d > groups[key].best) groups[key].best = d;
+      if (d > bestOverall) bestOverall = d;
+    });
+
+    /* if the selected model disappeared after a refresh, fall back to All */
+    if (selectedModel && !groups[selectedModel]) selectedModel = "";
+
+    var list = order.map(function(k){ return groups[k]; });
+    list.sort(function(a, b){
+      if (b.count !== a.count) return b.count - a.count;
+      return a.label.localeCompare(b.label);
+    });
+
+    modelGrid.textContent = "";
+    var frag = document.createDocumentFragment();
+    frag.appendChild(buildModelCard("", "All Cars", quotes.length, bestOverall));
+    list.forEach(function(g){
+      frag.appendChild(buildModelCard(g.key, g.label, g.count, g.best));
+    });
+    modelGrid.appendChild(frag);
+  }
+
   /* ---------- render ---------- */
   function render(){
     var term = searchInput.value.trim().toLowerCase();
-    var shown = allQuotes.filter(function(q){ return matches(q, term); });
+    /* everything below is only the selected dealership's section */
+    var quotes = dealerQuotes();
+    updateDealerUI();
 
     /* stats */
     var todayCount = 0, models = {};
-    allQuotes.forEach(function(q){
+    quotes.forEach(function(q){
       if (isToday(q.created_at)) todayCount++;
-      if (q.model) models[String(q.model).toLowerCase()] = true;
+      models[modelKey(q)] = true;
     });
-    document.getElementById("statTotal").textContent = allQuotes.length;
+    document.getElementById("statTotal").textContent = quotes.length;
     document.getElementById("statToday").textContent = todayCount;
-    document.getElementById("statModels").textContent = Object.keys(models).length;
+    document.getElementById("statModels").textContent = quotes.length ? Object.keys(models).length : 0;
 
-    if (allQuotes.length === 0){
-      resultLine.textContent = "";
+    modelsSection.classList.toggle("hidden", quotes.length === 0);
+    if (quotes.length) renderModelCards(quotes);
+
+    var shown = quotes.filter(function(q){
+      if (selectedModel && modelKey(q) !== selectedModel) return false;
+      return matches(q, term);
+    });
+
+    shown.sort(function(a, b){
+      if (sortMode === "discount"){
+        var diff = totalDiscount(b) - totalDiscount(a);
+        if (diff !== 0) return diff;
+      }
+      return quoteTime(b) - quoteTime(a);
+    });
+
+    var selectedLabel = "All Cars";
+    if (selectedModel){
+      for (var i = 0; i < quotes.length; i++){
+        if (modelKey(quotes[i]) === selectedModel){
+          selectedLabel = modelLabel(quotes[i]);
+          break;
+        }
+      }
+    }
+    var sortText = sortMode === "discount" ? "highest discount first" : "newest first";
+    var dealerName = dealerLabel(selectedDealer);
+
+    if (quotes.length === 0){
+      resultLine.textContent = dealerName + " — no quotations yet";
+      emptyTitleEl.textContent = "No " + dealerName + " quotations yet";
+      emptyTextEl.textContent = "Quotations made from the " + dealerName +
+        " app link above will show in this section. Tap Refresh after the first quotation is made.";
       emptyBox.classList.remove("hidden");
       noResultBox.classList.add("hidden");
     } else if (shown.length === 0){
-      resultLine.textContent = "";
+      resultLine.textContent = dealerName + " · " + selectedLabel + " — no quotations";
       emptyBox.classList.add("hidden");
       noResultBox.classList.remove("hidden");
     } else {
       emptyBox.classList.add("hidden");
       noResultBox.classList.add("hidden");
-      resultLine.textContent = term
-        ? shown.length + " quotation mili (total " + allQuotes.length + " mein se) — nayi wali sabse upar"
-        : allQuotes.length + " quotation" + (allQuotes.length === 1 ? "" : "s") + " — nayi wali sabse upar";
+      resultLine.textContent = dealerName + " · " + selectedLabel + " — " + shown.length +
+        " quotation" + (shown.length === 1 ? "" : "s") + " · " + sortText;
     }
 
     grid.textContent = "";
     var frag = document.createDocumentFragment();
-    shown.forEach(function(q){ frag.appendChild(buildCard(q)); });
+    shown.forEach(function(q, idx){
+      var isTop = sortMode === "discount" && idx === 0 && totalDiscount(q) > 0;
+      frag.appendChild(buildCard(q, isTop));
+    });
     grid.appendChild(frag);
   }
 
@@ -592,7 +1166,7 @@
     return row;
   }
 
-  function buildCard(q){
+  function buildCard(q, isTop){
     var card = el("article", "card");
 
     /* head: model + variant | date/time */
@@ -607,31 +1181,75 @@
     head.appendChild(when);
     card.appendChild(head);
 
-    /* chips: fuel / colour / registration */
+    /* chips: dealership / fuel / colour / registration */
     var chips = el("div", "chips");
+    chips.appendChild(el("span", "chip dealer", dealerLabel(dealerKeyOf(q))));
     if (q.fuel) chips.appendChild(el("span", "chip", "⛽ " + q.fuel));
     if (q.colour) chips.appendChild(el("span", "chip", "🎨 " + q.colour));
     if (q.registration) chips.appendChild(el("span", "chip reg", "📋 " + q.registration));
     if (chips.childNodes.length) card.appendChild(chips);
 
+    /* total discount — consumer offer + discount combined, shown up front */
+    var offer = amount(q.consumer_offer);
+    var extra = amount(q.discount);
+    var totalDisc = offer + extra;
+    if (totalDisc > 0){
+      var banner = el("div", "discount-banner" + (isTop ? " top" : ""));
+      var dLeft = el("div");
+      dLeft.appendChild(el("div", "d-label", isTop ? "★ Highest Discount" : "Total Discount"));
+      if (offer > 0 && extra > 0){
+        dLeft.appendChild(el("div", "d-break",
+          "Consumer Offer " + money(offer) + " + Discount " + money(extra)));
+      } else if (offer > 0){
+        dLeft.appendChild(el("div", "d-break", "Consumer Offer"));
+      } else {
+        dLeft.appendChild(el("div", "d-break", "Discount"));
+      }
+      banner.appendChild(dLeft);
+      banner.appendChild(el("div", "d-amount", money(totalDisc)));
+      card.appendChild(banner);
+    } else {
+      card.appendChild(el("div", "no-discount", "No discount given"));
+    }
+
+    /* location (when saved) + Google Maps link */
+    var lat = Number(q.latitude), lng = Number(q.longitude);
+    var hasCoords = q.latitude !== null && q.latitude !== undefined && q.latitude !== "" &&
+                    q.longitude !== null && q.longitude !== undefined && q.longitude !== "" &&
+                    isFinite(lat) && isFinite(lng);
+    if (q.location || hasCoords){
+      var loc = el("div", "loc");
+      loc.appendChild(el("span", "loc-label", "Location"));
+      var locText = q.location ? String(q.location) : (lat.toFixed(5) + ", " + lng.toFixed(5));
+      if (hasCoords){
+        var mapLink = el("a", "loc-link", "📍 " + locText);
+        mapLink.href = "https://www.google.com/maps?q=" + lat + "," + lng;
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener";
+        mapLink.setAttribute("aria-label", "Open location in Google Maps: " + locText);
+        loc.appendChild(mapLink);
+      } else {
+        loc.appendChild(el("span", "loc-text", "📍 " + locText));
+      }
+      card.appendChild(loc);
+    }
+
     /* prices */
     var prices = el("div", "prices");
     prices.appendChild(priceRow("Ex-Showroom", money(q.ex_showroom)));
     prices.appendChild(priceRow("Total Price", money(q.total_price)));
-    if (Number(q.consumer_offer) > 0)
-      prices.appendChild(priceRow("Consumer Offer", "− " + money(q.consumer_offer), "minus"));
-    if (Number(q.discount) > 0)
-      prices.appendChild(priceRow("Discount", "− " + money(q.discount), "minus"));
+    if (totalDisc > 0)
+      prices.appendChild(priceRow("Total Discount", "− " + money(totalDisc), "minus"));
     prices.appendChild(priceRow("Final Price", money(q.final_price), "final"));
     card.appendChild(prices);
 
     /* expandable full quote */
     if (q.quote_text){
       var actions = el("div", "card-actions");
-      var toggle = el("button", "btn btn-small", "Poori quotation dekho ▾");
+      var toggle = el("button", "btn btn-small", "View full quotation ▾");
       toggle.type = "button";
       toggle.setAttribute("aria-expanded", "false");
-      var copyBtn = el("button", "btn btn-small hidden", "Copy karo");
+      var copyBtn = el("button", "btn btn-small hidden", "Copy");
       copyBtn.type = "button";
       actions.appendChild(toggle);
       actions.appendChild(copyBtn);
@@ -642,7 +1260,7 @@
 
       toggle.addEventListener("click", function(){
         var open = full.classList.toggle("open");
-        toggle.textContent = open ? "Quotation band karo ▴" : "Poori quotation dekho ▾";
+        toggle.textContent = open ? "Hide quotation ▴" : "View full quotation ▾";
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         copyBtn.classList.toggle("hidden", !open);
       });
@@ -650,8 +1268,8 @@
       copyBtn.addEventListener("click", function(){
         var text = String(q.quote_text || "");
         function done(){
-          copyBtn.textContent = "Copy ho gaya ✓";
-          setTimeout(function(){ copyBtn.textContent = "Copy karo"; }, 1800);
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(function(){ copyBtn.textContent = "Copy"; }, 1800);
         }
         if (navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
@@ -676,6 +1294,7 @@
   }
 
   /* ---------- start ---------- */
+  updateDealerUI();
   if (getToken()){
     showDash();
     loadQuotes();

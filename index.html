@@ -536,6 +536,60 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
  #barActs button{font-size:15.5px}
 }
 @media print{html,body{overflow-x:visible}#installBtn{display:none!important}}
+
+/* ===== Compact down side: short fold headers + slim bottom bar ===== */
+.acc{margin-top:8px;border-radius:13px}
+.acc summary{box-sizing:border-box;min-height:46px;padding:10px 14px;gap:10px;font-size:15px}
+.acc summary::after{width:26px;height:26px;font-size:18px;line-height:24px}
+.accbody{padding:2px 14px 14px}
+#setSec summary{padding:10px 14px;font-size:15px}
+.sec{margin-top:8px;padding:12px 14px;border-radius:13px}
+.sec h2,#featHead{font-size:15px;margin-bottom:9px}
+.cp{min-height:46px;padding:10px;border-radius:11px;font-size:15px}
+#addq{min-height:50px;margin-top:10px;font-size:16px}
+#wa,#cmpShare{min-height:50px;font-size:16px}
+.tg{padding:10px 0;font-size:15px}
+.sw button{min-height:42px;padding:7px 16px}
+/* Bottom bar: two slim rows — Change variant + final price, then
+   small PDF/JPG toggle inline with WhatsApp / Download */
+.bar{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pick pick fin" "fmt acts acts";align-items:center;gap:7px 8px;padding-top:8px;padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body:not(.hasq) .bar{grid-template-areas:"pick pick pick"}
+.bar .pick{min-height:42px;padding:6px 12px;border-radius:11px;font-size:15px;line-height:1.15}
+.pick small{font-size:11px;margin-top:1px}
+#barFin small{font-size:9.5px}
+#barFin b{font-size:20px;line-height:1.1}
+#fmtRow{gap:0}
+.fmtLbl,.fmtHint{display:none}
+.fmtSeg{flex:none;width:104px;max-width:none;padding:3px;border-radius:11px}
+.fmtSeg button{min-height:36px;padding:5px 4px;border-radius:8px;font-size:14px}
+#barActs{gap:7px}
+#barActs button{min-height:44px;padding:7px 4px;border-radius:11px;font-size:14.5px;line-height:1.15}
+main{padding-bottom:136px}
+@media (max-width:360px){
+ .fmtSeg{width:94px}
+ #barFin b{font-size:18px}
+ .bar .pick{font-size:14px;padding:6px 10px}
+ #barActs button{font-size:13.5px}
+}
+@media (min-width:600px) and (max-width:899px){
+ .fmtSeg{width:120px}
+ #barActs button{font-size:15.5px}
+ #barFin b{font-size:22px}
+}
+@media (min-width:900px){
+ .bar{grid-template-columns:minmax(0,1fr) auto auto 420px;grid-template-areas:"pick fin fmt acts";padding-top:10px;padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body:not(.hasq) .bar{grid-template-areas:"pick pick pick pick"}
+ .bar .pick{min-height:46px}
+ .fmtSeg{width:170px}
+ .fmtSeg button{min-height:38px}
+ #barActs button{min-height:46px;font-size:15.5px}
+ main{padding-bottom:104px}
+}
+@media (min-width:900px) and (max-width:1180px){
+ .bar{grid-template-columns:minmax(0,1fr) auto auto 330px}
+ .fmtSeg{width:140px}
+ #barFin b{font-size:19px}
+}
 </style></head><body><main>
 <header class="hdr"><div><h1>Hyundai Quick Quote</h1><div class="sub" id="rdy">Loading… if this line does not change, open this file in Chrome or Safari</div><div class="dealerNow" id="dealerNow" aria-live="polite" hidden></div></div><span class="easy">Easy Layout</span></header><div id="err" class="avail" style="color:#c00"></div><div class="hdrbtns"><button id="installBtn" class="tgb" type="button" hidden>📲 Install App</button><a href="admin.html" class="tgb">Admin</a><button id="theme" class="tgb" type="button">Dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><details class="acc" id="setSec" hidden><summary><span>Settings · Dealer: <b id="dealerSum"></b></span></summary><div class="accbody"><div style="font-weight:800">Dealer name on PDF / JPG title</div><div class="dealerSw" role="group" aria-label="Choose dealer"><button type="button" data-dealer="monarch" aria-label="Set dealer Monarch Hyundai" aria-pressed="false">Monarch</button><button type="button" data-dealer="navjivan" aria-label="Set dealer Navjivan Hyundai" aria-pressed="false">Navjivan</button><button type="button" data-dealer="ganesh" aria-label="Set dealer Ganesh Hyundai" aria-pressed="false">Ganesh</button></div><div class="avail">Tap your dealer to change the name on the PDF / JPG and WhatsApp title. It is remembered on this phone, so change it here if the wrong dealer name is coming.</div></div></details><nav class="steps" aria-label="Quotation steps"><button type="button" data-step="1" class="on">1 · Model</button><button type="button" data-step="2">2 · Variant</button><button type="button" data-step="3">3 · Price</button></nav>
 <div id="adminPriceNote" class="avail" style="display:none;margin:0 2px 10px;font-weight:700;color:var(--navy)" aria-live="polite"></div>

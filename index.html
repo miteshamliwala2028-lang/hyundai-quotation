@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Hyundai Quote">
 <title>Hyundai Quick Quote</title>
-<meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items, EMI compare (3/5/7 years with down-payment slider), running cost for the selected car's fuel only, Add to quote list (up to 3 variants) for a full side-by-side price compare table on screen and in the PDF, and a two-variant compare with a Share compare PDF button (full price table, difference and extra features); the full price compare is also added to the quote PDF when a second variant is chosen. Easy Layout: Step 1 choose model, Step 2 choose variant with fast fuel and Manual/Automatic filter chips, variant search, Price low-to-high or Name sort, compact rows, variant count, recently used variant pinned on top marked Recent and the selected variant highlighted, Step 3 price with sticky Final On-Road, PDF / JPG format toggle and WhatsApp / Download buttons in the chosen format; extra boxes stay closed until tapped. Prices can be updated from Admin (Supabase price_overrides, brand=hyundai) without uploading a new file; last fetched prices are cached on the phone for offline use and prices edited on the phone still win. Dealer (Monarch/Navjivan/Ganesh) comes from the ?dealer= link; the Settings dealer selector and header Dealer line show only to admin (admin login token or ?admin=1), never to normal users; the dealer name still comes on the PDF/JPG/WhatsApp title and Admin saving.">
+<meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items (any row set to No is left out of the PDF/JPG/WhatsApp text/compare/quote-list output entirely, with no '-' row), EMI compare (3/5/7 years with down-payment slider), running cost for the selected car's fuel only, Add to quote list (up to 3 variants) for a full side-by-side price compare table on screen and in the PDF, and a two-variant compare with a Share compare PDF button (full price table, difference and extra features); the full price compare is also added to the quote PDF when a second variant is chosen. Easy Layout: Step 1 choose model, Step 2 choose variant with fast fuel and Manual/Automatic filter chips, variant search, Price low-to-high or Name sort, compact rows, variant count, recently used variant pinned on top marked Recent and the selected variant highlighted, Step 3 price with sticky Final On-Road, PDF / JPG format toggle and WhatsApp / Download buttons in the chosen format; extra boxes stay closed until tapped. Prices can be updated from Admin (Supabase price_overrides, brand=hyundai) without uploading a new file; last fetched prices are cached on the phone for offline use and prices edited on the phone still win. Dealer (Monarch/Navjivan/Ganesh) comes from the ?dealer= link; the Settings dealer selector and header Dealer line show only to admin (admin login token or ?admin=1), never to normal users; the dealer name still comes on the PDF/JPG/WhatsApp title and Admin saving.">
 <style>
 :root{--bg:#f5f7fa;--fg:#14202e;--mut:#6b7785;--card:#fff;--line:#e3e8ee;--navy:#002c5f;--inp:#fff;--inpfg:#002c5f;--rowa:#e8f1fb;--tot:#d4e4f7;--rowb:#eff2f6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#0f141b;--fg:#e8eef5;--mut:#93a0b0;--card:#1a222d;--line:#2b3644;--navy:#4d86e8;--inp:#1f2a38;--inpfg:#9cc2ff;--rowa:#1d3050;--tot:#27406a;--rowb:#222d3b;color-scheme:dark}
@@ -740,7 +740,7 @@ function pdfOld(d){
  const row=(l,v,k)=>{y-=H;R(X,y,W1,H,k);R(X+W1,y,W2,H,k);const w=k==='dg';
   T(X+(W1-W(l,10))/2,y+8,l,10,1,w);T(X+W1+(W2-W(v,10))/2,y+8,v,10,1,w)};
  row('MODEL',d.model,'g');row('VARIANT',d.variant,'o');row('FUEL TYPE',d.fuel,'o');row('COLOUR',d.colour||'-','o');row('REGISTRATION',d.reg||'-','o');
- d.rows.forEach(r=>row(r[0],r[1],'b'));
+ d.rows.forEach(r=>{if(r[1]!==null&&r[1]!==undefined)row(r[0],r[1],'b')});
  row('TOTAL ON-ROAD PRICE',d.total,'y');row('CONSUMER OFFER',d.offer,'gr');row('ADD DISCOUNT',d.disc,'gr');row('FINAL ON-ROAD PRICE',d.final,'dg');
  y-=22;if(d.emi){T(X,y,'EMI (indicative)',12,1);y-=18;[['Loan amount',d.emi.loan],['Interest rate',d.emi.rate],['Tenure',d.emi.yrs],['Monthly EMI',d.emi.emi],['Down payment needed',d.emi.down]].forEach(a=>{T(X,y,a[0]+':  '+a[1],10);y-=15});y-=6}
  T(X,y,'Amounts in Rupees. Prices are subject to change without notice and apply at the time of delivery.',8);
@@ -766,10 +766,10 @@ function mk(){const items=quoteItems(),P=x=>x?'Rs '+N(x):'-';
  const rd=o.rc?runData():null;
  const rc=rd?{km:N(rd.km),rows:[{label:rd.row.label,perKm:rd.row.perKm==null?'-':'Rs '+rd.row.perKm.toFixed(2)+' per km',month:rd.row.month==null?'-':'Rs '+N(Math.round(rd.row.month))+'/month'}],saving:''}:null;
  const cmpd=CART.length?null:cmpData();
- const compare=cmpd?{nameA:cmpd.nameA,nameB:cmpd.nameB,rows:cmpd.rows.map(r=>[r[0],typeof r[1]==='number'?P(r[1]):(r[1]||'-'),typeof r[2]==='number'?P(r[2]):(r[2]||'-'),r[3]]),diffText:cmpd.diffText}:null;
+ const compare=cmpd?{nameA:cmpd.nameA,nameB:cmpd.nameB,rows:cmpd.rows.filter(r=>!(r[1]===null&&r[2]===null)).map(r=>[r[0],typeof r[1]==='number'?P(r[1]):(r[1]==null?'':r[1]||'-'),typeof r[2]==='number'?P(r[2]):(r[2]==null?'':r[2]||'-'),r[3]]),diffText:cmpd.diffText}:null;
  const d={date:new Date().toLocaleDateString('en-IN'),cust:'',seller:youDetails().seller,contact:youDetails().contact,ht:true,hc:true,items:its,emi,rc,compare,feat:(feat&&feat.length)?feat:null};
  const tx=[(d.ht?'HYUNDAI QUOTATION':'QUOTATION')+' - '+DEALER.short];const _fl=fromLine(d.seller,d.contact,'Ph','  ');if(_fl)tx.push(_fl);tx.push('Date: '+d.date+(d.cust?'  Customer: '+d.cust:''));
- its.forEach(it=>{tx.push('',it.model+' '+it.variant+' ('+it.fuel+')  Colour: '+it.colour);it.lines.forEach(r=>{if(r[1]!==null)tx.push(r[0]+': '+r[1]);else if(r[0]!=='TCS')tx.push(r[0]+': -')});tx.push('TOTAL ON-ROAD: '+it.total,'Offer: '+it.offer,'Discount: '+it.disc,'FINAL ON-ROAD: '+it.final)});
+ its.forEach(it=>{tx.push('',it.model+' '+it.variant+' ('+it.fuel+')  Colour: '+it.colour);it.lines.forEach(r=>{if(r[1]!==null)tx.push(r[0]+': '+r[1])});tx.push('TOTAL ON-ROAD: '+it.total,'Offer: '+it.offer,'Discount: '+it.disc,'FINAL ON-ROAD: '+it.final)});
  if(emi){tx.push('','EMI (indicative)'+(emi.forName?' - '+emi.forName:''),'Loan amount: '+emi.loan,'Interest rate: '+emi.rate,'Down payment needed: '+emi.down,'EMI options:');emi.opts.forEach(x=>tx.push(x.yrs+': '+x.emi+' (total interest '+x.interest+')'))}
  if(rc){tx.push('','Running cost ('+rc.km+' km/month)');rc.rows.forEach(r=>tx.push(r.label+': '+r.month+' ('+r.perKm+')'));if(rc.saving)tx.push(rc.saving)}
  if(compare){tx.push('','PRICE COMPARE',compare.nameA+'  vs  '+compare.nameB);compare.rows.forEach(r=>tx.push(r[0]+': '+r[1]+'  vs  '+r[2]));tx.push('Difference: '+compare.diffText)}
@@ -1118,7 +1118,7 @@ function renderCart(){const b=$('cartBox');const ab=$('addq');if(ab)ab.textConte
   addRow('FUEL TYPE',CART.map(it=>it.v[2]),'',1);
   addRow('COLOUR',CART.map(it=>it.col||'-'),'',1);
   addRow('REGISTRATION',CART.map(it=>it.reg||'-'),'',1);
-  LINES.forEach((ln,j)=>{if(j===1&&calcs.every(c=>c.vals[j][2]))return;addRow(ln[0],calcs.map(c=>c.vals[j][2]?'-':(c.vals[j][1]?N(c.vals[j][1]):'-')))});
+  LINES.forEach((ln,j)=>{if(calcs.every(c=>c.vals[j][2]))return;addRow(ln[0],calcs.map(c=>c.vals[j][2]?'':(c.vals[j][1]?N(c.vals[j][1]):'-')))});
   addRow('TOTAL ON-ROAD',calcs.map(c=>N(c.total)),'tot');
   addRow('CONSUMER OFFER',calcs.map(c=>c.off?N(c.off):'-'));
   addRow('ADD DISCOUNT',calcs.map(c=>c.dis?N(c.dis):'-'));
@@ -1468,7 +1468,7 @@ function cmpData(){if(!cur||!cmp||!$('v4')||!$('off'))return null;
  const diffText=d===0?'Same final on-road price for both variants'
   :'Rs '+N(Math.abs(d))+' '+(d>0?'more':'less')+' for '+nameB+' - '+nameB+' is Rs '+N(Math.abs(d))+' '+(d>0?'costlier':'cheaper')+' than '+nameA;
  const fullRows=[['MODEL',cur[0],cmp[0],'g'],['VARIANT',lab(cur),lab(cmp),'o'],['FUEL TYPE',cur[2],cmp[2],'o']];
- LINES.forEach((ln,j)=>{if(j===1&&A.vals[j][2]&&B.vals[j][2])return;fullRows.push([ln[0],A.vals[j][2]?null:A.vals[j][1],B.vals[j][2]?null:B.vals[j][1],'b'])});
+ LINES.forEach((ln,j)=>{if(A.vals[j][2]&&B.vals[j][2])return;fullRows.push([ln[0],A.vals[j][2]?null:A.vals[j][1],B.vals[j][2]?null:B.vals[j][1],'b'])});
  fullRows.push(['TOTAL ON-ROAD',A.total,B.total,'y'],['CONSUMER OFFER',A.off,B.off,'gr'],['ADD DISCOUNT',A.dis,B.dis,'gr'],['FINAL ON-ROAD',A.final,B.final,'dg']);
  return{nameA,nameB,exA:A.ex,totalA:A.total,finalA:A.final,exB:B.ex,totalB:B.total,finalB:B.final,diff:d,diffText,onlyA,onlyB,hasFeat:!!(frA&&frB),rows:fullRows}}
 function renderCompare(){const b=$('cmpBox');if(!b||!cur)return;
@@ -1477,7 +1477,7 @@ function renderCompare(){const b=$('cmpBox');if(!b||!cur)return;
  const sig=[vkey(cur),vkey(cmp),rows.map(([,i])=>$('v'+i).value).join(','),JSON.stringify(cmpPrices(cmp)),o.smc,o.pp,o.ew,o.sot,o.acc,off,dis].join('|');
  if(sig===cmpKey)return;cmpKey=sig;
  const cd=cmpData();if(!cd)return;
- const fmt=x=>typeof x==='number'?(x?N(x):'-'):esc(x||'-');
+ const fmt=x=>typeof x==='number'?(x?N(x):'-'):esc(x==null?'':x||'-');
  let h='<div class="cmpg"><div></div><div class="ch">'+esc(cd.nameA)+'</div><div class="ch">'+esc(cd.nameB)+'</div>'
  +cd.rows.map(r=>'<div>'+esc(r[0])+'</div><div>'+fmt(r[1])+'</div><div>'+fmt(r[2])+'</div>').join('')
  +'<div class="diff">Difference</div><div class="diff" style="grid-column:2/4">'+(cd.diff===0?'Same final price':N(Math.abs(cd.diff))+(cd.diff>0?' more':' less')+' for '+esc(cd.nameB))+'</div></div>'
@@ -1507,7 +1507,7 @@ function cmpPdfBuild(d){
  [[hdrA,0],[hdrB,1]].forEach(([lines,i])=>{const x=MX+LW+i*CW;R(x,fy,CW,hdrH,'g');lines.forEach((l,j)=>T(x+6,fy+hdrH-16-j*11,l,8.5,1))});
  cmpRows.forEach(r=>{
   fy-=H;const k=r[3]||'b',w=k==='dg';R(MX,fy,LW,H,k);T(MX+6,fy+7,r[0],9,1,w);
-  [r[1],r[2]].forEach((v,i)=>{const x=MX+LW+i*CW,txt=typeof v==='number'?P(v):(v||'-'),zz=Math.min(9,(CW-8)/Math.max(1,cl(txt).length*.53));R(x,fy,CW,H,k);T(x+Math.max(4,(CW-W(txt,zz))/2),fy+7,txt,zz,1,w)})});
+  [r[1],r[2]].forEach((v,i)=>{const x=MX+LW+i*CW,txt=typeof v==='number'?P(v):(v==null?'':v||'-'),zz=Math.min(9,(CW-8)/Math.max(1,cl(txt).length*.53));R(x,fy,CW,H,k);T(x+Math.max(4,(CW-W(txt,zz))/2),fy+7,txt,zz,1,w)})});
  fy-=8;wrap('Difference: '+d.diffText,84).forEach(l=>{need(16);fy-=13;T(MX,fy,l,9.5,1)});
  fy-=6;wrap('Compared variant uses its saved prices if edited before, otherwise list prices, with the same optional items, consumer offer and discount as the first variant. Amounts in Rupees. Prices are subject to change without notice.',96).forEach(l=>{need(14);fy-=12;T(MX,fy,l,8)});
  const featSec=(title,arr)=>{need(34);fy-=20;wrap(title,72).forEach(l=>{T(MX,fy,l,11,1);fy-=15});
@@ -1617,7 +1617,7 @@ function pdfBuild(d){
  row('FUEL TYPE',its.map(i=>i.fuel),'o');
  row('COLOUR',its.map(i=>i.colour),'o');
  row('REGISTRATION',its.map(i=>i.reg),'o');
- its[0].lines.forEach((ln,j)=>{if(j===1&&its.every(i=>i.lines[j][1]===null))return;row(ln[0],its.map(i=>i.lines[j][1]||'-'),'b')});
+ its[0].lines.forEach((ln,j)=>{if(its.every(i=>i.lines[j][1]===null))return;row(ln[0],its.map(i=>i.lines[j][1]||''),'b')});
  row('TOTAL ON-ROAD PRICE',its.map(i=>i.total),'y');
  row('CONSUMER OFFER',its.map(i=>i.offer),'gr');
  row('ADD DISCOUNT',its.map(i=>i.disc),'gr');
@@ -1748,7 +1748,7 @@ function _cmpTable(o,MX,TW,y,nameA,nameB,rows){
  [[hdrA,0],[hdrB,1]].forEach(([lines,i])=>{const x=MX+LW2+i*CW2;
   o.R(x,y,CW2,hdrH,'g');lines.forEach((l,j)=>o.T(x+6,y+16+j*12,l,9,1))});
  y+=hdrH;
- const P=v=>typeof v==='number'?(v?'Rs '+N(v):'-'):(v||'-');
+ const P=v=>typeof v==='number'?(v?'Rs '+N(v):'-'):(v==null?'':v||'-');
  rows.forEach(r=>{const k=r[3]||'b',wht=k==='dg';
   o.R(MX,y,LW2,Hr,k);o.T(MX+6,y+Hr/2+3.5,r[0],_fit(r[0],LW2-10,9,1),1,wht);
   [r[1],r[2]].forEach((v,i)=>{const x=MX+LW2+i*CW2,txt=P(v);
@@ -1776,8 +1776,8 @@ function quoteLayout(d){
  row('COLOUR',its.map(i=>i.colour),'o');
  row('REGISTRATION',its.map(i=>i.reg),'o');
  its[0].lines.forEach((ln,j)=>{
-  if(j===1&&its.every(i=>i.lines[j][1]===null))return;
-  row(ln[0],its.map(i=>i.lines[j][1]||'-'),'b')});
+  if(its.every(i=>i.lines[j][1]===null))return;
+  row(ln[0],its.map(i=>i.lines[j][1]||''),'b')});
  row('TOTAL ON-ROAD PRICE',its.map(i=>i.total),'y');
  row('CONSUMER OFFER',its.map(i=>i.offer),'gr');
  row('ADD DISCOUNT',its.map(i=>i.disc),'gr');

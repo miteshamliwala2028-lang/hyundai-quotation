@@ -703,7 +703,7 @@ function search(){const t=$('s').value.toLowerCase().split(/\s+/).filter(Boolean
  if(recent.length)h+='<div class="gh">Recent</div>'+recent.map(x=>row(x,true)).join('');
  if(rest.length)h+=(recent.length?'<div class="gh">All variants</div>':'')+rest.map(x=>row(x,false)).join('');
  R.innerHTML=h}
-function openVariants(model,query,mode){pickMode=mode||'main';
+function openVariants(model,query,mode){pickMode=mode||'main';vFuel='All';vTrans='All';
  const on=document.querySelector('.steps button.on');
  window.__prevStep=pickMode==='cmp'?3:(on?+on.dataset.step:1);
  if(window.setEasyStep)setEasyStep(2);
@@ -730,14 +730,14 @@ $('res').onclick=e=>{
  else{cur=v;loanEdit=false;pushRecent(v);build()}};
 const rows=[['EXSHOWROOM',4,'b'],['TCS',5,'b'],['INSURANCE',6,'b'],['RTO',7,'b'],['SMC',8,'b','smc'],['paint protection',9,'b','pp'],['EW 4TH YEAR 80K KM(OPT)',10,'b','ew'],['2YEAR 40K SOT(OPT)',11,'b','sot'],['BASIC ACCESSORIES(OPT)',12,'b','acc']];
 let tcsWas=null;function tcsApplies(ex){return Math.max(0,+ex||0)>1000000}
-function build(){o.emi=0;o.rc=0;dpPct=20;loanEdit=false;const v=cur,m=v[0];$('cur').textContent=m+' · '+lab(v)+' · '+v[2];const pl=$('pickLbl');if(pl){pl.textContent='Change variant';pl.dataset.en='Change variant'}
+function build(){o={smc:1,pp:1,ew:1,sot:1,acc:1,emi:0,rc:0,fa:0};dpPct=20;loanEdit=false;const v=cur,m=v[0];$('cur').textContent=m+' · '+lab(v)+' · '+v[2];const pl=$('pickLbl');if(pl){pl.textContent='Change variant';pl.dataset.en='Change variant'}
  const cl=(C[m]||[]);
  let h='<div class="pcwrap"><div class="pcmain"><div class="priceHead"><div><div class="stepLbl">Step 3 · Price</div><h2>'+m+' '+lab(v)+'</h2><div class="avail">'+v[2]+' · Tap any price to edit it</div></div><button class="cp" id="changeVar" type="button">Change</button></div><div class="blk"><div class="r g"><div>MODEL</div><div>'+m+'</div></div><div class="r o"><div>VARIANT</div><div>'+lab(v)+'</div></div><div class="r o"><div>FUEL TYPE</div><div>'+v[2]+'</div></div>'
- +'<div class="r o"><div>COLOUR</div><div><select id="col"><option value="">Select colour</option>'+cl.map(c=>'<option>'+c+'</option>').join('')+'</select></div></div>'
- +'<div class="r o"><div>REGISTRATION</div><div><input id="reg" value="GJ05"></div></div>';
+ +'<div class="r o"><div>COLOUR</div><div><select id="col" aria-label="Select colour"><option value="">Select colour</option>'+cl.map(c=>'<option>'+c+'</option>').join('')+'</select></div></div>'
+ +'<div class="r o"><div>REGISTRATION</div><div><input id="reg" value="GJ05" aria-label="Registration"></div></div>';
  for(const [l,i,c,k] of rows){const inp='<input id="v'+i+'" type="number" inputmode="numeric" min="0" step="1" value="'+(v[i]||0)+'" aria-label="'+l+' price">';
   h+='<div class="r '+c+(k&&!o[k]?' off':'')+'"'+(i===5?' id="tcsRow" style="display:'+(tcsApplies(v[4])?'':'none')+'"':'')+'><div>'+l+'</div><div>'+(k?'<div class="prow">'+inp+'<div class="sw mini" data-k="'+k+'"><button type="button" data-v="1" aria-label="Include '+l+' in price">Yes</button><button type="button" data-v="0" aria-label="Exclude '+l+' from price">No</button></div></div>':inp)+'</div></div>'}
- h+='<div class="r y"><div>TOTAL ONROAD PRICE</div><div id="tot"></div></div><div class="r gr"><div>CONSUMER OFFER</div><div><input id="off" type="number" inputmode="numeric"></div></div><div class="r gr"><div>ADD DISCOUNT</div><div><input id="dis" type="number" inputmode="numeric"></div></div><div class="r dg"><div>FINAL ONROAD PRICE</div><div id="fin"></div></div></div>'
+ h+='<div class="r y"><div>TOTAL ONROAD PRICE</div><div id="tot"></div></div><div class="r gr"><div>CONSUMER OFFER</div><div><input id="off" type="number" inputmode="numeric" min="0" aria-label="Consumer offer amount"></div></div><div class="r gr"><div>ADD DISCOUNT</div><div><input id="dis" type="number" inputmode="numeric" min="0" aria-label="Add discount amount"></div></div><div class="r dg"><div>FINAL ONROAD PRICE</div><div id="fin"></div></div></div>'
  +'<div class="avail" style="margin-top:10px">Colours for this model: '+(cl.join(', ')||'-')+'</div><button class="cp" id="addq" type="button">Add to quote list</button><div class="avail" id="addMsg" aria-live="polite"></div><button class="cp" id="resetP" type="button" style="display:none">Reset prices to list prices</button></div><div id="cartBox" class="sec" style="display:none"></div><div class="pcside">'
  +'<details class="acc" id="cmpSec"><summary>Compare with another variant</summary><div class="accbody"><button class="cp" id="cmpPick" type="button">Choose variant to compare</button><div id="cmpBox"></div></div></details>'
  +'<details class="acc" id="emiSec"><summary>EMI calculator</summary><div class="accbody"><div class="tg"><span>Show EMI in quote</span><div class="sw" data-k="emi"><button type="button" data-v="1" aria-label="Show EMI">Yes</button><button type="button" data-v="0" aria-label="Hide EMI">No</button></div></div><div id="emiBox" style="display:none;margin-top:12px">'
@@ -752,21 +752,21 @@ function build(){o.emi=0;o.rc=0;dpPct=20;loanEdit=false;const v=cur,m=v[0];$('cu
  +(selFuelKey()==='diesel'?rcBoxHtml('diesel','Diesel','rcDP','Diesel price (Rs/litre)',rcVal('dp',90),'rcDM','Diesel mileage (km/litre)',rcVal('dm',22)):selFuelKey()==='cng'?rcBoxHtml('cng','CNG','rcCP','CNG price (Rs/kg)',rcVal('cp',75),'rcCM','CNG mileage (km/kg)',rcVal('cm',26)):selFuelKey()==='ev'?rcBoxHtml('ev','EV','rcEP','EV electricity price (Rs/unit)',rcVal('ep',8),'rcEM','EV mileage (km/unit)',rcVal('em',6)):rcBoxHtml('petrol','Petrol','rcPP','Petrol price (Rs/litre)',rcVal('pp',95),'rcPM','Petrol mileage (km/litre)',rcVal('pm',18)))
  +'</div></div></div></details>'
  +'<details class="acc" id="youSec"><summary>Your details for PDF</summary><div class="accbody"><div class="f"><div><label for="youName">Your name</label><input id="youName" type="text" autocomplete="name" placeholder="Mitesh" aria-label="Your name"></div><div><label for="youPhone">Your mobile number</label><input id="youPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9725874862" aria-label="Your mobile number"></div></div><div class="avail" id="youPrev" aria-live="polite" style="display:none"></div><button class="cp" id="youClear" type="button">Clear</button></div></details>'
-+'<details class="acc" id="waSec"><summary>WhatsApp to customer</summary><div class="accbody"><div class="f"><div style="grid-column:1/3"><label>Customer WhatsApp number</label><input id="wn" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" aria-label="Customer WhatsApp number"></div></div><button class="cp" id="wa" type="button">Send PDF on WhatsApp</button><div class="avail">WhatsApp does not allow a website to attach a PDF direct to a number. Send PDF opens the share sheet with the PDF ready – tap WhatsApp, then pick the customer chat shown below.</div><button class="cp" id="waDirect" type="button">Send text direct to number</button><div class="avail">Text direct opens this number’s WhatsApp chat with the full quote text ready – just tap Send there.</div><div class="avail" id="waMsg" aria-live="polite"></div></div></details>'
++'<details class="acc" id="waSec"><summary>WhatsApp to customer</summary><div class="accbody"><div class="f"><div style="grid-column:1/3"><label>Customer WhatsApp number</label><input id="wn" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" aria-label="Customer WhatsApp number"></div></div><div class="avail" id="waMsg" aria-live="polite"></div><button class="cp" id="wa" type="button">Send PDF on WhatsApp</button><div class="avail">WhatsApp does not allow a website to attach a PDF direct to a number. Send PDF opens the share sheet with the PDF ready – tap WhatsApp, then pick the customer chat shown below.</div><button class="cp" id="waDirect" type="button">Send text direct to number</button><div class="avail">Text direct opens this number’s WhatsApp chat with the full quote text ready – just tap Send there.</div></div></details>'
  +'<details class="acc" id="moreSec"><summary>More PDF options</summary><div class="accbody"><button class="cp" id="sh" type="button" style="margin-top:0;background:var(--navy);color:#fff">Share quote</button><a class="cp lnk" id="dla">Download PDF</a><a class="cp lnk" id="opa" target="_blank">Open PDF in new tab</a><button class="cp" id="pr" type="button">Open PDF to print / save</button></div></details>'
  +'<div class="avail" id="st" aria-live="polite"></div></div></div>';
  $('q').innerHTML=h;restoreYou();
- $('featWrap').innerHTML='<div class="sec" id="featSec"><h2 id="featHead">Car features</h2><div class="btn-row"><button class="cp" id="feat" style="margin-top:0">Show features</button><button class="cp" id="fshare" style="margin-top:0">Share features PDF</button></div><div id="featBody" style="display:none"><input id="featQ" type="search" placeholder="Search features, e.g. sunroof, camera" autocomplete="off"><div class="btn-row"><button class="cp" id="featOnly" aria-pressed="false">Only available features</button></div><div id="featCount" class="avail"></div><div id="featBox"></div><button class="cp" id="brsend">Send brochure</button><a class="cp" id="brdl" download style="display:block;text-align:center;text-decoration:none;color:var(--fg)">Download brochure</a><div class="tg" id="faRow" style="margin-top:8px"><span>Attach features to quote PDF (page 2)</span><div class="sw" data-k="fa"><button data-v="1">Yes</button><button data-v="0">No</button></div></div></div></div>';
+ $('featWrap').innerHTML='<div class="sec" id="featSec"><h2 id="featHead">Car features</h2><div class="btn-row"><button class="cp" id="feat" style="margin-top:0">Show features</button><button class="cp" id="fshare" style="margin-top:0">Share features PDF</button></div><div id="featBody" style="display:none"><input id="featQ" type="search" placeholder="Search features, e.g. sunroof, camera" autocomplete="off" aria-label="Search features"><div class="btn-row"><button class="cp" id="featOnly" aria-pressed="false">Only available features</button></div><div id="featCount" class="avail"></div><div id="featBox"></div></div><button class="cp" id="brsend">Send brochure</button><a class="cp" id="brdl" download style="display:block;text-align:center;text-decoration:none;color:var(--fg)">Download brochure</a><div class="tg" id="faRow" style="margin-top:8px"><span>Attach features to quote PDF (page 2)</span><div class="sw" data-k="fa"><button type="button" data-v="1" aria-label="Attach features to quote">Yes</button><button type="button" data-v="0" aria-label="Do not attach features to quote">No</button></div></div></div>';
  featOpen=false;featKey='';featOnly=false;cmp=null;cmpKey='';const sp=LS.get('hq_prices',{})[vkey(v)];if(sp)for(const [,i] of rows)if(sp[i]!=null)$('v'+i).value=sp[i];const ex0=Math.max(0,+$('v4').value||0);if(tcsApplies(ex0)&&!(+$('v5').value>0)&&!(v[5]>0)){$('v5').value=Math.round(ex0*.01);savePrices()}tcsWas=tcsApplies(ex0);renderCart();calc()}
 function calc(){const v=cur;if(!v)return;$('emiBox').style.display=o.emi?'':'none';const rb=$('rcBox');if(rb)rb.style.display=o.rc?'':'none';let t=0;
  const exInp=$('v4'),tcsInp=$('v5'),exPrice=exInp?Math.max(0,+exInp.value||0):(v[4]||0),tcsOn=tcsApplies(exPrice);
  if(tcsOn&&tcsWas===false&&tcsInp){tcsInp.value=Math.round(exPrice*.01);savePrices()}
  tcsWas=tcsOn;const tcsRow=$('tcsRow');if(tcsRow)tcsRow.style.display=tcsOn?'':'none';
  for(const [l,i,c,k] of rows){const on=(k?o[k]:1)&&(i!==5||tcsOn),inp=$('v'+i),price=inp?Math.max(0,+inp.value||0):(v[i]||0),x=on?price:0;if(inp)inp.closest('.r').classList.toggle('off',!on);t+=x}
- t=Math.round(t/5)*5;const f=t-(+$('off').value||0)-(+$('dis').value||0);$('tot').textContent=N(t);$('fin').textContent=N(f);const bf=$('barFin');if(bf)bf.innerHTML='<small>FINAL ON-ROAD PRICE</small><b>Rs '+N(f)+'</b>';
+ t=Math.round(t/5)*5;const f=t-Math.max(0,+$('off').value||0)-Math.max(0,+$('dis').value||0);$('tot').textContent=N(t);$('fin').textContent=N(f);const bf=$('barFin');if(bf)bf.innerHTML='<small>FINAL ON-ROAD PRICE</small><b>Rs '+N(f)+'</b>';
  document.querySelectorAll('.sw[data-k]').forEach(s=>s.querySelectorAll('button').forEach(b=>{const on2=+b.dataset.v===o[s.dataset.k];b.classList.toggle('on',on2);b.setAttribute('aria-pressed',on2?'true':'false')}));
  if(cur){checkBrochure(slugOf(cur));const fr=featRows(cur),bo=typeof BR[slugOf(cur)]==='string';$('featSec').style.display=(fr||bo)?'':'none';$('feat').style.display=fr?'':'none';$('fshare').style.display=fr?'':'none';$('faRow').style.display=fr?'':'none';$('brsend').style.display=bo?'':'none';const bl=$('brdl');bl.style.display=bo?'block':'none';bl.href=bo?BR[slugOf(cur)]:'brochures/'+slugOf(cur)+'.pdf';bl.download=slugOf(cur)+'-brochure.pdf';if(fr)renderFeat()}if(!loanEdit)$('ln').value=Math.max(0,Math.round(f*(100-dpPct)/100/1000)*1000);
- const L=+$('ln').value||0,r=(+$('rt').value||0)/1200,n=Math.round((+$('yr').value||0)*12);
+ const L=Math.max(0,+$('ln').value||0),r=Math.max(0,+$('rt').value||0)/1200,n=Math.round((+$('yr').value||0)*12);
  $('emi').textContent=n>0&&L>0?N(Math.round(r?L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):L/n)):'-';const down=Math.max(f-L,0);$('dp').textContent=N(down)||'0';$('emi2').textContent=emiOf(L,$('yr2').value);window._f=f;window._t=t;
   const pct=f>0?down/f*100:0,pt=$('dpPctTxt'),rg=$('dpRange'),da=$('dpAmt');
   if(pt)pt.textContent=(Math.round(pct*10)/10)+'% · Rs '+(N(down)||'0');
@@ -781,9 +781,8 @@ document.addEventListener('input',e=>{const id=e.target.id;
  if(/^rc(Km|PP|PM|DP|DM|CP|CM|EP|EM)$/.test(id))saveRun();
  if(cur&&/^v\d+$/.test(id))savePrices();if(cur)calc()});
 document.addEventListener('click',e=>{if(handleNew(e))return;if(e.target.closest('#dla')){e.preventDefault();downloadPdf();return}const b=e.target.closest('.sw button');if(b){o[b.parentNode.dataset.k]=+b.dataset.v;calc();return}
- if(e.target.closest('#opa')){e.preventDefault();if(cur){const m=mk();logQuote(m);const u=URL.createObjectURL(new Blob([pdfBuild(m.d)],{type:'application/pdf'}));window.open(u,'_blank')}return}
- if(e.target.id==='pr'){const a=$('opa');if(a)a.click();msg('PDF opened in a new tab. Use Share or Print there to print / save it.')}if(e.target.id==='sh')share();if(e.target.id==='wa')waShare();if(e.target.id==='waDirect')waDirect();});
-document.addEventListener('keydown',e=>{if(e.target.id==='wn'&&e.key==='Enter'){e.preventDefault();waDirect()}});
+ if(e.target.closest('#opa')||e.target.id==='pr'){e.preventDefault();if(cur){const m=mk();logQuote(m);quoteOut(m).then(out=>{const u=URL.createObjectURL(out.blob);if(!window.open(u,'_blank')){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}msg(out.word+' opened in a new tab. Use Share or Print there to print / save it.')}).catch(()=>msg(fmtWord()+' could not be made. Please try again.'))}return}if(e.target.id==='sh')share();if(e.target.id==='wa')waShare();if(e.target.id==='waDirect')waDirect();});
+document.addEventListener('keydown',e=>{if(e.target.id==='wn'&&e.key==='Enter'){e.preventDefault();waDirect()}if(e.key==='Escape'&&$('ov').classList.contains('open')){$('ov').classList.remove('open');if(window.setEasyStep)setEasyStep(window.__prevStep||(cur?3:1))}});
 const COL={g:[.91,.945,.984],o:[.91,.945,.984],b:[1,1,1],y:[.831,.894,.969],gr:[.937,.949,.965],dg:[0,.173,.373]};
 function pdfOld(d){
  const cl=s=>String(s).replace(/[^\x20-\x7E]/g,'-').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
@@ -939,7 +938,7 @@ function presenceBeat(){try{
  const body={device_id:id,last_seen:new Date().toISOString(),dealer:DEALER_KEY};
  if(_loc&&_loc.location)body.location=_loc.location;
  const beat=b=>fetch(SB_URL+'/rest/v1/app_presence?on_conflict=device_id',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(b)});
- beat(body).then(r=>{if(!r.ok){const b2=Object.assign({},body);delete b2.dealer;return beat(b2)}}).catch(()=>{});
+ beat(body).then(r=>{if(r.ok)return;const b2=Object.assign({},body);delete b2.location;return beat(b2).then(r2=>{if(r2.ok)return;const b3=Object.assign({},b2);delete b3.dealer;return beat(b3)})}).catch(()=>{});
 }catch(e){}}
 presenceBeat();
 setInterval(presenceBeat,30000);
@@ -1130,10 +1129,10 @@ const LINES=[['EXSHOWROOM',4,null],['TCS',5,null],['INSURANCE',6,null],['RTO',7,
 let CART=[];
 function calcItem(it){let t=0;const ex=it.p&&it.p[4]!=null?Math.max(0,+it.p[4]||0):(it.v[4]||0),tcsOn=tcsApplies(ex);const vals=LINES.map(([l,i,k])=>{const inc=(!k||it.o[k])&&(i!==5||tcsOn);const price=it.p&&it.p[i]!=null?Math.max(0,+it.p[i]||0):(it.v[i]||0);const x=inc?price:0;t+=x;return[l,x,!inc]});
  const total=Math.round(t/5)*5,off=it.off||0,dis=it.dis||0;return{vals,total,off,dis,final:total-off-dis}}
-function snap(){const p={};for(const [,i] of rows)p[i]=Math.max(0,+$('v'+i).value||0);return{v:cur,o:{...o},off:+$('off').value||0,dis:+$('dis').value||0,col:$('col').value,reg:$('reg').value,p}}
+function snap(){const p={};for(const [,i] of rows)p[i]=Math.max(0,+$('v'+i).value||0);return{v:cur,o:{...o},off:Math.max(0,+$('off').value||0),dis:Math.max(0,+$('dis').value||0),col:$('col').value,reg:$('reg').value,p}}
 function quoteItems(){if(CART.length)return CART.slice();return cur?[snap()]:[]}
-function emiOf(L,yrs){const n=Math.round((+yrs||0)*12),r=(+$('rt').value||0)/1200;return n>0&&L>0?N(Math.round(r?L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):L/n)):'-'}
-function emiNum(L,yrs){const n=Math.round((+yrs||0)*12),r=(($('rt')?+$('rt').value:0)||0)/1200;if(!(n>0&&L>0))return 0;return Math.round(r?L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):L/n)}
+function emiOf(L,yrs){const n=Math.round((+yrs||0)*12),r=Math.max(0,+$('rt').value||0)/1200;return n>0&&L>0?N(Math.round(r?L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):L/n)):'-'}
+function emiNum(L,yrs){const n=Math.round((+yrs||0)*12),r=Math.max(0,(($('rt')?+$('rt').value:0)||0))/1200;if(!(n>0&&L>0))return 0;return Math.round(r?L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):L/n)}
 function emiOpts(L){return[3,5,7].map(y=>{const m=emiNum(L,y);return{yrs:y,emi:m,interest:Math.max(0,m*y*12-L)}})}
 function renderEmiCmp(L){const b=$('emiCmp');if(!b)return;const sel=+$('yr').value||0;
  b.innerHTML=emiOpts(L).map(x=>'<button type="button" class="emcard'+(sel===x.yrs?' on':'')+'" data-yrs="'+x.yrs+'" aria-pressed="'+(sel===x.yrs)+'"><div class="ey">'+x.yrs+' years</div><div class="em">'+(x.emi?'Rs '+N(x.emi):'-')+'<small>/month</small></div><div class="ei">Total interest<br>'+(x.emi?'Rs '+N(x.interest):'-')+'</div></button>').join('')}
@@ -1183,7 +1182,7 @@ function renderCart(){const b=$('cartBox');const ab=$('addq');if(ab)ab.textConte
   const finals=calcs.map(c=>c.final),cheap=Math.min.apply(null,finals),ci=finals.indexOf(cheap);
   h+='<div class="avail"><b>Cheapest final: '+(ci+1)+'. '+esc(CART[ci].v[0])+' '+esc(lab(CART[ci].v))+' - Rs '+N(cheap)+'</b>'+calcs.map((c,i)=>i===ci?'':'<br>'+(i+1)+'. '+esc(CART[i].v[0])+' '+esc(lab(CART[i].v))+' is Rs '+N(c.final-cheap)+' more').join('')+'</div>'}
  h+='<div class="avail">WhatsApp '+fmtWord()+' / Download '+fmtWord()+' sends this quote list with the full price breakup. Prices here are fixed as added - editing the current variant will not change them.</div><button class="cp" id="clr" type="button" style="margin-top:8px">Clear list (one variant only)</button>';
- b.style.display='';b.innerHTML=h}
+ b.style.display='';b.innerHTML=h;try{if(typeof applyLang==='function')applyLang()}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
 function msg(s){const e=$('st')||$('err');if(e)e.textContent=s}
 function copyText(s){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s);
@@ -1483,8 +1482,8 @@ function featRows(v){let F=FEAT[v[0]],i=F?F.idx(v):-1;
   return t};
  return F.rows.map(([cat,name,bits])=>({cat,name,status:(/HOME CHARGER/i.test(v[1])&&/wallbox/i.test(name))?'Yes':st(typeof bits==='string'?bits[i]:bits[i])}))}
 function slugOf(v){const m={'Creta Electric':'creta-ev','Grand i10 Nios':'grand-i10-nios','i20 N Line':'i20','Venue N Line':'venue','Creta N Line':'creta','Aura (Taxi)':'aura','Prime CNG (Taxi)':'aura'};return m[v[0]]||v[0].toLowerCase().replace(/\s+/g,'-')}
-const BR={};
-function checkBrochure(s){if(BR[s]!==undefined||location.protocol==='file:')return;BR[s]=null;
+const BR={},BR_T={};
+function checkBrochure(s){if(location.protocol==='file:')return;if(BR[s]!==undefined&&BR[s]!==false)return;if(BR[s]===false&&Date.now()-(BR_T[s]||0)<60000)return;BR[s]=null;BR_T[s]=Date.now();
  const a='brochures/'+s+'.pdf',b=s+'.pdf';
  fetch(a,{method:'HEAD'}).then(r=>r.ok?a:fetch(b,{method:'HEAD'}).then(r2=>r2.ok?b:false))
  .catch(()=>fetch(b,{method:'HEAD'}).then(r2=>r2.ok?b:false).catch(()=>false))
@@ -1497,7 +1496,7 @@ async function sendBrochure(){if(!cur)return;const s=slugOf(cur),urls=[];
   if(!blob)throw new Error('missing');const f=new File([blob],s+'-brochure.pdf',{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
   window.open(url,'_blank');msg('Brochure opened. Use Share in the viewer to send it on WhatsApp.')}
- catch(er){if(er&&er.name==='AbortError')return;window.open(url,'_blank')}}
+ catch(er){if(er&&er.name==='AbortError')return;BR[s]=false;BR_T[s]=Date.now();if(cur)calc();msg('Brochure PDF is not uploaded yet for this model. Share features PDF instead.')}}
 function scrollFeat(){const fs=$('featSec');if(fs&&fs.style.display!=='none')window.scrollTo(0,Math.max(0,fs.getBoundingClientRect().top+window.scrollY-150))}
 function applyFeatToggle(){const b=$('featBody'),t=$('feat');if(b)b.style.display=featOpen?'':'none';if(t)t.textContent=featOpen?'Hide features':'Show features'}
 function vkey(v){return v[0]+'|'+v[1]+'|'+v[2]+'|'+v[3]}
@@ -1510,7 +1509,7 @@ function cmpPrices(v){const sp=LS.get('hq_prices',{})[vkey(v)]||{},p={};
  return p}
 function variantTotals(p){let t=0;const tcsOn=tcsApplies(p[4]);
  const vals=LINES.map(([l,i,k])=>{const inc=(!k||o[k])&&(i!==5||tcsOn);const x=inc?Math.max(0,+p[i]||0):0;t+=x;return[l,x,!inc]});
- t=Math.round(t/5)*5;const off=+$('off').value||0,dis=+$('dis').value||0;
+ t=Math.round(t/5)*5;const off=Math.max(0,+$('off').value||0),dis=Math.max(0,+$('dis').value||0);
  return{ex:Math.max(0,+p[4]||0),total:t,final:t-off-dis,off,dis,vals}}
 function cmpData(){if(!cur||!cmp||!$('v4')||!$('off'))return null;
  const pa={};for(const [,i] of rows)pa[i]=Math.max(0,+$('v'+i).value||0);
@@ -1529,7 +1528,7 @@ function cmpData(){if(!cur||!cmp||!$('v4')||!$('off'))return null;
  return{nameA,nameB,exA:A.ex,totalA:A.total,finalA:A.final,exB:B.ex,totalB:B.total,finalB:B.final,diff:d,diffText,onlyA,onlyB,hasFeat:!!(frA&&frB),rows:fullRows}}
 function renderCompare(){const b=$('cmpBox');if(!b||!cur)return;
  if(!cmp){b.innerHTML='<div class="avail">Pick a second variant to see price and feature differences.</div><button class="cp" id="cmpShare" type="button" disabled>Share compare PDF</button><div class="avail">Choose a second variant first - then Share compare PDF will send the price compare and extra features as a PDF.</div>';cmpKey='';return}
- const off=+$('off').value||0,dis=+$('dis').value||0;
+ const off=Math.max(0,+$('off').value||0),dis=Math.max(0,+$('dis').value||0);
  const sig=[vkey(cur),vkey(cmp),rows.map(([,i])=>$('v'+i).value).join(','),JSON.stringify(cmpPrices(cmp)),o.smc,o.pp,o.ew,o.sot,o.acc,off,dis].join('|');
  if(sig===cmpKey)return;cmpKey=sig;
  const cd=cmpData();if(!cd)return;
@@ -1750,6 +1749,7 @@ function applyFmtLabels(){
  set('wa','Send '+w+' on WhatsApp');set('dla','Download '+w);
  set('sh',w==='JPG'?'Share quote JPG':'Share quote');
  set('cmpShare','Share compare '+w);
+ set('opa','Open '+w+' in new tab');set('pr','Open '+w+' to print / save');
  const fp=$('fmtPdf'),fj=$('fmtJpg'),fh=$('fmtHint');
  if(fp){fp.classList.toggle('on',!isJpg());fp.setAttribute('aria-pressed',!isJpg())}
  if(fj){fj.classList.toggle('on',isJpg());fj.setAttribute('aria-pressed',isJpg())}
@@ -1965,7 +1965,7 @@ function compareJpgBlob(d){const L=compareLayout(d);return _jpgBlob(_paint(L.W,L
  btn.addEventListener('click',function(){
   if(!deferred)return;
   deferred['prompt'](); // PWA install prompt API, not a page dialog
-  deferred.userChoice.then(function(){deferred=null;btn.hidden=true});
+  if(deferred.userChoice&&deferred.userChoice.then)deferred.userChoice.then(function(){deferred=null;btn.hidden=true});else{deferred=null;btn.hidden=true}
  });
  window.addEventListener('appinstalled',function(){deferred=null;btn.hidden=true});
 })();

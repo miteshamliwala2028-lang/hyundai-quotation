@@ -697,7 +697,7 @@
 <div class="wrap">
 
   <header class="top">
-    <a class="btn back-btn" href="index.html" aria-label="Back to quotation app">← Back</a>
+    <a class="btn back-btn" href="https://miteshamliwala2028-lang.github.io/hyundai-quotation/" aria-label="Back to quotation app">← Back</a>
     <div class="badge" aria-hidden="true">H</div>
     <div class="titles">
       <h1>Admin</h1>
@@ -762,7 +762,7 @@
           <div class="share-url" id="shareUrl"></div>
         </div>
         <div class="share-actions">
-          <a id="openAppLink" class="btn btn-primary" href="index.html" target="_blank" rel="noopener">Open app link ↗</a>
+          <a id="openAppLink" class="btn btn-primary" href="https://miteshamliwala2028-lang.github.io/hyundai-quotation/" target="_blank" rel="noopener">Open app link ↗</a>
           <button type="button" id="copyShareBtn" class="btn">Copy dealer link</button>
         </div>
       </div>
@@ -817,7 +817,7 @@
 
         <div id="priceSetup" class="setup-box hidden">
           <h3>One-time setup needed</h3>
-          <p>The price table is not created yet. Open Supabase → SQL Editor, paste this SQL and tap Run. Only your admin login email will be able to change prices. Then come back here and tap Refresh.</p>
+          <p>The price table is not ready yet, or its permissions need fixing. Open Supabase → SQL Editor, paste this SQL and tap Run. Only your admin login email will be able to change prices. Then come back here and tap Refresh. (Running this SQL again is safe.)</p>
           <pre id="priceSetupSql"></pre>
           <button type="button" id="copySqlBtn" class="btn">Copy SQL</button>
         </div>
@@ -919,7 +919,7 @@
     <div class="toolbar">
       <div class="search-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9db8d6" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Search model, variant, fuel, colour, location…" aria-label="Search quotations" autocomplete="off">
+        <input id="search" type="search" placeholder="Search model, variant, colour, location, registration…" aria-label="Search quotations" autocomplete="off">
         <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
       </div>
       <button type="button" id="refreshBtn" class="btn">↻ Refresh</button>
@@ -962,6 +962,7 @@
   var SUPABASE_URL = "https://rsusurcmbmsoyybswauz.supabase.co";
   var SUPABASE_KEY = "sb_publishable_j25Orxi9ykki3m3l_cLuyw_486hXTvW";
   var TOKEN_KEY = "hq_admin_token";
+  var REFRESH_KEY = "hq_admin_refresh";
   var ADMIN_EMAIL_KEY = "hq_admin_email";
 
   var loginView   = document.getElementById("loginView");
@@ -1105,7 +1106,10 @@
     searchClear.classList.remove("show");
     copyShareBtn.textContent = "Copy dealer link";
     updateDealerUI();
-    setPriceBrand(key === "toyota" ? "toyota" : "hyundai");
+    /* do not reset the price panel mid-PDF-read/save */
+    if (typeof pdfBusy === "undefined" || !pdfBusy){
+      setPriceBrand(key === "toyota" ? "toyota" : "hyundai");
+    }
     renderPresence();
     render();
   }
@@ -1117,23 +1121,66 @@
   }
   function hideMsg(el){ el.className = "msg"; el.textContent = ""; }
 
-  function getToken(){
-    try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch(e){ return ""; }
+  /* Session tokens live in sessionStorage, with an in-memory copy as a
+     fallback for browsers/iframes where storage is blocked — otherwise
+     login would succeed and immediately bounce back to the login form.
+     The refresh token lets an expired access token renew itself instead
+     of forcing a fresh login every hour. */
+  var memToken = "", memRefresh = "", memEmail = "";
+  function storageGet(key){
+    try { return sessionStorage.getItem(key) || ""; } catch(e){ return ""; }
   }
-  function setToken(t){
+  function storageSet(key, value){
     try {
-      if (t) sessionStorage.setItem(TOKEN_KEY, t);
-      else {
-        sessionStorage.removeItem(TOKEN_KEY);
-        sessionStorage.removeItem(ADMIN_EMAIL_KEY);
-      }
+      if (value) sessionStorage.setItem(key, value);
+      else sessionStorage.removeItem(key);
     } catch(e){}
   }
-  function getAdminEmail(){
-    try { return sessionStorage.getItem(ADMIN_EMAIL_KEY) || ""; } catch(e){ return ""; }
+  function getToken(){ return memToken || storageGet(TOKEN_KEY); }
+  function getRefreshToken(){ return memRefresh || storageGet(REFRESH_KEY); }
+  function setSession(accessToken, refreshToken, email){
+    memToken = accessToken || "";
+    if (refreshToken !== undefined) memRefresh = refreshToken || "";
+    if (email !== undefined) memEmail = email || "";
+    storageSet(TOKEN_KEY, memToken);
+    storageSet(REFRESH_KEY, memRefresh);
+    storageSet(ADMIN_EMAIL_KEY, memEmail);
   }
+  function setToken(t){
+    if (t) setSession(t);
+    else setSession("", "", "");
+  }
+  function getAdminEmail(){ return memEmail || storageGet(ADMIN_EMAIL_KEY); }
   function setAdminEmail(email){
-    try { sessionStorage.setItem(ADMIN_EMAIL_KEY, email); } catch(e){}
+    memEmail = email || "";
+    storageSet(ADMIN_EMAIL_KEY, memEmail);
+  }
+  var refreshPromise = null;
+  function refreshSession(){
+    var refresh = getRefreshToken();
+    if (!refresh) return Promise.resolve(false);
+    if (refreshPromise) return refreshPromise;
+    refreshPromise = fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ refresh_token: refresh })
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return { ok: res.ok, data: data };
+      });
+    }).then(function(r){
+      if (r.ok && r.data && r.data.access_token){
+        setSession(r.data.access_token, r.data.refresh_token || refresh);
+        return true;
+      }
+      return false;
+    }).catch(function(){ return false; });
+    refreshPromise.then(function(){ refreshPromise = null; },
+                        function(){ refreshPromise = null; });
+    return refreshPromise;
   }
 
   var moneyFmt = new Intl.NumberFormat("en-IN", {
@@ -1185,6 +1232,7 @@
   function showDash(){
     loginView.classList.add("hidden");
     dashView.classList.remove("hidden");
+    render();
     startLive();
     loadPriceOverrides();
   }
@@ -1223,8 +1271,7 @@
       });
     }).then(function(r){
       if (r.ok && r.data && r.data.access_token){
-        setToken(r.data.access_token);
-        setAdminEmail(email);
+        setSession(r.data.access_token, r.data.refresh_token || "", email);
         pwInput.value = "";
         showDash();
         loadQuotes();
@@ -1248,15 +1295,29 @@
 
   /* ---------- logout ---------- */
   logoutBtn.addEventListener("click", function(){
+    var token = getToken();
+    if (token){
+      /* end the session on the server too; local logout happens either way */
+      fetch(SUPABASE_URL + "/auth/v1/logout", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token }
+      }).catch(function(){});
+    }
     setToken("");
     allQuotes = [];
     allPresence = [];
     presenceState = "loading";
+    lastShown = [];
     selectedDealer = "monarch";
     selectedModel = "";
     sortMode = "discount";
+    dateFilter = "all";
     updateSortButtons();
+    updateDateFilterButtons();
     updateDealerUI();
+    hideMsg(dashMsg);
+    render();
+    renderPresence();
     mapOpen = false;
     lastMapSignature = "";
     mapBody.classList.add("hidden");
@@ -1287,17 +1348,21 @@
       copyShareBtn.textContent = "Copied ✓";
       setTimeout(function(){ copyShareBtn.textContent = "Copy dealer link"; }, 1800);
     }
+    function fail(){
+      copyShareBtn.textContent = "Copy failed — long-press the link";
+      setTimeout(function(){ copyShareBtn.textContent = "Copy dealer link"; }, 2600);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done); });
+      navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done, fail); });
     } else {
-      fallbackCopy(link, done);
+      fallbackCopy(link, done, fail);
     }
   });
 
   /* ---------- load quotations ---------- */
   refreshBtn.addEventListener("click", function(){ loadQuotes(); loadPresence(); loadPriceOverrides(); });
 
-  function loadQuotes(){
+  function loadQuotes(isRetry){
     if (loading) return;
     var token = getToken();
     if (!token){ showLogin("Please log in first."); return; }
@@ -1310,7 +1375,7 @@
     emptyBox.classList.add("hidden");
     noResultBox.classList.add("hidden");
 
-    fetch(SUPABASE_URL + "/rest/v1/quotations?select=*&order=created_at.desc&limit=500", {
+    return fetch(SUPABASE_URL + "/rest/v1/quotations?select=*&order=created_at.desc&limit=500", {
       method: "GET",
       headers: {
         "apikey": SUPABASE_KEY,
@@ -1321,6 +1386,14 @@
         return { ok: res.ok, status: res.status, data: data };
       });
     }).then(function(r){
+      if (!getToken()) return; /* logged out while loading */
+      if (r.status === 401 && !isRetry){
+        return refreshSession().then(function(ok){
+          if (ok){ loading = false; return loadQuotes(true); }
+          setToken("");
+          showLogin("Your session has expired. Please log in again.");
+        });
+      }
       if (r.status === 401 || r.status === 403){
         setToken("");
         showLogin("Your session has expired. Please log in again.");
@@ -1357,12 +1430,22 @@
   }
 
   function renderPresence(){
-    if (presenceState === "unavailable"){
+    if (presenceState === "loading"){
       liveNowEl.textContent = "–";
       liveUnitEl.textContent = "people using the app";
       liveTodayEl.textContent = "–";
       liveListEl.textContent = "";
-      liveNoteEl.textContent = "Live tracking is not set up yet. Quotations below still work as normal.";
+      liveNoteEl.textContent = "Checking live users…";
+      return;
+    }
+    if (presenceState === "unavailable" || presenceState === "error"){
+      liveNowEl.textContent = "–";
+      liveUnitEl.textContent = "people using the app";
+      liveTodayEl.textContent = "–";
+      liveListEl.textContent = "";
+      liveNoteEl.textContent = presenceState === "error"
+        ? "Could not check live users. Check your internet — it retries automatically every 30 seconds."
+        : "Live tracking is not set up yet. Quotations below still work as normal.";
       return;
     }
     /* only the selected dealership's app users (no dealer value = Monarch) */
@@ -1370,14 +1453,17 @@
       return dealerKeyOf(r) === selectedDealer;
     });
     var now = Date.now();
-    var midnight = new Date();
-    midnight.setHours(0, 0, 0, 0);
+    /* "today" in India time, same as the quotation summary */
+    var istDay = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date());
+    var midnight = Date.parse(istDay + "T00:00:00+05:30");
     var live = [], todayDevices = {};
     rows.forEach(function(r){
       var t = new Date(r.last_seen).getTime();
       if (isNaN(t)) return;
       if (now - t <= 2 * 60 * 1000) live.push(r);
-      if (t >= midnight.getTime()){
+      if (t >= midnight){
         todayDevices[String(r.device_id || t)] = true;
       }
     });
@@ -1415,21 +1501,30 @@
       }
     }).then(function(res){
       return res.json().catch(function(){ return null; }).then(function(data){
-        return { ok: res.ok && Array.isArray(data), data: data };
+        return { ok: res.ok && Array.isArray(data), status: res.status, data: data };
       });
     });
   }
 
-  function loadPresence(){
+  function loadPresence(isRetry){
     if (liveLoading) return;
     var token = getToken();
     if (!token || dashView.classList.contains("hidden")) return;
     liveLoading = true;
-    fetchPresence(token, true).then(function(r){
-      if (r.ok) return r;
+    return fetchPresence(token, true).then(function(r){
+      if (r.ok || r.status === 401) return r;
       /* dealer column not added yet — fall back so Monarch live still works */
       return fetchPresence(token, false);
     }).then(function(r){
+      if (!getToken()) return; /* logged out while loading */
+      if (r.status === 401 && !isRetry){
+        return refreshSession().then(function(ok){
+          liveLoading = false;
+          if (ok) return loadPresence(true);
+          setToken("");
+          showLogin("Your session has expired. Please log in again.");
+        });
+      }
       if (r.ok){
         allPresence = r.data;
         presenceState = "ok";
@@ -1438,7 +1533,7 @@
       }
       renderPresence();
     }).catch(function(){
-      presenceState = "unavailable";
+      presenceState = "error";
       renderPresence();
     }).then(function(){
       liveLoading = false;
@@ -1706,7 +1801,8 @@
 
   function matches(q, term){
     if (!term) return true;
-    var hay = [q.model, q.variant, q.fuel, q.colour, q.location]
+    var hay = [q.model, q.variant, q.fuel, q.colour, q.location,
+               q.registration, dealerLabel(dealerKeyOf(q))]
       .map(function(v){ return (v || "").toString().toLowerCase(); })
       .join(" ");
     return term.split(/\s+/).every(function(word){
@@ -1916,9 +2012,12 @@
   /* ---------- Excel / CSV download of the filtered list ---------- */
   function csvCell(v){
     var t = (v === null || v === undefined) ? "" : String(v);
+    /* a text cell starting with = + - @ would run as a formula in Excel */
+    if (typeof v === "string" && /^[=+\-@\t\r]/.test(t)) t = "'" + t;
     return '"' + t.replace(/"/g, '""') + '"';
   }
   function csvNum(v){
+    if (v === null || v === undefined || v === "") return "";
     var n = Number(v);
     return isFinite(n) ? n : "";
   }
@@ -2163,10 +2262,14 @@
           copyBtn.textContent = "Copied ✓";
           setTimeout(function(){ copyBtn.textContent = "Copy"; }, 1800);
         }
+        function fail(){
+          copyBtn.textContent = "Copy failed";
+          setTimeout(function(){ copyBtn.textContent = "Copy"; }, 2600);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+          navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done, fail); });
         } else {
-          fallbackCopy(text, done);
+          fallbackCopy(text, done, fail);
         }
       });
     }
@@ -2174,15 +2277,18 @@
     return card;
   }
 
-  function fallbackCopy(text, done){
+  function fallbackCopy(text, done, fail){
     var ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); done(); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){}
     document.body.removeChild(ta);
+    if (ok) done();
+    else if (fail) fail();
   }
 
   /* ---------- price update (feature 20) ---------- */
@@ -2238,12 +2344,16 @@
       "  updated_at timestamptz not null default now()",
       ");",
       "alter table public.price_overrides enable row level security;",
+      "drop policy if exists \"price_overrides read\" on public.price_overrides;",
       "create policy \"price_overrides read\" on public.price_overrides",
       "  for select to anon, authenticated using (true);",
+      "drop policy if exists \"price_overrides insert\" on public.price_overrides;",
       "create policy \"price_overrides insert\" on public.price_overrides",
       "  for insert to authenticated with check " + adminOnly + ";",
+      "drop policy if exists \"price_overrides update\" on public.price_overrides;",
       "create policy \"price_overrides update\" on public.price_overrides",
       "  for update to authenticated using " + adminOnly + " with check " + adminOnly + ";",
+      "drop policy if exists \"price_overrides delete\" on public.price_overrides;",
       "create policy \"price_overrides delete\" on public.price_overrides",
       "  for delete to authenticated using " + adminOnly + ";"
     ].join("\n");
@@ -2289,6 +2399,9 @@
     var models = PRICE_CATALOG[priceBrand];
     var model = models[Number(priceModelEl.value) || 0];
     if (!model) return null;
+    /* empty value = search matched no variant; Number("") is 0, which
+       would silently select (and save) the first variant instead */
+    if (priceVariantEl.value === "") return null;
     var variant = model[1][Number(priceVariantEl.value)];
     if (!variant) return null;
     return { brand: priceBrand, model: model[0], variantRow: variant, variant: variant[0] };
@@ -2343,8 +2456,14 @@
     if (!sel){
       priceNoteEl.textContent = "No variant matches the search. Clear the search to see all variants.";
       priceDeleteBtn.classList.add("hidden");
+      priceSaveBtn.disabled = true;
+      PRICE_FIELDS[priceBrand].forEach(function(f){
+        var input = document.getElementById("pf-" + f.key);
+        if (input) input.value = "";
+      });
       return;
     }
+    if (!priceSaving) priceSaveBtn.disabled = priceState === "setup";
     var saved = overrideById(priceId(sel.brand, sel.model, sel.variant));
     var fields = PRICE_FIELDS[priceBrand];
     fields.forEach(function(f, i){
@@ -2429,6 +2548,10 @@
   for (var bb = 0; bb < brandBtns.length; bb++){
     (function(btn){
       btn.addEventListener("click", function(){
+        if (typeof pdfBusy !== "undefined" && pdfBusy){
+          showPriceMsg("Wait — the price list PDF is being read/saved. Try again in a moment.", "info");
+          return;
+        }
         hidePriceMsg();
         setPriceBrand(btn.getAttribute("data-brand"));
       });
@@ -2438,20 +2561,22 @@
   priceVariantEl.addEventListener("change", function(){ hidePriceMsg(); fillPriceForm(); });
   priceSearchEl.addEventListener("input", function(){
     /* Search across this brand: jump to the first model with a match,
-       then filter its variant list. */
+       then filter its variant list. Words match separately, so
+       "creta sx" finds Creta MPI SX / CRDI MT SX Premium etc. */
     var term = priceSearchEl.value.trim().toLowerCase();
     if (term){
+      var words = term.split(/\s+/);
       var models = PRICE_CATALOG[priceBrand];
+      function modelHas(model){
+        return model[1].some(function(v){
+          var hay = (model[0] + " " + v[0] + " " + v[1]).toLowerCase();
+          return words.every(function(w){ return hay.indexOf(w) !== -1; });
+        });
+      }
       var curIdx = Number(priceModelEl.value) || 0;
-      var curHas = models[curIdx] && models[curIdx][1].some(function(v){
-        return (models[curIdx][0] + " " + v[0] + " " + v[1]).toLowerCase().indexOf(term) !== -1;
-      });
-      if (!curHas){
+      if (!(models[curIdx] && modelHas(models[curIdx]))){
         for (var i = 0; i < models.length; i++){
-          var hit = models[i][1].some(function(v){
-            return (models[i][0] + " " + v[0] + " " + v[1]).toLowerCase().indexOf(term) !== -1;
-          });
-          if (hit){ priceModelEl.value = String(i); break; }
+          if (modelHas(models[i])){ priceModelEl.value = String(i); break; }
         }
       }
     }
@@ -2464,7 +2589,7 @@
     priceToggleBtn.textContent = priceOpen ? "Hide Price Update" : "₹ Update Price";
     priceToggleBtn.setAttribute("aria-expanded", priceOpen ? "true" : "false");
     if (priceOpen){
-      if (priceState === "idle" || priceState === "error") loadPriceOverrides();
+      if (priceState !== "ok" && priceState !== "loading") loadPriceOverrides();
       if (pricePanelEl.scrollIntoView){
         pricePanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -2476,10 +2601,14 @@
       copySqlBtn.textContent = "Copied ✓";
       setTimeout(function(){ copySqlBtn.textContent = "Copy SQL"; }, 1800);
     }
+    function fail(){
+      copySqlBtn.textContent = "Copy failed — select the SQL above";
+      setTimeout(function(){ copySqlBtn.textContent = "Copy SQL"; }, 2600);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(priceSetupSql()).then(done).catch(function(){ fallbackCopy(priceSetupSql(), done); });
+      navigator.clipboard.writeText(priceSetupSql()).then(done).catch(function(){ fallbackCopy(priceSetupSql(), done, fail); });
     } else {
-      fallbackCopy(priceSetupSql(), done);
+      fallbackCopy(priceSetupSql(), done, fail);
     }
   });
 
@@ -2504,11 +2633,16 @@
     showLogin("Your session has expired. Please log in again.");
   }
 
-  function loadPriceOverrides(){
+  var priceLoading = false;
+  function loadPriceOverrides(isRetry){
     var token = getToken();
     if (!token) return;
+    /* never let a slow load overwrite a save that finished meanwhile */
+    if (priceLoading || priceSaving) return;
+    if (typeof pdfBusy !== "undefined" && pdfBusy) return;
+    priceLoading = true;
     priceState = "loading";
-    fetch(SUPABASE_URL + "/rest/v1/price_overrides?select=*&order=brand.asc,model.asc,variant.asc&limit=1000", {
+    return fetch(SUPABASE_URL + "/rest/v1/price_overrides?select=*&order=brand.asc,model.asc,variant.asc&limit=1000", {
       method: "GET",
       headers: priceAuthHeaders(token)
     }).then(function(res){
@@ -2516,12 +2650,26 @@
         return { ok: res.ok, status: res.status, data: data };
       });
     }).then(function(r){
+      if (!getToken()) return; /* logged out while loading */
+      if (r.status === 401 && !isRetry){
+        return refreshSession().then(function(ok){
+          priceLoading = false;
+          if (ok) return loadPriceOverrides(true);
+          priceSessionExpired();
+        });
+      }
       if (r.status === 401){ priceSessionExpired(); return; }
       if (r.ok && Array.isArray(r.data)){
         priceOverrides = r.data;
         priceState = "ok";
         priceSetupEl.classList.add("hidden");
-        priceSaveBtn.disabled = false;
+        /* if a PDF preview was waiting on the setup, its Update button
+           can work now */
+        var pdfConfirm = document.getElementById("pdfConfirmBtn");
+        if (pdfConfirm){
+          var ticked = document.querySelectorAll("[data-pdf-check]:checked:not(:disabled)").length;
+          pdfConfirm.disabled = ticked === 0;
+        }
       } else if (isSetupError(r.status, r.data)){
         priceState = "setup";
         priceSetupSqlEl.textContent = priceSetupSql();
@@ -2540,7 +2688,10 @@
     }).catch(function(){
       priceState = "error";
       updatePriceSummary();
+      renderSavedOverrides();
       if (priceOpen) showPriceMsg("Could not connect. Check your internet and tap Refresh.");
+    }).then(function(){
+      priceLoading = false;
     });
   }
 
@@ -2548,7 +2699,7 @@
     savedTitleEl.textContent = "Saved Price Updates" +
       (priceOverrides.length ? " (" + priceOverrides.length + ")" : "");
     savedListEl.textContent = "";
-    savedEmptyEl.classList.toggle("hidden", priceOverrides.length > 0 || priceState === "setup");
+    savedEmptyEl.classList.toggle("hidden", priceOverrides.length > 0 || priceState !== "ok");
     var frag = document.createDocumentFragment();
     priceOverrides.forEach(function(row){
       var box = el("div", "saved-row");
@@ -2618,7 +2769,9 @@
     }, 4000);
   }
 
-  priceSaveBtn.addEventListener("click", function(){
+  priceSaveBtn.addEventListener("click", function(){ doPriceSave(false); });
+
+  function doPriceSave(isRetry){
     if (priceSaving) return;
     var sel = currentSelection();
     if (!sel){
@@ -2643,6 +2796,15 @@
       showPriceMsg("Ex-showroom price must be more than 0.");
       return;
     }
+    var tooBig = PRICE_FIELDS[priceBrand].filter(function(f){
+      return !(prices[f.key] >= 0) || prices[f.key] > 50000000;
+    });
+    if (tooBig.length){
+      showPriceMsg("Price looks wrong (more than ₹5 crore) in: " +
+        tooBig.map(function(f){ return f.label.replace(" (₹)", ""); }).join(", ") +
+        ". Check for an extra zero.");
+      return;
+    }
     var row = {
       id: priceId(sel.brand, sel.model, sel.variant),
       brand: sel.brand,
@@ -2655,7 +2817,7 @@
     priceSaveBtn.disabled = true;
     priceSaveBtn.textContent = "Saving…";
     hidePriceMsg();
-    fetch(SUPABASE_URL + "/rest/v1/price_overrides", {
+    return fetch(SUPABASE_URL + "/rest/v1/price_overrides", {
       method: "POST",
       headers: priceAuthHeaders(token, { "Prefer": "resolution=merge-duplicates,return=representation" }),
       body: JSON.stringify(row)
@@ -2664,6 +2826,13 @@
         return { ok: res.ok, status: res.status, data: data };
       });
     }).then(function(r){
+      if (r.status === 401 && !isRetry){
+        return refreshSession().then(function(ok){
+          priceSaving = false;
+          if (ok) return doPriceSave(true);
+          priceSessionExpired();
+        });
+      }
       if (r.status === 401){ priceSessionExpired(); return; }
       if (r.ok){
         var savedRow = (Array.isArray(r.data) && r.data[0]) ? r.data[0] : row;
@@ -2693,13 +2862,13 @@
       showPriceMsg("Could not connect. Check your internet and try again.");
     }).then(function(){
       priceSaving = false;
-      priceSaveBtn.disabled = priceState === "setup";
+      priceSaveBtn.disabled = priceState === "setup" || !currentSelection();
       priceSaveBtn.textContent = "Save Price";
     });
-  });
+  }
 
-  function deleteOverride(row){
-    if (priceConfirmDeleteId !== row.id){
+  function deleteOverride(row, isRetry){
+    if (!isRetry && priceConfirmDeleteId !== row.id){
       armPriceDeleteConfirm(row.id);
       priceDeleteBtn.textContent = "Tap again to delete";
       renderSavedOverrides();
@@ -2709,7 +2878,7 @@
     var token = getToken();
     if (!token){ priceSessionExpired(); return; }
     hidePriceMsg();
-    fetch(SUPABASE_URL + "/rest/v1/price_overrides?id=eq." + encodeURIComponent(row.id), {
+    return fetch(SUPABASE_URL + "/rest/v1/price_overrides?id=eq." + encodeURIComponent(row.id), {
       method: "DELETE",
       headers: priceAuthHeaders(token, { "Prefer": "return=representation" })
     }).then(function(res){
@@ -2717,6 +2886,12 @@
         return { ok: res.ok, status: res.status, data: data };
       });
     }).then(function(r){
+      if (r.status === 401 && !isRetry){
+        return refreshSession().then(function(ok){
+          if (ok) return deleteOverride(row, true);
+          priceSessionExpired();
+        });
+      }
       if (r.status === 401){ priceSessionExpired(); return; }
       if (r.ok && Array.isArray(r.data) && r.data.length){
         priceOverrides = priceOverrides.filter(function(o){ return o.id !== row.id; });
@@ -2725,12 +2900,15 @@
         fillPriceForm();
         showPriceMsg("Saved price deleted for " + brandName(row.brand) + " " + row.model + " " + row.variant +
           ". The price list price will be used again.", "success");
-      } else if (isSetupError(r.status, r.data)){
+      } else if (isSetupError(r.status, r.data) ||
+                 (r.ok && Array.isArray(r.data) && !r.data.length)){
+        /* empty result = row-level security blocked the delete */
         priceState = "setup";
         priceSetupSqlEl.textContent = priceSetupSql();
         priceSetupEl.classList.remove("hidden");
         updatePriceSummary();
-        showPriceMsg("Delete is not allowed yet — run the one-time setup SQL above, then try again.");
+        showPriceMsg("Delete is not allowed yet — run the one-time setup SQL above, then tap Refresh and try again.");
+        renderSavedOverrides();
       } else {
         var detail = (r.data && (r.data.message || r.data.hint)) || "";
         showPriceMsg("Could not delete. Check your internet and try again." + (detail ? " (" + detail + ")" : ""));
@@ -3145,7 +3323,10 @@
   for (var pb = 0; pb < pdfBrandBtns.length; pb++){
     (function(btn){
       btn.addEventListener("click", function(){
-        if (pdfBusy) return;
+        if (pdfBusy){
+          showPriceMsg("Wait — the price list PDF is being read/saved. Try again in a moment.", "info");
+          return;
+        }
         hidePriceMsg();
         setPriceBrand(btn.getAttribute("data-pdf-brand"));
       });
@@ -3484,6 +3665,7 @@
       });
       var done = 0;
       var failed = null;
+      var pdfRetried = false;
       function sendBatch(start){
         if (start >= payload.length || failed){
           pdfBusy = false;
@@ -3514,6 +3696,14 @@
             return { ok: res.ok, status: res.status, data: data };
           });
         }).then(function(r){
+          if (r.status === 401 && !pdfRetried){
+            pdfRetried = true;
+            refreshSession().then(function(ok){
+              if (ok){ token = getToken(); sendBatch(start); }
+              else { pdfBusy = false; priceSessionExpired(); }
+            });
+            return;
+          }
           if (r.status === 401){ pdfBusy = false; priceSessionExpired(); return; }
           if (!r.ok){
             if (isSetupError(r.status, r.data)){
@@ -3563,7 +3753,8 @@
 
   pdfFileEl.addEventListener("change", function(){
     var file = pdfFileEl.files && pdfFileEl.files[0];
-    if (!file || pdfBusy) return;
+    if (!file) return;
+    if (pdfBusy){ pdfFileEl.value = ""; return; }
     var brand = priceBrand;
     hidePriceMsg();
     pdfPreviewData = null;

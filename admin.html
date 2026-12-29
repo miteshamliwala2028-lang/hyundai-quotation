@@ -139,7 +139,7 @@
   .stat .lbl{margin-top:3px;font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
 
   /* ---------- dealership sections ---------- */
-  .dealer-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .dealer-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
   .dealer-btn{
     display:flex;flex-direction:column;justify-content:space-between;gap:6px;
     min-height:78px;text-align:left;padding:13px 14px;border-radius:16px;
@@ -171,7 +171,7 @@
   .share-url{margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.5;word-break:break-all}
   .share-actions{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
   @media (max-width:560px){
-    .dealer-bar{gap:8px}
+    .dealer-bar{grid-template-columns:repeat(2,1fr);gap:8px}
     .dealer-btn{min-height:84px;padding:11px 10px}
     .dealer-name{font-size:14.5px}
     .dealer-count{font-size:11.5px}
@@ -277,6 +277,137 @@
     #quoteMap{height:340px}
     .map-head .btn{width:100%}
   }
+
+  /* ---------- price update ---------- */
+  .msg-success{background:rgba(34,197,94,.16);border-color:rgba(74,222,128,.55);color:#d9fbe7}
+  .price-panel{
+    margin-bottom:16px;padding:16px;border-radius:18px;
+    background:var(--panel);border:1px solid var(--line);
+    box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(140,220,255,.14);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    scroll-margin-top:14px;
+  }
+  .price-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .price-head h2{margin:0;font-size:17px;font-weight:800}
+  .price-summary{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+  .price-head .btn{flex:0 0 auto}
+  .price-body{margin-top:14px}
+  .brand-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .brand-btn{
+    min-height:50px;padding:10px 12px;border-radius:13px;
+    border:1.5px solid var(--line-soft);background:rgba(0,10,28,.55);color:var(--muted);
+    font-size:16px;font-weight:800;-webkit-tap-highlight-color:transparent;
+    transition:border-color .15s,background .15s,transform .05s;
+  }
+  .brand-btn:active{transform:scale(.98)}
+  .brand-btn.on{
+    border-color:var(--cyan2);color:#fff;
+    background:linear-gradient(145deg,rgba(0,119,182,.6),rgba(0,170,210,.3));
+    box-shadow:0 0 0 2px rgba(56,214,245,.3);
+  }
+  .price-selects{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
+  @media (min-width:720px){ .price-selects{grid-template-columns:1fr 1.4fr} }
+  .price-field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+  .price-field select,.price-field input{
+    width:100%;min-height:48px;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--line-soft);background:rgba(0,10,28,.65);color:var(--text);
+    font-size:16px; /* 16px stops iPhone auto-zoom */
+  }
+  .price-field select:focus,.price-field input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(0,170,210,.22)}
+  .price-search{margin-bottom:10px}
+  .price-note{margin:8px 0 12px;color:var(--muted);font-size:13px;line-height:1.55}
+  .price-note strong{color:#4ade80}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media (min-width:720px){ .price-grid{grid-template-columns:repeat(3,1fr)} }
+  .price-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .price-actions .btn{flex:1 1 160px;min-height:52px;font-size:16px}
+  .setup-box{
+    margin-bottom:14px;padding:14px;border-radius:14px;
+    background:rgba(120,85,0,.18);border:1px solid rgba(251,191,36,.5);
+  }
+  .setup-box h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#fde68a}
+  .setup-box p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:#fef3c7}
+  .setup-box pre{
+    margin:0 0 12px;padding:12px;border-radius:11px;overflow:hidden;
+    background:rgba(0,8,24,.8);border:1px solid var(--line-soft);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.55;color:#dbeafe;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .saved-wrap{margin-top:18px}
+  .saved-wrap h3{margin:0 0 8px;font-size:14.5px;font-weight:800}
+  .saved-list{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:720px){ .saved-list{grid-template-columns:repeat(2,1fr)} }
+  .saved-row{
+    padding:12px 13px;border-radius:12px;background:rgba(0,10,28,.55);
+    border:1px solid var(--line-soft);font-size:13.5px;
+  }
+  .saved-car{font-weight:800;color:var(--text);word-break:break-word;line-height:1.45}
+  .saved-car .brand-tag{color:var(--cyan2)}
+  .saved-sub{margin-top:3px;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums;word-break:break-word}
+  .saved-actions{display:flex;gap:8px;margin-top:10px}
+  .saved-actions .btn{flex:1}
+  .saved-empty{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+  @media (max-width:560px){
+    .price-head .btn{width:100%}
+  }
+
+  /* ---------- price list PDF upload ---------- */
+  .pdf-box{
+    margin-bottom:16px;padding:14px;border-radius:14px;
+    background:rgba(0,10,28,.55);border:1px solid var(--line);
+  }
+  .pdf-box h3{margin:0 0 6px;font-size:15px;font-weight:800}
+  .pdf-box p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .pdf-brand-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .pdf-brand-btn{
+    min-height:46px;padding:10px 12px;border-radius:12px;
+    border:1.5px solid var(--line-soft);background:rgba(0,10,28,.55);color:var(--muted);
+    font-size:15px;font-weight:800;-webkit-tap-highlight-color:transparent;
+  }
+  .pdf-brand-btn.on{
+    border-color:var(--cyan2);color:#fff;
+    background:linear-gradient(145deg,rgba(0,119,182,.6),rgba(0,170,210,.3));
+    box-shadow:0 0 0 2px rgba(56,214,245,.3);
+  }
+  .pdf-file-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;font-size:16px;cursor:pointer;text-align:center}
+  .pdf-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .pdf-status{margin-top:10px;color:var(--muted);font-size:13.5px;line-height:1.6;word-break:break-word}
+  .pdf-status:empty{display:none}
+  .pdf-progress{margin-top:10px;height:10px;border-radius:99px;background:rgba(120,180,230,.15);overflow:hidden;display:none}
+  .pdf-progress.show{display:block}
+  .pdf-progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--cyan2));transition:width .25s}
+  .pdf-preview{margin-top:14px}
+  .pdf-preview-summary{margin:0 0 10px;font-size:14px;line-height:1.65;color:var(--text)}
+  .pdf-preview-summary strong{color:var(--cyan2)}
+  .pdf-preview-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .pdf-table-wrap{max-height:540px;overflow-y:auto;border:1px solid var(--line-soft);border-radius:12px;background:rgba(0,8,24,.5)}
+  .pdf-table{width:100%;border-collapse:collapse;font-size:13px}
+  .pdf-table th{
+    position:sticky;top:0;z-index:1;padding:9px 6px;text-align:left;
+    background:#06264d;color:var(--muted);font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;
+  }
+  .pdf-table th.num,.pdf-table td.num{text-align:right}
+  .pdf-table td{padding:8px 6px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.45}
+  .pdf-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12.5px}
+  .pdf-table tr.changed td{background:rgba(251,191,36,.13)}
+  .pdf-table tr.changed td.new-price{color:#fde68a;font-weight:800}
+  .pdf-table tr.unchanged td{opacity:.62}
+  .pdf-table tr.saved td{background:rgba(34,197,94,.14);opacity:1}
+  .pdf-variant{font-weight:700;word-break:break-word}
+  .pdf-variant-sub{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;font-weight:400;line-height:1.5;word-break:break-word}
+  .pdf-changed-pill{
+    display:inline-block;margin-top:3px;padding:1px 7px;border-radius:99px;
+    background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.55);
+    color:#fde68a;font-size:10.5px;font-weight:800;letter-spacing:.3px;
+  }
+  .pdf-check{width:22px;height:22px;accent-color:var(--cyan);margin:1px 0 0}
+  .pdf-unmatched{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.6}
+  .pdf-unmatched summary{cursor:pointer;color:#fca5a5;font-weight:700}
+  .pdf-unmatched ul{margin:8px 0 0;padding-left:18px}
+  .pdf-unmatched li{margin-bottom:4px;word-break:break-word;font-size:12px}
+  .pdf-confirm{width:100%;min-height:54px;margin-top:14px;font-size:16px}
+  .pdf-or{margin:2px 0 12px;color:var(--faint);font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;text-align:center}
 
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .search-box{position:relative;flex:1 1 240px}
@@ -490,6 +621,10 @@
           <span class="dealer-name">Ganesh Hyundai</span>
           <span class="dealer-count" id="dealerCount-ganesh">0 quotations</span>
         </button>
+        <button type="button" class="dealer-btn" data-dealer="toyota" aria-pressed="false">
+          <span class="dealer-name">Toyota</span>
+          <span class="dealer-count" id="dealerCount-toyota">0 quotations</span>
+        </button>
       </div>
       <div class="share-panel">
         <div class="share-info">
@@ -522,6 +657,78 @@
       </div>
       <p class="live-note" id="liveNote">Checking live users…</p>
       <div class="live-list" id="liveList"></div>
+    </section>
+
+    <section id="pricePanel" class="price-panel" aria-label="Price update">
+      <div class="price-head">
+        <div>
+          <h2>Price Update</h2>
+          <p class="price-summary" id="priceSummary">Change a car price here — no file upload needed.</p>
+        </div>
+        <button type="button" id="priceToggleBtn" class="btn btn-primary" aria-expanded="false" aria-controls="priceBody">₹ Update Price</button>
+      </div>
+      <div id="priceBody" class="price-body hidden">
+        <div id="priceMsg" class="msg" role="alert"></div>
+
+        <div id="priceSetup" class="setup-box hidden">
+          <h3>One-time setup needed</h3>
+          <p>The price table is not created yet. Open Supabase → SQL Editor, paste this SQL and tap Run. Only your admin login email will be able to change prices. Then come back here and tap Refresh.</p>
+          <pre id="priceSetupSql"></pre>
+          <button type="button" id="copySqlBtn" class="btn">Copy SQL</button>
+        </div>
+
+        <div class="brand-bar" role="group" aria-label="Choose brand">
+          <button type="button" class="brand-btn on" data-brand="hyundai" aria-pressed="true">Hyundai</button>
+          <button type="button" class="brand-btn" data-brand="toyota" aria-pressed="false">Toyota</button>
+        </div>
+
+        <div class="pdf-box" id="pdfBox">
+          <h3>Upload Price List PDF</h3>
+          <p>New price list aayi hai? Brand select karke PDF choose karo — saare variant ke price apne aap padh liye jayenge. Kuch bhi save nahi hoga jab tak aap preview check karke <strong>Update all prices</strong> nahi dabate.</p>
+          <div class="pdf-brand-bar" role="group" aria-label="Price list brand">
+            <button type="button" class="pdf-brand-btn on" data-pdf-brand="hyundai" aria-pressed="true">Hyundai PDF</button>
+            <button type="button" class="pdf-brand-btn" data-pdf-brand="toyota" aria-pressed="false">Toyota PDF</button>
+          </div>
+          <label class="btn btn-primary pdf-file-btn" for="pdfFile" id="pdfFileBtn">Choose Price List PDF</label>
+          <input id="pdfFile" class="pdf-file-input" type="file" accept="application/pdf,.pdf">
+          <div class="pdf-status" id="pdfStatus" aria-live="polite"></div>
+          <div class="pdf-progress" id="pdfProgress"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+          <div id="pdfPreview" class="pdf-preview hidden"></div>
+        </div>
+
+        <p class="pdf-or">— or change one variant —</p>
+
+        <div class="price-field price-search">
+          <label for="priceSearch">Search variant</label>
+          <input id="priceSearch" type="search" placeholder="Type variant name, e.g. SX(O) or V AMT…" autocomplete="off">
+        </div>
+
+        <div class="price-selects">
+          <div class="price-field">
+            <label for="priceModel">Model</label>
+            <select id="priceModel"></select>
+          </div>
+          <div class="price-field">
+            <label for="priceVariant">Variant</label>
+            <select id="priceVariant"></select>
+          </div>
+        </div>
+
+        <p class="price-note" id="priceNote"></p>
+
+        <div id="priceGrid" class="price-grid"></div>
+
+        <div class="price-actions">
+          <button type="button" id="priceSaveBtn" class="btn btn-primary">Save Price</button>
+          <button type="button" id="priceDeleteBtn" class="btn btn-danger hidden">Delete Saved Price</button>
+        </div>
+
+        <div class="saved-wrap">
+          <h3 id="savedTitle">Saved Price Updates</h3>
+          <div id="savedList" class="saved-list"></div>
+          <p id="savedEmpty" class="saved-empty hidden">No price updates saved yet. Select a variant above, change the price and tap Save Price.</p>
+        </div>
+      </div>
     </section>
 
     <section id="mapPanel" class="map-panel" aria-label="All quotation locations">
@@ -600,6 +807,7 @@
   var SUPABASE_URL = "https://rsusurcmbmsoyybswauz.supabase.co";
   var SUPABASE_KEY = "sb_publishable_j25Orxi9ykki3m3l_cLuyw_486hXTvW";
   var TOKEN_KEY = "hq_admin_token";
+  var ADMIN_EMAIL_KEY = "hq_admin_email";
 
   var loginView   = document.getElementById("loginView");
   var dashView    = document.getElementById("dashView");
@@ -653,7 +861,8 @@
   var DEALERS = [
     { key: "monarch",  label: "Monarch Hyundai" },
     { key: "navjivan", label: "Navjivan Hyundai" },
-    { key: "ganesh",   label: "Ganesh Hyundai" }
+    { key: "ganesh",   label: "Ganesh Hyundai" },
+    { key: "toyota",   label: "Toyota" }
   ];
 
   var allQuotes = [];
@@ -682,6 +891,9 @@
     }
     return "monarch";
   }
+  function brandLabelOf(row){
+    return dealerKeyOf(row) === "toyota" ? "Toyota" : "Hyundai";
+  }
   function dealerLabel(key){
     for (var i = 0; i < DEALERS.length; i++){
       if (DEALERS[i].key === key) return DEALERS[i].label;
@@ -697,6 +909,9 @@
      admin.html becomes index.html, with ?dealer= for the new dealers.
      Monarch is the plain app link with no dealer value. */
   function appLinkFor(dealer){
+    if (dealer === "toyota"){
+      return "https://miteshamliwala2028-lang.github.io/toyota-quotation/";
+    }
     var url;
     try { url = new URL(window.location.href); }
     catch(e){ return dealer === "monarch" ? "index.html" : "index.html?dealer=" + dealer; }
@@ -711,7 +926,7 @@
     return url.toString();
   }
   function updateDealerUI(){
-    var counts = { monarch: 0, navjivan: 0, ganesh: 0 };
+    var counts = { monarch: 0, navjivan: 0, ganesh: 0, toyota: 0 };
     allQuotes.forEach(function(q){ counts[dealerKeyOf(q)]++; });
     DEALERS.forEach(function(d){
       var countEl = document.getElementById("dealerCount-" + d.key);
@@ -739,6 +954,7 @@
     searchClear.classList.remove("show");
     copyShareBtn.textContent = "Copy share link";
     updateDealerUI();
+    setPriceBrand(key === "toyota" ? "toyota" : "hyundai");
     renderPresence();
     render();
   }
@@ -756,8 +972,17 @@
   function setToken(t){
     try {
       if (t) sessionStorage.setItem(TOKEN_KEY, t);
-      else sessionStorage.removeItem(TOKEN_KEY);
+      else {
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(ADMIN_EMAIL_KEY);
+      }
     } catch(e){}
+  }
+  function getAdminEmail(){
+    try { return sessionStorage.getItem(ADMIN_EMAIL_KEY) || ""; } catch(e){ return ""; }
+  }
+  function setAdminEmail(email){
+    try { sessionStorage.setItem(ADMIN_EMAIL_KEY, email); } catch(e){}
   }
 
   var moneyFmt = new Intl.NumberFormat("en-IN", {
@@ -810,6 +1035,7 @@
     loginView.classList.add("hidden");
     dashView.classList.remove("hidden");
     startLive();
+    loadPriceOverrides();
   }
 
   /* ---------- login ---------- */
@@ -847,6 +1073,7 @@
     }).then(function(r){
       if (r.ok && r.data && r.data.access_token){
         setToken(r.data.access_token);
+        setAdminEmail(email);
         pwInput.value = "";
         showDash();
         loadQuotes();
@@ -891,6 +1118,7 @@
     modelGrid.textContent = "";
     searchInput.value = "";
     searchClear.classList.remove("show");
+    resetPricePanel();
     showLogin("Logged out. Log in again to view quotations.", "info");
   });
 
@@ -916,7 +1144,7 @@
   });
 
   /* ---------- load quotations ---------- */
-  refreshBtn.addEventListener("click", function(){ loadQuotes(); loadPresence(); });
+  refreshBtn.addEventListener("click", function(){ loadQuotes(); loadPresence(); loadPriceOverrides(); });
 
   function loadQuotes(){
     if (loading) return;
@@ -1117,7 +1345,7 @@
     var row = el("div", "loc-row");
     var main = el("div", "loc-main");
     main.appendChild(el("div", "loc-car",
-      ((q.model || "Hyundai") + " " + (q.variant || "")).trim()));
+      ((q.model || brandLabelOf(q)) + " " + (q.variant || "")).trim()));
     main.appendChild(el("div", "loc-where",
       "📍 " + locationTextOf(q) + " · " + fmtDate(q.created_at) + ", " + fmtTime(q.created_at)));
     row.appendChild(main);
@@ -1143,7 +1371,7 @@
     quotesAtPin.forEach(function(q){
       var item = el("div", "qp-item");
       var car = el("div", "qp-car");
-      car.appendChild(document.createTextNode((q.model || "Hyundai") + " "));
+      car.appendChild(document.createTextNode((q.model || brandLabelOf(q)) + " "));
       car.appendChild(el("span", "car-variant", q.variant || ""));
       item.appendChild(car);
       item.appendChild(el("div", "qp-when", fmtDate(q.created_at) + " · " + fmtTime(q.created_at)));
@@ -1345,7 +1573,7 @@
   }
   function modelLabel(q){
     var m = (q.model || "").toString().trim();
-    return m || "Hyundai";
+    return m || brandLabelOf(q);
   }
   function modelKey(q){
     return modelLabel(q).toLowerCase();
@@ -1533,7 +1761,7 @@
     /* head: model + variant | date/time */
     var head = el("div", "card-head");
     var name = el("div", "car-name");
-    name.appendChild(document.createTextNode((q.model || "Hyundai") + " "));
+    name.appendChild(document.createTextNode((q.model || brandLabelOf(q)) + " "));
     name.appendChild(el("span", "car-variant", q.variant || ""));
     head.appendChild(name);
     var when = el("div", "when");
@@ -1650,6 +1878,1464 @@
     try { document.execCommand("copy"); done(); } catch(e){}
     document.body.removeChild(ta);
   }
+
+  /* ---------- price update (feature 20) ---------- */
+  /* Prices saved here go to Supabase table public.price_overrides, one row
+     per variant: id = brand|model|variant, prices = jsonb of the fields
+     below. The quotation apps read this table and use these prices instead
+     of their built-in price list, so a price change needs no file upload.
+     The catalog below mirrors the apps' current price lists (Hyundai 302
+     variants, Toyota 121) so the form opens with today's prices filled in.
+     Catalog row: [variant, fuel, ...prices in PRICE_FIELDS order].
+     Note: Alcazar "Executive 7S" / "Platinum 7S" exist in Petrol and
+     Diesel with the same variant name, so those four rows carry the fuel
+     in the variant name to keep each id unique. */
+  var PRICE_FIELDS = {
+    hyundai: [
+      { key: "ex_showroom", label: "Ex-showroom (₹)" },
+      { key: "insurance",   label: "Insurance (₹)" },
+      { key: "rto",         label: "RTO (₹)" },
+      { key: "tcs",         label: "TCS (₹)" },
+      { key: "smc",         label: "SMC (₹)" },
+      { key: "paint",       label: "Paint Protection (₹)" },
+      { key: "ew",          label: "EW 4th Year 80K KM (₹)" },
+      { key: "sot",         label: "2 Year 40K SOT (₹)" },
+      { key: "accessories", label: "Basic Accessories (₹)" }
+    ],
+    toyota: [
+      { key: "ex_showroom",   label: "Ex-showroom (₹)" },
+      { key: "insurance",     label: "Insurance 3+3 Luxury (₹)" },
+      { key: "insurance_1_3", label: "Insurance 1+3 Luxury (₹)" },
+      { key: "rto",           label: "RTO Individual (₹)" },
+      { key: "rto_company",   label: "RTO Company (₹)" },
+      { key: "tcs",           label: "TCS (₹)" },
+      { key: "accessories",   label: "Basic Accessories (₹)" },
+      { key: "ceramic",       label: "Ceramic Coating (₹)" },
+      { key: "warranty",      label: "Warranty (₹)" }
+    ]
+  };
+  var PRICE_CATALOG = {"hyundai":[["Grand i10 Nios",[["ERA","Petrol",559700,42301,41009,0,13992,6999,9675,5499,9999],["MAGNA","Petrol",638900,46014,45036,0,15973,6999,9675,5499,9999],["MAGNA CE","Petrol",661900,47110,46206,0,16547,6999,9675,5499,9999],["MAGNA AMT CE","Petrol",722900,50024,49308,0,18072,6999,11209,5499,9999],["SPORTZ","Petrol",694400,48665,47858,0,17360,6999,9675,5499,9999],["SPORTZ VIBE","Petrol",717300,49758,49023,0,17932,6999,9675,5499,9999],["SPORTZ(O)","Petrol",719400,49858,49130,0,17985,6999,9675,5499,9999],["SPORTZ AMT","Petrol",746400,51147,50503,0,18660,6999,11209,5499,9999],["SPORTZ VIBE AMT","Petrol",769300,52240,51667,0,19232,6999,11209,5499,9999],["SPORTZ(O) AMT","Petrol",773400,52438,51875,0,19335,6999,11209,5499,9999],["SPORTZ(O) VIBE AMT","Petrol",781300,52814,52277,0,19533,6999,11209,5499,9999],["ASTA","Petrol",758600,51731,51123,0,18965,6999,9675,5499,9999],["ASTA AMT","Petrol",810500,54210,53762,0,20262,6999,11209,5499,9999],["SPORTZ (Matte)","Petrol",709400,49377,48621,0,17735,6999,9675,5499,9999],["SPORTZ VIBE (Matte)","Petrol",732300,50475,49786,0,18307,6999,9675,5499,9999],["SPORTZ(O) (Matte)","Petrol",734400,50575,49892,0,18360,6999,9675,5499,9999],["SPORTZ AMT (Matte)","Petrol",761400,51864,51265,0,19035,6999,11209,5499,9999],["SPORTZ VIBE AMT (Matte)","Petrol",784300,52957,52430,0,19607,6999,11209,5499,9999],["SPORTZ(O) AMT (Matte)","Petrol",788400,53150,52638,0,19710,6999,11209,5499,9999],["SPORTZ(O) VIBE AMT (Matte)","Petrol",796300,53532,53040,0,19907,6999,11209,5499,9999],["ASTA (Matte)","Petrol",773600,52448,51886,0,19340,6999,9675,5499,9999],["ASTA AMT (Matte)","Petrol",825500,54927,54525,0,20637,6999,11209,5499,9999],["MAGNA DUAL CNG","CNG",735200,52085,49933,0,11028,6999,10737,5499,9999],["SPORTZ DUAL CNG","CNG",785200,54562,52475,0,11778,6999,10737,5499,9999],["SPORTZ DUAL CNG (Matte)","CNG",800200,55309,53238,0,12003,6999,10737,5499,9999]]],["Aura",[["KAPPA E","Petrol",599990,44225,43058,0,15000,6999,9675,5499,9999],["KAPPA S","Petrol",699500,48977,48118,0,17488,6999,9675,5499,9999],["KAPPA SX","Petrol",778700,52761,52145,0,19467,6999,9675,5499,9999],["KAPPA SX(O)","Petrol",824700,54957,54484,0,20617,6999,9675,5499,9999],["KAPPA SX+AMT","Petrol",843700,55866,55450,0,21093,6999,11209,5499,9999],["KAPPA S CNG","CNG",790700,54960,52755,0,11861,6999,10737,5499,9999],["CORPORATE CNG","CNG",799700,55408,53213,0,11996,6999,10737,5499,9999],["KAPPA SX CNG","CNG",868700,58824,56721,0,13031,6999,10737,5499,9999]]],["i20",[["ERA","Petrol",599700,44212,43043,0,14992,6999,10501,5799,9999],["MAGNA Exe","Petrol",676100,47857,46928,0,16902,6999,10501,5799,9999],["MAGNA","Petrol",706400,49308,48469,0,17660,6999,10501,5799,9999],["SPORTZ","Petrol",786700,53143,52552,0,19668,6999,10501,5799,9999],["SPORTZ IVT","Petrol",887700,57965,57687,0,22192,6999,12153,5799,9999],["SPORTZ(O)","Petrol",840200,55700,55272,0,21005,6999,10501,5799,9999],["SPORTZ(O) KT","Petrol",849200,56127,55730,0,21230,6999,10501,5799,9999],["SPORTZ(O) IVT","Petrol",932200,60090,59950,0,23305,6999,12153,5799,9999],["ASTA","Petrol",872700,57250,56925,0,21817,6999,10501,5799,9999],["ASTA(O)","Petrol",926200,59807,59645,0,23155,6999,10501,5799,9999],["ASTA(O) DT","Petrol",941200,60520,60408,0,23530,6999,10501,5799,9999],["ASTA(O) IVT","Petrol",1045200,65490,65696,10452,36582,6999,12153,5799,9999],["ASTA(O) IVT DT","Petrol",1060200,66208,66458,10602,37107,6999,12153,5799,9999],["ASTA(O) IVT KT","Petrol",1054700,65945,66179,10547,36914,6999,12153,5799,9999],["ASTA(O) IVT KT DT","Petrol",1069700,66658,66942,10697,37439,6999,12153,5799,9999],["SPORTZ(O) (Matte)","Petrol",855200,56412,56035,0,21380,6999,10501,5799,9999],["SPORTZ(O) KT (Matte)","Petrol",864200,56844,56492,0,21605,6999,10501,5799,9999],["SPORTZ(O) IVT (Matte)","Petrol",947200,60807,60713,0,23680,6999,12153,5799,9999],["ASTA (Matte)","Petrol",887700,57967,57687,0,22192,6999,10501,5799,9999],["ASTA(O) (Matte)","Petrol",941200,60520,60408,0,23530,6999,10501,5799,9999],["ASTA(O) IVT (Matte)","Petrol",1060200,66208,66458,10602,37107,6999,12153,5799,9999],["ASTA(O) IVT KT (Matte)","Petrol",1069700,66662,66942,10697,37440,6999,12153,5799,9999]]],["Verna",[["MPI HX2","Petrol",1099200,67576,59659,10992,38472,6999,12389,12699,9999],["MPI HX4","Petrol",1232700,73827,65380,12327,43145,6999,12389,12699,9999],["MPI HX6","Petrol",1326700,78274,69409,13267,46435,6999,12389,12699,9999],["MPI IVT HX6","Petrol",1447700,84000,74594,14477,50670,6999,14277,12699,9999],["MPI HX6+","Petrol",1388700,81207,72066,13887,48604,6999,12389,12699,9999],["MPI IVT HX6+","Petrol",1504700,86692,77037,15047,52665,6999,14277,12699,9999],["MPI HX8","Petrol",1495700,86266,76651,14957,52349,6999,12389,12699,9999],["MPI IVT HX8","Petrol",1616700,91992,81837,16167,56585,6999,14277,12699,9999],["MPI IVT HX10","Petrol",1722700,97009,86380,17227,60295,6999,14277,12699,9999],["MPI HX4 (Matte & Dual Tone)","Petrol",1247700,74530,66023,12477,43669,6999,12389,12699,9999],["MPI HX6 (Matte & Dual Tone)","Petrol",1341700,78981,70051,13417,46959,6999,12389,12699,9999],["MPI HX6+ (Matte & Dual Tone)","Petrol",1403700,81914,72709,14037,49130,6999,12389,12699,9999],["MPI IVT HX6 (Matte & Dual Tone)","Petrol",1462700,84707,75237,14627,51195,6999,14277,12699,9999],["MPI IVT HX6+ (Matte & Dual Tone)","Petrol",1519700,87404,77680,15197,53190,6999,14277,12699,9999],["MPI HX8 (Matte & Dual Tone)","Petrol",1510700,86978,77294,15107,52875,6999,12389,12699,9999],["MPI IVT HX8 (Matte & Dual Tone)","Petrol",1631700,92704,82480,16317,57110,6999,14277,12699,9999],["MPI IVT HX10 (Matte & Dual Tone)","Petrol",1737700,97717,87023,17377,60819,6999,14277,12699,9999],["GDI HX8","Turbo Petrol",1635700,92891,82651,16357,57249,6999,12389,12699,9999],["GDI DCT HX8","Turbo Petrol",1764700,98999,88180,17647,61765,6999,14277,12699,9999],["GDI DCT HX10","Turbo Petrol",1832700,102215,91094,18327,64145,6999,14277,12699,9999],["GDI HX8 (Matte & Dual Tone)","Turbo Petrol",1650700,93603,83294,16507,57775,6999,12389,12699,9999],["GDI DCT HX8 (Matte & Dual Tone)","Turbo Petrol",1779700,99702,88823,17797,62289,6999,14277,12699,9999],["GDI DCT HX10 (Matte & Dual Tone)","Turbo Petrol",1847700,102922,91737,18477,64670,6999,14277,12699,9999]]],["Exter",[["KAPPA HX2","Petrol",580600,43688,42072,0,14515,6999,10383,5499,9999],["KAPPA HX3","Petrol",636600,46401,44919,0,15915,6999,10383,5499,9999],["KAPPA HX3 AMT","Petrol",699900,49467,48138,0,17498,6999,12035,5499,9999],["KAPPA HX4","Petrol",734600,51148,49903,0,18365,6999,10383,5499,9999],["KAPPA HX4+ AMT","Petrol",816600,55121,54072,0,20415,6999,12035,5499,9999],["KAPPA HX6","Petrol",805600,54587,53513,0,20140,6999,10383,5499,9999],["KAPPA HX6 AMT","Petrol",865600,57495,56564,0,21640,6999,12035,5499,9999],["KAPPA HX8","Petrol",846600,56572,55597,0,21165,6999,10383,5499,9999],["KAPPA HX8 AMT","Petrol",918600,60060,59258,0,22965,6999,12035,5499,9999],["KAPPA HX10 AMT","Petrol",952600,61706,60987,0,23815,6999,12035,5499,9999],["KAPPA HX3 (Matte & Dual Tone)","Petrol",651600,47128,45682,0,16290,6999,10383,5499,9999],["KAPPA HX3 AMT (Matte & Dual Tone)","Petrol",714900,50195,48901,0,17873,6999,12035,5499,9999],["KAPPA HX4 (Matte & Dual Tone)","Petrol",749600,51875,50665,0,18740,6999,10383,5499,9999],["KAPPA HX4+ AMT (Matte & Dual Tone)","Petrol",831600,55848,54835,0,20790,6999,12035,5499,9999],["KAPPA HX6 (Matte & Dual Tone)","Petrol",820600,55314,54275,0,20515,6999,10383,5499,9999],["KAPPA HX6 AMT (Matte & Dual Tone)","Petrol",880600,58222,57326,0,22015,6999,12035,5499,9999],["KAPPA HX8 (Matte & Dual Tone)","Petrol",861600,57300,56360,0,21540,6999,10383,5499,9999],["KAPPA HX8 AMT (Matte & Dual Tone)","Petrol",933600,60787,60021,0,23340,6999,12035,5499,9999],["KAPPA HX10 AMT (Matte & Dual Tone)","Petrol",967600,62433,61750,0,24190,6999,12035,5499,9999],["KAPPA HX6 (Knight Edition)","Petrol",820500,55317,54270,0,20513,6999,10383,5499,9999],["KAPPA HX6 AMT (Knight Edition)","Petrol",880500,58224,57321,0,22013,6999,12035,5499,9999],["KAPPA HX10 AMT (Knight Edition)","Petrol",967500,62436,61745,0,24187,6999,12035,5499,9999],["KAPPA HX2 DUAL","CNG",704400,50682,48367,0,10566,6999,11563,5499,9999],["KAPPA HX3 DUAL","CNG",754100,53144,50894,0,11312,6999,11563,5499,9999],["KAPPA HX4 DUAL","CNG",837100,57259,55114,0,12557,6999,11563,5499,9999],["KAPPA HX6 DUAL","CNG",904100,60577,58521,0,13562,6999,11563,5499,9999],["KAPPA HX8 DUAL","CNG",951100,62907,60911,0,14267,6999,11563,5499,9999],["KAPPA HX3 DUAL (Matte & Dual Tone)","CNG",769100,53891,51657,0,11537,6999,11563,5499,9999],["KAPPA HX4 DUAL (Matte & Dual Tone)","CNG",852100,58001,55877,0,12782,6999,11563,5499,9999],["KAPPA HX6 DUAL (Matte & Dual Tone)","CNG",919100,61320,59284,0,13786,6999,11563,5499,9999],["KAPPA HX8 DUAL (Matte & Dual Tone)","CNG",966100,63650,61674,0,14492,6999,11563,5499,9999],["KAPPA HX6 DUAL CNG (Knight Edition)","CNG",919000,61316,59279,0,13785,6999,11563,5499,9999]]],["Venue",[["KAPPA HX2","Petrol",799900,52697,53223,0,19997,6999,12861,5799,9999],["KAPPA HX4","Petrol",903400,57502,58486,0,22585,6999,12861,5799,9999],["KAPPA HX5","Petrol",958100,60038,61267,0,23952,6999,12861,5799,9999],["KAPPA HX5+","Petrol",999900,61982,63392,0,24998,6999,12861,5799,9999],["KAPPA HX5+ DT","Petrol",1020400,62934,64435,10204,35714,6999,12861,5799,9999],["KAPPA HX6T","Petrol",1091500,66234,68050,10915,38203,6999,12861,5799,9999],["KAPPA HX6T DT","Petrol",1109500,67070,68965,11095,38832,6999,12861,5799,9999],["KAPPA HX5 (Knight Edition)","Petrol",973000,60733,62025,0,24325,6999,12861,5799,9999],["KAPPA HX6T (Knight Edition)","Petrol",1106400,66927,68808,11064,38724,6999,12861,5799,9999],["KAPPA HX6T DT (Knight Edition)","Petrol",1124400,67762,69723,11244,39354,6999,12861,5799,9999],["KAPPA HX6T (Matte)","Petrol",1106500,66932,68813,11065,38728,6999,12861,5799,9999],["GDI HX2","Turbo Petrol",896100,50845,58114,0,22403,6999,12861,5799,9999],["GDI HX5","Turbo Petrol",995600,55293,63174,0,24890,6999,12861,5799,9999],["GDI DCT HX5","Turbo Petrol",1097100,59831,68335,10971,38399,6999,14867,5799,9999],["GDI DCT HX6","Turbo Petrol",1223000,65464,74736,12230,42805,6999,14867,5799,9999],["GDI DCT HX6 DT","Turbo Petrol",1241000,66269,75652,12410,43435,6999,14867,5799,9999],["GDI HX8","Turbo Petrol",1196900,64297,73409,11969,41891,6999,12861,5799,9999],["GDI HX8 DT","Turbo Petrol",1214900,65102,74325,12149,42521,6999,12861,5799,9999],["GDI DCT HX8","Turbo Petrol",1305400,69147,78926,13054,45689,6999,14867,5799,9999],["GDI DCT HX8 DT","Turbo Petrol",1323400,69952,79842,13234,46319,6999,14867,5799,9999],["GDI DCT HX10","Turbo Petrol",1470300,76521,87311,14703,51461,6999,14867,5799,9999],["GDI DCT HX10 DT","Turbo Petrol",1488300,77326,88226,14883,52090,6999,14867,5799,9999],["GDI DCT HX10 (Knight Edition)","Turbo Petrol",1484400,77165,88028,14844,51954,6999,14867,5799,9999],["GDI DCT HX10 DT (Knight Edition)","Turbo Petrol",1502400,77970,88943,15024,52584,6999,14867,5799,9999],["GDI HX8 (Matte)","Turbo Petrol",1211900,64979,74172,12119,42417,6999,12861,5799,9999],["GDI DCT HX8 (Matte)","Turbo Petrol",1320400,69829,79689,13204,46214,6999,14867,5799,9999],["GDI DCT HX10 (Matte)","Turbo Petrol",1485300,77204,88074,14853,51986,6999,14867,5799,9999],["CRDI HX2","Diesel",999900,61982,63392,0,24998,6999,14041,5799,9999],["CRDI HX5","Diesel",1107600,66981,68869,11076,38766,6999,14041,5799,9999],["CRDI HX5 AT","Diesel",1202100,71365,73674,12021,42074,6999,16165,5799,9999],["CRDI HX7","Diesel",1289800,75438,78133,12898,45143,6999,14041,5799,9999],["CRDI HX7 DT","Diesel",1307800,76273,79048,13078,45773,6999,14041,5799,9999],["CRDI HX8 AT","Diesel",1384600,79837,82953,13846,48461,6999,16165,5799,9999],["CRDI HX8 AT DT","Diesel",1402600,80672,83869,14026,49091,6999,16165,5799,9999],["CRDI HX10 AT","Diesel",1572700,88568,92518,15727,55045,6999,16165,5799,9999],["CRDI HX10 AT DT","Diesel",1590700,89408,93433,15907,55675,6999,16165,5799,9999],["CRDI HX5 (Knight Edition)","Diesel",1126500,67860,69830,11265,39427,6999,14041,5799,9999],["CRDI HX8 AT (Knight Edition)","Diesel",1399500,80529,83711,13995,48983,6999,16165,5799,9999],["CRDI HX8 AT DT (Knight Edition)","Diesel",1417500,81364,84626,14175,49612,6999,16165,5799,9999]]],["Bayon",[["MPI HX2","Petrol",999900,61980,55403,0,24997,6999,15693,10799,12999],["MPI HX3","Petrol",1089900,66159,59260,10899,38147,6999,15693,10799,12999],["MPI HX3+","Petrol",1179900,70338,63117,11799,41296,6999,15693,10799,12999],["MPI HX5","Petrol",1244900,73352,65903,12449,43571,6999,15693,10799,12999],["MPI IVT HX5","Petrol",1384800,79850,71899,13848,48468,6999,18053,10799,12999],["MPI HX6","Petrol",1356900,78552,70703,13569,47491,6999,15693,10799,12999],["MPI IVT HX6","Petrol",1496800,85050,76699,14968,52388,6999,18053,10799,12999],["MPI HX8","Petrol",1509900,85654,77260,15099,52847,6999,15693,10799,12999],["MPI IVT HX8","Petrol",1653900,92343,83431,16539,57886,6999,18053,10799,12999],["MPI HX10","Petrol",1664900,92852,83903,16649,58271,6999,15693,10799,12999],["MPI IVT HX10","Petrol",1799900,99121,89689,17999,62996,6999,18053,10799,12999],["MPI HX5 (Matte & Dual Tone)","Petrol",1259900,74049,66546,12599,44096,6999,15693,10799,12999],["MPI IVT HX5 (Matte & Dual Tone)","Petrol",1399800,80543,72541,13998,48993,6999,18053,10799,12999],["MPI HX6 (Matte & Dual Tone)","Petrol",1371900,79249,71346,13719,48016,6999,15693,10799,12999],["MPI IVT HX6 (Matte & Dual Tone)","Petrol",1511800,85753,77341,15118,52913,6999,18053,10799,12999],["MPI HX8 (Matte & Dual Tone)","Petrol",1524900,86352,77903,15249,53371,6999,15693,10799,12999],["MPI IVT HX8 (Matte & Dual Tone)","Petrol",1668900,93035,84074,16689,58412,6999,18053,10799,12999],["MPI HX10 (Matte & Dual Tone)","Petrol",1679900,93549,84546,16799,58796,6999,15693,10799,12999],["MPI IVT HX10 (Matte & Dual Tone)","Petrol",1814900,99818,90331,18149,63521,6999,18053,10799,12999]]],["Creta",[["MPI E","Petrol",1095700,66429,59509,10957,38349,6999,15929,11299,12999],["MPI EX","Petrol",1211700,71812,64480,12117,42410,6999,15929,11299,12999],["MPI EX(O)","Petrol",1319200,76802,69087,13192,46172,6999,15929,11299,12999],["MPI IVT EX(O)","Petrol",1454700,83095,74894,14547,50915,6999,18407,11299,12999],["MPI MT S(O)","Petrol",1425700,81746,73651,14257,49899,6999,15929,11299,12999],["MPI MT S(O) KT","Petrol",1444200,82606,74444,14442,50547,6999,15929,11299,12999],["MPI IVT S(O)","Petrol",1570700,88479,79866,15707,54974,6999,18407,11299,12999],["MPI MT SX","Petrol",1509400,85632,77239,15094,52829,6999,15929,11299,12999],["MPI MT SX DT","Petrol",1524400,86330,77881,15244,53354,6999,15929,11299,12999],["MPI MT SX Premium","Petrol",1639200,91659,82801,16392,57372,6999,15929,11299,12999],["MPI MT SX Premium DT","Petrol",1654200,92356,83444,16542,57897,6999,15929,11299,12999],["MPI IVT SX Premium","Petrol",1783700,98365,88994,17837,62430,6999,18407,11299,12999],["MPI IVT SX Premium DT","Petrol",1798700,99062,89637,17987,62955,6999,18407,11299,12999],["MPI KING","Petrol",1727800,95769,86599,17278,60473,6999,15929,11299,12999],["MPI KING DT","Petrol",1742800,96467,87241,17428,60998,6999,15929,11299,12999],["MPI IVT KING","Petrol",1868800,102314,92641,18688,65408,6999,18407,11299,12999],["MPI IVT KING DT","Petrol",1883800,103011,93284,18838,65933,6999,18407,11299,12999],["MPI IVT KING KT","Petrol",1883300,102990,93263,18833,65915,6999,18407,11299,12999],["MPI IVT KING (Lounge Edition)","Petrol",1921700,104771,94909,19217,67259,6999,18407,11299,12999],["MPI IVT KING DT (Lounge Edition)","Petrol",1936700,105468,95551,19367,67784,6999,18407,11299,12999],["MPI MT S(O) (Matte)","Petrol",1430700,81977,73866,14307,50074,6999,15929,11299,12999],["MPI MT S(O) KT (Matte)","Petrol",1449200,82836,74659,14492,50722,6999,15929,11299,12999],["MPI IVT S(O) (Matte)","Petrol",1575700,88709,80080,15757,55150,6999,18407,11299,12999],["MPI MT SX (Matte)","Petrol",1514400,85863,77453,15144,53004,6999,15929,11299,12999],["MPI MT SX Premium (Matte)","Petrol",1644200,91889,83016,16442,57547,6999,15929,11299,12999],["MPI IVT SX Premium (Matte)","Petrol",1788700,98596,89209,17887,62605,6999,18407,11299,12999],["MPI KING (Matte)","Petrol",1732800,96001,86813,17328,60648,6999,15929,11299,12999],["MPI IVT KING (Matte)","Petrol",1873800,102549,92856,18738,65583,6999,18407,11299,12999],["MPI IVT KING KT (Matte)","Petrol",1888300,103221,93477,18883,66090,6999,18407,11299,12999],["GDI DCT KING","Turbo Petrol",1991300,108001,97891,19913,69695,6999,18407,11299,12999],["GDI DCT KING DT","Turbo Petrol",2006300,108698,98534,20063,70221,6999,18407,11299,12999],["GDI DCT KING (Matte)","Turbo Petrol",1996300,108352,98106,19963,69870,6999,18407,11299,12999],["CRDI E","Diesel",1269000,74474,66936,12690,44415,6999,21593,11299,12999],["CRDI EX","Diesel",1381000,79674,71736,13810,48335,6999,21593,11299,12999],["CRDI EX(O)","Diesel",1488200,84646,76330,14882,52087,6999,21593,11299,12999],["CRDI EX(O) AT","Diesel",1623200,90916,82116,16232,56812,6999,24897,11299,12999],["CRDI MT S(O)","Diesel",1599700,89825,81109,15997,55990,6999,21593,11299,12999],["CRDI MT S(O) KT","Diesel",1618200,90685,81901,16182,56637,6999,21593,11299,12999],["CRDI S(O) AT","Diesel",1744700,96557,87323,17447,61064,6999,24897,11299,12999],["CRDI MT SX Premium","Diesel",1807700,99481,90023,18077,63269,6999,21593,11299,12999],["CRDI MT SX Premium DT","Diesel",1822700,100178,90666,18227,63794,6999,21593,11299,12999],["CRDI MT KING","Diesel",1895300,103544,93777,18953,66336,6999,21593,11299,12999],["CRDI MT KING DT","Diesel",1910300,104241,94420,19103,66861,6999,21593,11299,12999],["CRDI KING AT","Diesel",1983300,107629,97549,19833,69415,6999,24897,11299,12999],["CRDI KING AT DT","Diesel",1998300,108326,98191,19983,69940,6999,24897,11299,12999],["CRDI KING AT KT","Diesel",2016800,109186,98984,20168,70588,6999,24897,11299,12999],["CRDI KING AT (Lounge Edition)","Diesel",2033200,109949,99687,20332,71162,6999,24897,11299,12999],["CRDI KING AT DT (Lounge Edition)","Diesel",2048200,110642,100330,20482,71687,6999,24897,11299,12999],["CRDI MT S(O) (Matte)","Diesel",1604700,90056,81323,16047,56164,6999,21593,11299,12999],["CRDI MT S(O) KT (Matte)","Diesel",1623200,90915,82116,16232,56812,6999,21593,11299,12999],["CRDI S(O) AT (Matte)","Diesel",1749700,96788,87537,17497,61239,6999,24897,11299,12999],["CRDI MT SX Premium (Matte)","Diesel",1812700,99712,90237,18127,63444,6999,21593,11299,12999],["CRDI MT KING (Matte)","Diesel",1900300,103780,93991,19003,66510,6999,21593,11299,12999],["CRDI KING AT (Matte)","Diesel",1988300,107865,97763,19883,69590,6999,24897,11299,12999],["CRDI KING AT KT (Matte)","Diesel",2021800,109417,99199,20218,70763,6999,24897,11299,12999]]],["Alcazar",[["Executive 7S (Petrol)","Petrol",1452700,84492,74809,14527,50844,6999,18171,11299,9999],["Prestige 7S","Petrol",1683300,95377,84691,16833,58915,6999,18171,11299,9999],["Prestige DCT 7S","Petrol",1810300,101372,90134,18103,63361,6999,21003,11299,9999],["Platinum 7S (Petrol)","Petrol",1903300,105763,94120,19033,66616,6999,18171,11299,9999],["Signature DCT 6S","Petrol",2116800,115844,103270,21168,74088,6999,21003,11299,9999],["Signature DCT 7S","Petrol",2097800,114948,102456,20978,73423,6999,21003,11299,9999],["Signature DCT 7S KT","Petrol",2111800,115608,103056,21118,73913,6999,21003,11299,9999],["Signature DCT 6S (Matte)","Petrol",2131800,116552,103913,21318,74613,6999,21003,11299,9999],["Signature DCT 7S (Matte)","Petrol",2112800,115656,103099,21128,73948,6999,21003,11299,9999],["Signature DCT 7S KT (Matte)","Petrol",2126800,116316,103699,21268,74438,6999,21003,11299,9999],["Signature DCT 6S (Dual Tone)","Petrol",2131800,116552,103913,21318,74613,6999,21003,11299,9999],["Signature DCT 7S (Dual Tone)","Petrol",2112800,115655,103099,21128,73948,6999,21003,11299,9999],["Executive 7S (Diesel)","Diesel",1551800,89171,79056,15518,54313,6999,24425,11299,9999],["Corporate 7S","Diesel",1746300,98353,87391,17463,61120,6999,24425,11299,9999],["Corporate AT 7S","Diesel",1883300,104821,93263,18833,65915,6999,28201,11299,9999],["Platinum 7S (Diesel)","Diesel",1903300,105764,94120,19033,66616,6999,24425,11299,9999],["Signature AT 6S","Diesel",2116800,115841,103270,21168,74088,6999,28201,11299,9999],["Signature AT 7S","Diesel",2097800,114945,102456,20978,73423,6999,28201,11299,9999],["Signature AT 7S KT","Diesel",2111800,115605,103056,21118,73913,6999,28201,11299,9999],["Signature AT 6S (Matte)","Diesel",2131800,116549,103913,21318,74613,6999,28201,11299,9999],["Signature AT 7S (Matte)","Diesel",2112800,115653,103099,21128,73948,6999,28201,11299,9999],["Signature AT 7S KT (Matte)","Diesel",2126800,116313,103699,21268,74438,6999,28201,11299,9999],["Signature AT 6S (Dual Tone)","Diesel",2131800,116553,103913,21318,74613,6999,28201,11299,9999],["Signature AT 7S (Dual Tone)","Diesel",2112800,115652,103099,21128,73948,6999,28201,11299,9999],["Signature AT 5S (Lounge Edition)","Diesel",2182700,118956,106094,21827,76395,6999,28201,11299,9999],["Signature AT 5S DT (Lounge Edition)","Diesel",2197700,119663,106737,21977,76920,6999,28201,11299,9999]]],["Creta Electric",[["EXECUTIVE","EV",1802800,120500,29720,18028,15774,6999,35281,10799,12999],["EXECUTIVE Tech","EV",1899900,125500,30644,18999,16624,6999,35281,10799,12999],["EXECUTIVE(O) LR","EV",1999900,130652,31597,19999,17499,6999,35281,10799,12999],["PREMIUM","EV",1999900,130652,31597,19999,17499,6999,35281,10799,12999],["PREMIUM + HOME CHARGER","EV",2073500,134441,32298,20735,18143,6999,35281,10799,12999],["SMART(O) LR","EV",2193700,140628,33442,21937,19195,6999,35281,10799,12999],["SMART(O) LR + HOME CHARGER","EV",2226700,142325,33757,22267,19484,6999,35281,10799,12999],["EXCELLENCE","EV",2130500,137374,32840,21305,18642,6999,35281,10799,12999],["EXCELLENCE + HOME CHARGER","EV",2203500,141131,33536,22035,19281,6999,35281,10799,12999],["EXCELLENCE LR","EV",2407200,151622,35476,24072,21063,6999,35281,10799,12999],["EXCELLENCE LR + HOME CHARGER","EV",2440200,153318,35790,24402,21352,6999,35281,10799,12999],["PREMIUM (Matte & Dual Tone)","EV",2015500,131451,31745,20155,17636,6999,35281,10799,12999],["PREMIUM + HOME CHARGER (Matte & Dual Tone)","EV",2088500,135212,32440,20885,18274,6999,35281,10799,12999],["SMART(O) LR (Matte & Dual Tone)","EV",2208700,141398,33585,22087,19326,6999,35281,10799,12999],["SMART(O) LR + HOME CHARGER (Matte & Dual Tone)","EV",2241700,143101,33900,22417,19615,6999,35281,10799,12999],["EXCELLENCE (Matte & Dual Tone)","EV",2145500,138146,32983,21455,18773,6999,35281,10799,12999],["EXCELLENCE + HOME CHARGER (Matte & Dual Tone)","EV",2218500,141907,33679,22185,19412,6999,35281,10799,12999],["EXCELLENCE LR (Matte & Dual Tone)","EV",2422200,152392,35619,24222,21194,6999,35281,10799,12999],["EXCELLENCE LR + HOME CHARGER (Matte & Dual Tone)","EV",2455200,154094,35933,24552,21483,6999,35281,10799,12999],["EXCELLENCE (Knight Edition – Monotone)","EV",2145400,138143,32982,21454,18772,6999,35281,10799,12999],["EXCELLENCE + HOME CHARGER (Knight Edition – Monotone)","EV",2218400,141899,33678,22184,19411,6999,35281,10799,12999],["EXCELLENCE LR (Knight Edition – Monotone)","EV",2382100,150326,35237,23821,20843,6999,35281,10799,12999],["EXCELLENCE LR + HOME CHARGER (Knight Edition – Monotone)","EV",2455100,154087,35932,24551,21482,6999,35281,10799,12999],["EXCELLENCE (Knight Edition – Matte & Dual Tone)","EV",2160400,138914,33125,21604,18904,6999,35281,10799,12999],["EXCELLENCE + HOME CHARGER (Knight Edition – Matte & Dual Tone)","EV",2233400,142670,33820,22334,19542,6999,35281,10799,12999],["EXCELLENCE LR (Knight Edition – Matte & Dual Tone)","EV",2397100,151102,35380,23971,20975,6999,35281,10799,12999],["EXCELLENCE LR + HOME CHARGER (Knight Edition – Matte & Dual Tone)","EV",2470100,154858,36075,24701,21613,6999,35281,10799,12999],["EXCELLENCE LR (Lounge Edition – Monotone)","EV",2434100,153006,35732,24341,21298,6999,35281,10799,12999],["EXCELLENCE LR + HOME CHARGER (Lounge Edition – Monotone)","EV",2507100,156763,36427,25071,25071,6999,35281,10799,12999],["EXCELLENCE LR (Lounge Edition – Matte & Dual Tone)","EV",2449100,153777,35875,24491,21430,6999,35281,10799,12999],["EXCELLENCE LR + HOME CHARGER (Lounge Edition – Matte & Dual Tone)","EV",2522100,157535,36570,25221,25221,6999,35281,10799,12999]]],["i20 N Line",[["N6 MT","Petrol",937200,53943,60204,0,23430,6999,10501,5799,9999],["N8 MT","Petrol",1068200,59978,66865,10682,37387,6999,10501,5799,9999],["N8 MT DT","Petrol",1083200,60670,67628,10832,37912,6999,10501,5799,9999],["N8 DCT","Petrol",1168700,64608,71975,11687,40905,6999,12153,5799,9999],["N8 DCT DT","Petrol",1183700,65295,72738,11837,41430,6999,12153,5799,9999]]],["Venue N Line",[["N6 MT","Petrol",1068600,58570,66886,10686,37401,6999,12861,5799,9999],["N6 MT DT","Petrol",1086600,59374,67801,10866,38031,6999,12861,5799,9999],["N6 DCT","Petrol",1158600,62598,71462,11586,40551,6999,14867,5799,9999],["N6 DCT DT","Petrol",1176600,63401,72377,11766,41181,6999,14867,5799,9999],["N10 DCT","Petrol",1551200,80153,91425,15512,54292,6999,14867,5799,9999],["N10 DCT DT","Petrol",1569200,80957,92340,15692,54922,6999,14867,5799,9999]]],["Creta N Line",[["N10 MT","Petrol",1903300,104090,94120,19033,66616,6999,15929,11299,12999],["N10 DCT","Petrol",1994990,108397,98050,19950,69825,6999,18407,11299,12999],["N10 MT (Matte)","Petrol",1908300,104326,94334,19083,66791,6999,15929,11299,12999],["N10 DCT (Matte)","Petrol",1999990,108632,98264,20000,70000,6999,18407,11299,12999],["N10 MT (Dual Tone)","Petrol",1918300,104768,94763,19183,67140,6999,15929,11299,12999],["N10 DCT (Dual Tone)","Petrol",2009990,109074,98692,20100,70350,6999,18407,11299,12999]]],["Aura (Taxi)",[["KAPPA S CNG (Taxi)","CNG",790700,65415,57755,0,11861,6999,10737,5499,9999],["CORPORATE CNG (Taxi)","CNG",799700,65968,58213,0,11996,6999,10737,5499,9999],["KAPPA SX CNG (Taxi)","CNG",868700,70174,61721,0,13031,6999,10737,5499,9999]]],["Prime CNG (Taxi)",[["Nios Prime HB (Taxi)","CNG",640600,56264,50123,0,9609,6999,10737,5499,9999],["Aura Prime SD (Taxi)","CNG",702100,60014,53250,0,10532,6999,10737,5499,9999]]]],"toyota":[["Glanza",[["E MT","Petrol",699000,78497,41907,42332,77875,0,21000,25000,14382],["S MT","Petrol",771000,83645,44096,45993,85197,0,21000,25000,14382],["G MT","Petrol",873000,90941,47201,51180,95570,0,21000,25000,14382],["V MT","Petrol",999000,99950,51036,57587,108383,0,21000,25000,14382],["V (O) MT","Petrol",1049000,103527,52556,60129,113468,10490,21000,25000,14382],["S AMT","Petrol",831000,87936,45923,49044,91298,0,21000,25000,15246],["G AMT","Petrol",933000,95230,49027,54231,101671,0,21000,25000,15246],["V AMT","Petrol",1059000,104241,52862,60637,114485,10590,21000,25000,15246],["V (O) AMT","Petrol",1098000,107030,54048,62621,118451,10980,21000,25000,15246],["S MT CNG","CNG",876000,93246,48447,51332,95875,0,21000,25000,14728],["S AMT CNG","CNG",931000,97296,50179,54129,101468,0,21000,25000,14728],["G MT CNG","CNG",968000,100023,51346,56010,105231,0,21000,25000,14728],["G AMT CNG","CNG",1023000,104073,53078,58807,110824,10230,21000,25000,14728]]],["Taisor",[["E MT","Petrol",743000,74596,41558,45870,83649,0,21725,20060,13410],["E CNG","CNG",845000,80811,44287,51056,94022,0,21725,20060,13598],["S MT","Petrol",833000,80079,43967,50446,92802,0,21725,20060,13410],["S+ MT","Petrol",868000,82213,44903,52226,96361,0,21725,20060,13410],["S AMT","Petrol",894000,83797,45598,53548,99005,0,21725,20060,14236],["S+ AMT","Petrol",929000,85930,46534,55327,102565,0,21725,20060,14236],["Turbo Petrol G MT","Petrol",1045000,86861,44031,61226,114361,10450,21725,20060,16467],["Turbo Petrol V MT","Petrol",1136000,92304,46403,65853,123615,11360,21725,20060,16467],["Turbo Petrol G AMT","Petrol",1186000,95295,47707,68395,128700,11860,21725,20060,18650],["Turbo Petrol V AMT","Petrol",1278000,100797,50106,73073,138056,12780,21725,20060,18650],["Turbo Petrol V MT DT","Petrol",1152000,93261,46820,66666,125243,11520,21725,20060,16467],["Turbo Petrol V AT DT","Petrol",1294000,101753,50522,73887,139683,12940,21725,20060,18650]]],["Rumion",[["E MT","Petrol",979000,85528,52452,48747,90704,0,32000,25000,19311],["S MT","Petrol",1077000,91367,55401,52947,99104,10770,32000,25000,19311],["G MT","Petrol",1193000,97861,58894,57919,109047,11930,32000,25000,19311],["V MT","Petrol",1270000,102171,61211,61219,115647,12700,32000,25000,19311],["S AT","Petrol",1235000,100211,60159,59719,112647,12350,32000,25000,19311],["G AT","Petrol",1344000,106313,63440,64390,121990,13440,32000,25000,19311],["V AT","Petrol",1421000,110623,65757,67690,128590,14210,32000,25000,19311],["S MT CNG","CNG",1169000,97858,59429,56890,106990,11690,32000,25000,18712]]],["Urban Cruiser Hyryder",[["Petrol MT E MT","Petrol",1131000,83552,55944,56561,105033,11310,33500,25000,19590],["Petrol MT S MT","Petrol",1282000,90605,60455,63033,117976,12820,33500,25000,19590],["Petrol MT G MT","Petrol",1487000,100183,66581,71819,135547,14870,33500,25000,19590],["Petrol MT G MT DT","Petrol",1507000,101117,67177,72676,137261,15070,33500,25000,19590],["Petrol MT V MT","Petrol",1642000,107424,71212,78461,148833,16420,33500,25000,19590],["Petrol MT V MT DT","Petrol",1662000,108358,71809,79319,150547,16620,33500,25000,19590],["Petrol AT AWD V AT AWD","Petrol",2222000,134519,88542,103319,198547,22220,33500,25000,19924],["Petrol AT AWD V AT AWD DT","Petrol",2242000,135453,89140,104176,200261,22420,33500,25000,19924],["Neo Drive AT S AT","Petrol",1417000,96912,64488,68819,129547,14170,33500,25000,19924],["Neo Drive AT G AT","Petrol",1618000,106304,70494,77433,146776,16180,33500,25000,19924],["Neo Drive AT G AT DT","Petrol",1638000,107236,71093,78290,148490,16380,33500,25000,19924],["Neo Drive AT V AT","Petrol",1767000,113263,74948,83819,159547,17670,33500,25000,19924],["Neo Drive AT V AT DT","Petrol",1787000,114198,75545,84676,161261,17870,33500,25000,19924],["Hybrid S AT","Hybrid",1718000,121823,76471,81719,155347,17180,33500,25000,24658],["Hybrid G (O)","Hybrid",1924000,132832,83088,90547,173004,19240,33500,25000,24658],["Hybrid G (O) DT","Hybrid",1939000,133635,83571,91190,174290,19390,33500,25000,24658],["Hybrid V AT","Hybrid",1999000,137230,86264,93761,179433,19990,33500,25000,24658],["Hybrid V AT DT","Hybrid",2019000,138319,86922,94619,181147,20190,33500,25000,24658],["CNG S MT CNG","CNG",1371000,95711,67703,66847,125604,13710,33500,25000,19040],["CNG G MT CNG","CNG",1572000,105210,70737,75461,142833,15720,33500,25000,19040],["CNG G MT CNG DT","CNG",1592000,106154,71352,76319,144547,15920,33500,25000,19040]]],["Innova Crysta",[["2.4 L Gx 7S MT SLF","Diesel",1995000,145635,102344,94590,180090,19950,52500,30000,31106],["2.4 L Gx 8S MT SLF","Diesel",1999000,145927,102549,94761,180433,19990,52500,30000,31106],["2.4 L Gx 7S MT","Diesel",1995000,145635,102344,94590,180090,19950,52500,30000,31106],["2.4 L Gx 8S MT","Diesel",1999000,145927,102549,94761,180433,19990,52500,30000,31106],["2.4 L Gx+ 7S MT","Diesel",2141000,156293,109833,100847,192604,21410,52500,30000,31106],["2.4 L Gx+ 8S MT","Diesel",2147000,156731,110141,101104,193119,21470,52500,30000,31106],["2.4 L Vx 7 Str MT","Diesel",2524000,184252,129461,117261,225433,25240,52500,30000,31106],["2.4 L Vx 8 Str MT","Diesel",2529000,184617,129738,117476,225861,25290,52500,30000,31106],["2.4 L Zx 7 Str MT","Diesel",2696000,196808,138305,124633,240176,26960,52500,30000,31106],["Platinum Pearl White 2.4 L Gx 7S MT SLF","Diesel",2009000,146657,103062,95190,181290,20090,52500,30000,31106],["Platinum Pearl White 2.4 L Gx 8S MT SLF","Diesel",2013000,146949,103267,95361,181633,20130,52500,30000,31106],["Platinum Pearl White 2.4 L Gx 7S MT","Diesel",2009000,146657,103062,95190,181290,20090,52500,30000,31106],["Platinum Pearl White 2.4 L Gx 8S MT","Diesel",2013000,146949,103267,95361,181633,20130,52500,30000,31106],["Platinum Pearl White 2.4 L Gx+ 7S MT","Diesel",2155000,157315,110552,101447,193804,21550,52500,30000,31106],["Platinum Pearl White 2.4 L Gx+ 8S MT","Diesel",2161000,157753,110859,101704,194319,21610,52500,30000,31106],["Platinum Pearl White 2.4 L Vx 7 Str MT","Diesel",2538000,185274,130199,117861,226633,25380,52500,30000,31106],["Platinum Pearl White 2.4 L Vx 8 Str MT","Diesel",2543000,185639,130456,118076,227061,25430,52500,30000,31106],["Platinum Pearl White 2.4 L Zx 7 Str MT","Diesel",2710000,197830,139023,125233,241376,27100,52500,30000,31106]]],["Innova Hycross",[["Petrol 2.0 L Gx 7 Str AT","Petrol",1959000,136282,116022,93047,177004,19590,52500,30000,31025],["Petrol 2.0 L Gx 8 Str AT","Petrol",1964000,136813,116748,93261,177433,19640,52500,30000,31025],["Metallic Hybrid 2.0 L G 7 Str AT SLF","Hybrid",1999000,142714,117702,94761,180433,19990,52500,30000,45823],["Metallic Hybrid 2.0 L G 8 Str AT SLF","Hybrid",1999000,143245,118052,94761,180433,19990,52500,30000,45823],["Metallic Hybrid 2.0 L Gx 7 Str AT","Hybrid",2399000,161921,133759,111904,214719,23990,52500,30000,45823],["Metallic Hybrid 2.0 L Gx 8 Str AT","Hybrid",2404000,162247,134708,112119,215147,24040,52500,30000,45823],["Metallic Hybrid 2.0 L Vx 7 Str AT","Hybrid",2879000,184190,152963,132476,255861,28790,52500,30000,45823],["Metallic Hybrid 2.0 L Vx 8 Str AT","Hybrid",2884000,184954,153519,132690,256290,28840,52500,30000,45823],["Metallic Hybrid 2.0 L Zx 7 Str AT","Hybrid",3199000,199448,165785,146190,283290,31990,52500,30000,45823],["Platinum Pearl White Petrol 2.0 L Gx 7 Str AT","Petrol",1979000,137116,116801,93904,178719,19790,52500,30000,31025],["Platinum Pearl White Petrol 2.0 L Gx 8 Str AT","Petrol",1984000,137865,117350,94119,179147,19840,52500,30000,31025],["Platinum Pearl White Hybrid 2.0 L G 7 Str AT SLF","Hybrid",2019000,143657,118504,95619,182147,20190,52500,30000,45823],["Platinum Pearl White Hybrid 2.0 L G 8 Str AT SLF","Hybrid",2019000,144122,119035,95619,182147,20190,52500,30000,45823],["Platinum Pearl White Hybrid 2.0 L Gx 7 Str AT","Hybrid",2419000,162510,134709,112761,216433,24190,52500,30000,45823],["Platinum Pearl White Hybrid 2.0 L Gx 8 Str AT","Hybrid",2424000,163097,135263,112976,216861,24240,52500,30000,45823],["Platinum Pearl White Hybrid 2.0 L Vx 7 Str AT","Hybrid",2899000,185487,152941,133333,257576,28990,52500,30000,45823],["Platinum Pearl White Hybrid 2.0 L Vx 8 Str AT","Hybrid",2904000,185780,154497,133547,258004,29040,52500,30000,45823],["Platinum Pearl White Hybrid 2.0 L Zx 7 Str AT","Hybrid",3219000,200214,166764,147047,285004,32190,52500,30000,45823]]],["Fortuner",[["2.8L 4x2 MT LEADER","Diesel",3651000,261777,149691,165561,322033,36510,153500,30000,51681],["2.8L 4x2 AT LEADER","Diesel",3872000,277622,158752,175033,340976,38720,153500,30000,51681],["2.8L 4x2 MT","Diesel",3575000,256328,146575,162304,315519,35750,153500,30000,51681],["2.8L 4x2 AT","Diesel",3799000,272388,155759,171904,334719,37990,153500,30000,51681],["2.8L 4x4 MT","Diesel",3974000,284936,162934,179404,349719,39740,153500,30000,51681],["2.8L 4x4 AT","Diesel",4355000,312254,178555,195733,382376,43550,153500,30000,51681],["2.8L 4x4 AT GRS","Diesel",5097000,365455,208977,227533,445976,50970,153500,30000,51681],["Platinum Pearl White 2.8L 4x2 MT LEADER","Diesel",3671000,263211,150511,166419,323747,36710,153500,30000,51681],["Platinum Pearl White 2.8L 4x2 AT LEADER","Diesel",3892000,279056,159572,175890,342690,38920,153500,30000,51681],["Platinum Pearl White 2.8L 4x2 MT","Diesel",3595000,257762,147395,163161,317233,35950,153500,30000,51681],["Platinum Pearl White 2.8L 4x2 AT","Diesel",3819000,273822,156579,172761,336433,38190,153500,30000,51681],["Platinum Pearl White 2.8L 4x4 MT","Diesel",3994000,286370,163754,180261,351433,39940,153500,30000,51681],["Platinum Pearl White 2.8L 4x4 AT","Diesel",4375000,313688,179375,196590,384090,43750,153500,30000,51681],["Platinum Pearl White 2.8L 4x2 AT LEGENDER","Diesel",4335000,310820,177735,194876,380661,43350,153500,30000,51681],["Platinum Pearl White 2.8L 4x4 MT LEGENDER","Diesel",4553000,326450,186673,204219,399347,45530,153500,30000,51681],["Platinum Pearl White 2.8L 4x4 AT LEGENDER","Diesel",4877000,349681,199957,218104,427119,48770,153500,30000,51681],["Platinum Pearl White 2.8L 4x4 AT GRS","Diesel",5117000,366889,209797,228390,447690,51170,153500,30000,51681]]],["Camry",[["METALIC","Hybrid",4869000,325199,175453,215461,424133,48690,140983,30000,56727],["P.WHITE","Hybrid",4889000,326337,176019,216319,425847,48890,140983,30000,56727]]],["Hilux",[["4x2 GX, AT","Diesel",3199000,310892,113792,143890,280990,31990,87606,30000,49759],["4x4 GX, AT","Diesel",3369000,324157,117574,151176,295561,33690,87606,30000,49759],["4x4 VX, AT","Diesel",3669000,347564,145618,164033,321276,36690,87606,30000,50764],["Platinum Pearl White 4x2 GX, AT (PW)","Diesel",3219000,312453,133071,144747,282704,32190,87606,30000,49759],["Platinum Pearl White 4x4 GX, AT (PW)","Diesel",3389000,325718,118022,152033,297276,33890,87606,30000,49759],["Platinum Pearl White 4x4 VX, AT (PW)","Diesel",3689000,349231,124697,164890,322990,36890,87606,30000,50764]]],["Vellfire",[["HI GRADE","Hybrid",11999000,757902,364712,1048176,2076661,119990,210474,40000,289149],["VIP GRADE","Hybrid",12999000,814882,391201,1133890,2248090,129990,210474,40000,289149]]],["Land Cruiser 300",[["ZX","Diesel",21775000,1131133,922339,1886119,3752547,217750,210474,50000,537980],["GRS","Diesel",22493300,1166023,951256,1947687,3875684,224933,210474,50000,537980]]],["Urban Cruiser Ebella",[["High Grade","Electric",2360000,191440,88454,30666,53142,23600,30000,30000,0],["High DT","Electric",2380000,192811,89040,30857,53523,23800,30000,30000,0]]]]};
+
+  /* Write access is restricted to the admin login email (the one used to
+     log in here), so no other account can change prices even if public
+     sign-ups are ever turned on. The apps only read, via the anon policy. */
+  function priceSetupSql(){
+    var email = (getAdminEmail() || "your-admin-email@example.com").replace(/'/g, "''");
+    var adminOnly = "(auth.jwt() ->> 'email' = '" + email + "')";
+    return [
+      "create table if not exists public.price_overrides (",
+      "  id text primary key,",
+      "  brand text not null,",
+      "  model text not null,",
+      "  variant text not null,",
+      "  prices jsonb not null default '{}'::jsonb,",
+      "  updated_at timestamptz not null default now()",
+      ");",
+      "alter table public.price_overrides enable row level security;",
+      "create policy \"price_overrides read\" on public.price_overrides",
+      "  for select to anon, authenticated using (true);",
+      "create policy \"price_overrides insert\" on public.price_overrides",
+      "  for insert to authenticated with check " + adminOnly + ";",
+      "create policy \"price_overrides update\" on public.price_overrides",
+      "  for update to authenticated using " + adminOnly + " with check " + adminOnly + ";",
+      "create policy \"price_overrides delete\" on public.price_overrides",
+      "  for delete to authenticated using " + adminOnly + ";"
+    ].join("\n");
+  }
+
+  var pricePanelEl   = document.getElementById("pricePanel");
+  var priceSummaryEl = document.getElementById("priceSummary");
+  var priceToggleBtn = document.getElementById("priceToggleBtn");
+  var priceBodyEl    = document.getElementById("priceBody");
+  var priceMsgEl     = document.getElementById("priceMsg");
+  var priceSetupEl   = document.getElementById("priceSetup");
+  var priceSetupSqlEl = document.getElementById("priceSetupSql");
+  var copySqlBtn     = document.getElementById("copySqlBtn");
+  var brandBtns      = document.querySelectorAll(".brand-btn");
+  var priceSearchEl  = document.getElementById("priceSearch");
+  var priceModelEl   = document.getElementById("priceModel");
+  var priceVariantEl = document.getElementById("priceVariant");
+  var priceNoteEl    = document.getElementById("priceNote");
+  var priceGridEl    = document.getElementById("priceGrid");
+  var priceSaveBtn   = document.getElementById("priceSaveBtn");
+  var priceDeleteBtn = document.getElementById("priceDeleteBtn");
+  var savedTitleEl   = document.getElementById("savedTitle");
+  var savedListEl    = document.getElementById("savedList");
+  var savedEmptyEl   = document.getElementById("savedEmpty");
+
+  var priceOpen = false;
+  var priceBrand = "hyundai";
+  var priceOverrides = [];        /* rows from Supabase */
+  var priceState = "idle";        /* "idle" | "loading" | "ok" | "setup" | "error" */
+  var priceSaving = false;
+  var priceConfirmDeleteId = "";  /* id waiting for second delete tap */
+  var priceConfirmTimer = null;
+
+  function brandName(brand){ return brand === "toyota" ? "Toyota" : "Hyundai"; }
+  function priceId(brand, model, variant){ return brand + "|" + model + "|" + variant; }
+  function overrideById(id){
+    for (var i = 0; i < priceOverrides.length; i++){
+      if (priceOverrides[i].id === id) return priceOverrides[i];
+    }
+    return null;
+  }
+  function currentSelection(){
+    var models = PRICE_CATALOG[priceBrand];
+    var model = models[Number(priceModelEl.value) || 0];
+    if (!model) return null;
+    var variant = model[1][Number(priceVariantEl.value)];
+    if (!variant) return null;
+    return { brand: priceBrand, model: model[0], variantRow: variant, variant: variant[0] };
+  }
+
+  function showPriceMsg(text, kind){
+    priceMsgEl.textContent = text;
+    priceMsgEl.className = "msg show " + (kind === "success" ? "msg-success" : kind === "info" ? "msg-info" : "msg-error");
+  }
+  function hidePriceMsg(){ priceMsgEl.className = "msg"; priceMsgEl.textContent = ""; }
+
+  function updatePriceSummary(){
+    if (priceState === "setup"){
+      priceSummaryEl.textContent = "One-time Supabase setup needed — open to see the steps.";
+    } else if (priceState === "ok"){
+      priceSummaryEl.textContent = priceOverrides.length
+        ? priceOverrides.length + " saved price update" + (priceOverrides.length === 1 ? "" : "s") + " · Change a car price here — no file upload needed."
+        : "Change a car price here — no file upload needed.";
+    } else {
+      priceSummaryEl.textContent = "Change a car price here — no file upload needed.";
+    }
+  }
+
+  /* ----- form building ----- */
+  function buildPriceFields(){
+    priceGridEl.textContent = "";
+    var frag = document.createDocumentFragment();
+    PRICE_FIELDS[priceBrand].forEach(function(f){
+      var wrap = el("div", "price-field");
+      var label = el("label", null, f.label);
+      label.setAttribute("for", "pf-" + f.key);
+      var input = el("input");
+      input.id = "pf-" + f.key;
+      input.type = "text";
+      input.inputMode = "numeric";
+      input.autocomplete = "off";
+      input.setAttribute("data-price-key", f.key);
+      input.addEventListener("input", function(){
+        var digits = input.value.replace(/[^0-9]/g, "");
+        if (input.value !== digits) input.value = digits;
+      });
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+      frag.appendChild(wrap);
+    });
+    priceGridEl.appendChild(frag);
+  }
+
+  function fillPriceForm(){
+    var sel = currentSelection();
+    resetPriceDeleteConfirm();
+    if (!sel){
+      priceNoteEl.textContent = "No variant matches the search. Clear the search to see all variants.";
+      priceDeleteBtn.classList.add("hidden");
+      return;
+    }
+    var saved = overrideById(priceId(sel.brand, sel.model, sel.variant));
+    var fields = PRICE_FIELDS[priceBrand];
+    fields.forEach(function(f, i){
+      var input = document.getElementById("pf-" + f.key);
+      if (!input) return;
+      var v = sel.variantRow[2 + i];
+      if (saved && saved.prices && saved.prices[f.key] !== undefined && saved.prices[f.key] !== null){
+        v = saved.prices[f.key];
+      }
+      input.value = (v === undefined || v === null) ? "" : String(v);
+    });
+    if (saved){
+      priceNoteEl.textContent = "";
+      var strong = el("strong", null, "Saved price update found");
+      priceNoteEl.appendChild(strong);
+      priceNoteEl.appendChild(document.createTextNode(
+        " for " + sel.model + " " + sel.variant + " — fields show the saved prices. Change and Save to update, or Delete to go back to the price list."));
+      priceDeleteBtn.classList.remove("hidden");
+    } else {
+      priceNoteEl.textContent = "Fields show the current " + brandName(priceBrand) +
+        " price list for " + sel.model + " " + sel.variant + ". Change only the new prices, then tap Save Price.";
+      priceDeleteBtn.classList.add("hidden");
+    }
+  }
+
+  function populateVariants(keepVariantIndex){
+    var models = PRICE_CATALOG[priceBrand];
+    var model = models[Number(priceModelEl.value) || 0];
+    var term = priceSearchEl.value.trim().toLowerCase();
+    priceVariantEl.textContent = "";
+    if (!model){ fillPriceForm(); return; }
+    var frag = document.createDocumentFragment();
+    var firstValue = null;
+    model[1].forEach(function(v, idx){
+      var hay = (model[0] + " " + v[0] + " " + v[1]).toLowerCase();
+      if (term && term.split(/\s+/).some(function(w){ return hay.indexOf(w) === -1; })) return;
+      var opt = el("option", null, v[0] + " · " + v[1] + " · " + money(v[2]));
+      opt.value = String(idx);
+      frag.appendChild(opt);
+      if (firstValue === null) firstValue = String(idx);
+    });
+    priceVariantEl.appendChild(frag);
+    if (keepVariantIndex !== undefined && keepVariantIndex !== null &&
+        priceVariantEl.querySelector('option[value="' + keepVariantIndex + '"]')){
+      priceVariantEl.value = String(keepVariantIndex);
+    } else if (firstValue !== null){
+      priceVariantEl.value = firstValue;
+    }
+    fillPriceForm();
+  }
+
+  function populateModels(keepModelIndex){
+    var models = PRICE_CATALOG[priceBrand];
+    priceModelEl.textContent = "";
+    var frag = document.createDocumentFragment();
+    models.forEach(function(m, idx){
+      var opt = el("option", null, m[0] + " (" + m[1].length + " variants)");
+      opt.value = String(idx);
+      frag.appendChild(opt);
+    });
+    priceModelEl.appendChild(frag);
+    priceModelEl.value = String(
+      (keepModelIndex !== undefined && keepModelIndex !== null && models[keepModelIndex])
+        ? keepModelIndex : 0);
+    populateVariants();
+  }
+
+  function setPriceBrand(brand){
+    if (brand !== "hyundai" && brand !== "toyota") brand = "hyundai";
+    priceBrand = brand;
+    for (var i = 0; i < brandBtns.length; i++){
+      var on = brandBtns[i].getAttribute("data-brand") === brand;
+      brandBtns[i].classList.toggle("on", on);
+      brandBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    priceSearchEl.value = "";
+    buildPriceFields();
+    populateModels();
+    if (typeof resetPdfPreview === "function") resetPdfPreview();
+  }
+
+  for (var bb = 0; bb < brandBtns.length; bb++){
+    (function(btn){
+      btn.addEventListener("click", function(){
+        hidePriceMsg();
+        setPriceBrand(btn.getAttribute("data-brand"));
+      });
+    })(brandBtns[bb]);
+  }
+  priceModelEl.addEventListener("change", function(){ hidePriceMsg(); populateVariants(); });
+  priceVariantEl.addEventListener("change", function(){ hidePriceMsg(); fillPriceForm(); });
+  priceSearchEl.addEventListener("input", function(){
+    /* Search across this brand: jump to the first model with a match,
+       then filter its variant list. */
+    var term = priceSearchEl.value.trim().toLowerCase();
+    if (term){
+      var models = PRICE_CATALOG[priceBrand];
+      var curIdx = Number(priceModelEl.value) || 0;
+      var curHas = models[curIdx] && models[curIdx][1].some(function(v){
+        return (models[curIdx][0] + " " + v[0] + " " + v[1]).toLowerCase().indexOf(term) !== -1;
+      });
+      if (!curHas){
+        for (var i = 0; i < models.length; i++){
+          var hit = models[i][1].some(function(v){
+            return (models[i][0] + " " + v[0] + " " + v[1]).toLowerCase().indexOf(term) !== -1;
+          });
+          if (hit){ priceModelEl.value = String(i); break; }
+        }
+      }
+    }
+    populateVariants();
+  });
+
+  priceToggleBtn.addEventListener("click", function(){
+    priceOpen = !priceOpen;
+    priceBodyEl.classList.toggle("hidden", !priceOpen);
+    priceToggleBtn.textContent = priceOpen ? "Hide Price Update" : "₹ Update Price";
+    priceToggleBtn.setAttribute("aria-expanded", priceOpen ? "true" : "false");
+    if (priceOpen){
+      if (priceState === "idle" || priceState === "error") loadPriceOverrides();
+      if (pricePanelEl.scrollIntoView){
+        pricePanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  });
+
+  copySqlBtn.addEventListener("click", function(){
+    function done(){
+      copySqlBtn.textContent = "Copied ✓";
+      setTimeout(function(){ copySqlBtn.textContent = "Copy SQL"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(priceSetupSql()).then(done).catch(function(){ fallbackCopy(priceSetupSql(), done); });
+    } else {
+      fallbackCopy(priceSetupSql(), done);
+    }
+  });
+
+  /* ----- Supabase calls ----- */
+  function isSetupError(status, data){
+    var msg = ((data && (data.message || data.hint || data.code)) || "").toString();
+    return status === 404 || status === 403 ||
+      /PGRST205|42P01|42501/.test(msg) ||
+      /price_overrides/.test(msg) && /does not exist|could not find|not find|permission|row-level/i.test(msg);
+  }
+  function priceAuthHeaders(token, extra){
+    var h = {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function priceSessionExpired(){
+    setToken("");
+    showLogin("Your session has expired. Please log in again.");
+  }
+
+  function loadPriceOverrides(){
+    var token = getToken();
+    if (!token) return;
+    priceState = "loading";
+    fetch(SUPABASE_URL + "/rest/v1/price_overrides?select=*&order=brand.asc,model.asc,variant.asc&limit=1000", {
+      method: "GET",
+      headers: priceAuthHeaders(token)
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).then(function(r){
+      if (r.status === 401){ priceSessionExpired(); return; }
+      if (r.ok && Array.isArray(r.data)){
+        priceOverrides = r.data;
+        priceState = "ok";
+        priceSetupEl.classList.add("hidden");
+        priceSaveBtn.disabled = false;
+      } else if (isSetupError(r.status, r.data)){
+        priceState = "setup";
+        priceSetupSqlEl.textContent = priceSetupSql();
+        priceSetupEl.classList.remove("hidden");
+        priceSaveBtn.disabled = true;
+      } else {
+        priceState = "error";
+        if (priceOpen){
+          var detail = (r.data && (r.data.message || r.data.hint)) || "";
+          showPriceMsg("Could not load saved price updates. Tap Refresh to try again." + (detail ? " (" + detail + ")" : ""));
+        }
+      }
+      updatePriceSummary();
+      renderSavedOverrides();
+      fillPriceForm();
+    }).catch(function(){
+      priceState = "error";
+      updatePriceSummary();
+      if (priceOpen) showPriceMsg("Could not connect. Check your internet and tap Refresh.");
+    });
+  }
+
+  function renderSavedOverrides(){
+    savedTitleEl.textContent = "Saved Price Updates" +
+      (priceOverrides.length ? " (" + priceOverrides.length + ")" : "");
+    savedListEl.textContent = "";
+    savedEmptyEl.classList.toggle("hidden", priceOverrides.length > 0 || priceState === "setup");
+    var frag = document.createDocumentFragment();
+    priceOverrides.forEach(function(row){
+      var box = el("div", "saved-row");
+      var title = el("div", "saved-car");
+      title.appendChild(el("span", "brand-tag", brandName(row.brand) + " · "));
+      title.appendChild(document.createTextNode((row.model || "") + " " + (row.variant || "")));
+      box.appendChild(title);
+      var ex = row.prices ? row.prices.ex_showroom : null;
+      box.appendChild(el("div", "saved-sub",
+        "Ex-showroom " + money(ex) +
+        (row.updated_at ? " · Updated " + fmtDate(row.updated_at) + ", " + fmtTime(row.updated_at) : "")));
+      var actions = el("div", "saved-actions");
+      var editBtn = el("button", "btn btn-small", "Edit");
+      editBtn.type = "button";
+      editBtn.addEventListener("click", function(){ editOverride(row); });
+      var delBtn = el("button", "btn btn-small btn-danger",
+        priceConfirmDeleteId === row.id ? "Tap again to delete" : "Delete");
+      delBtn.type = "button";
+      delBtn.addEventListener("click", function(){ deleteOverride(row); });
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      box.appendChild(actions);
+      frag.appendChild(box);
+    });
+    savedListEl.appendChild(frag);
+  }
+
+  function editOverride(row){
+    hidePriceMsg();
+    if (row.brand !== priceBrand) setPriceBrand(row.brand);
+    var models = PRICE_CATALOG[priceBrand];
+    for (var i = 0; i < models.length; i++){
+      if (models[i][0] !== row.model) continue;
+      priceSearchEl.value = "";
+      priceModelEl.value = String(i);
+      populateVariants();
+      for (var j = 0; j < models[i][1].length; j++){
+        if (models[i][1][j][0] === row.variant){
+          priceVariantEl.value = String(j);
+          fillPriceForm();
+          if (pricePanelEl.scrollIntoView){
+            pricePanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+      }
+      showPriceMsg("This variant is not in the current " + brandName(priceBrand) +
+        " price list, so it cannot be edited here. You can delete it below.");
+      return;
+    }
+    showPriceMsg("This model is not in the current " + brandName(priceBrand) +
+      " price list, so it cannot be edited here. You can delete it below.");
+  }
+
+  function resetPriceDeleteConfirm(){
+    priceConfirmDeleteId = "";
+    if (priceConfirmTimer) clearTimeout(priceConfirmTimer);
+    priceConfirmTimer = null;
+    priceDeleteBtn.textContent = "Delete Saved Price";
+  }
+  function armPriceDeleteConfirm(id){
+    priceConfirmDeleteId = id;
+    if (priceConfirmTimer) clearTimeout(priceConfirmTimer);
+    priceConfirmTimer = setTimeout(function(){
+      resetPriceDeleteConfirm();
+      renderSavedOverrides();
+    }, 4000);
+  }
+
+  priceSaveBtn.addEventListener("click", function(){
+    if (priceSaving) return;
+    var sel = currentSelection();
+    if (!sel){
+      showPriceMsg("Select a model and variant first.");
+      return;
+    }
+    var token = getToken();
+    if (!token){ priceSessionExpired(); return; }
+    var prices = {};
+    var missing = [];
+    PRICE_FIELDS[priceBrand].forEach(function(f){
+      var input = document.getElementById("pf-" + f.key);
+      var raw = input ? input.value.trim() : "";
+      if (raw === ""){ missing.push(f.label.replace(" (₹)", "")); return; }
+      prices[f.key] = Number(raw);
+    });
+    if (missing.length){
+      showPriceMsg("Fill every price box (0 is allowed). Missing: " + missing.join(", ") + ".");
+      return;
+    }
+    if (!(prices.ex_showroom > 0)){
+      showPriceMsg("Ex-showroom price must be more than 0.");
+      return;
+    }
+    var row = {
+      id: priceId(sel.brand, sel.model, sel.variant),
+      brand: sel.brand,
+      model: sel.model,
+      variant: sel.variant,
+      prices: prices,
+      updated_at: new Date().toISOString()
+    };
+    priceSaving = true;
+    priceSaveBtn.disabled = true;
+    priceSaveBtn.textContent = "Saving…";
+    hidePriceMsg();
+    fetch(SUPABASE_URL + "/rest/v1/price_overrides", {
+      method: "POST",
+      headers: priceAuthHeaders(token, { "Prefer": "resolution=merge-duplicates,return=representation" }),
+      body: JSON.stringify(row)
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).then(function(r){
+      if (r.status === 401){ priceSessionExpired(); return; }
+      if (r.ok){
+        var savedRow = (Array.isArray(r.data) && r.data[0]) ? r.data[0] : row;
+        var existing = overrideById(savedRow.id);
+        if (existing){
+          priceOverrides[priceOverrides.indexOf(existing)] = savedRow;
+        } else {
+          priceOverrides.push(savedRow);
+        }
+        priceState = "ok";
+        updatePriceSummary();
+        renderSavedOverrides();
+        fillPriceForm();
+        showPriceMsg("Price saved for " + brandName(sel.brand) + " " + sel.model + " " + sel.variant +
+          ". New quotations will use these prices.", "success");
+      } else if (isSetupError(r.status, r.data)){
+        priceState = "setup";
+        priceSetupSqlEl.textContent = priceSetupSql();
+        priceSetupEl.classList.remove("hidden");
+        updatePriceSummary();
+        showPriceMsg("Price could not be saved — the one-time setup below is still needed.");
+      } else {
+        var detail = (r.data && (r.data.message || r.data.hint)) || "";
+        showPriceMsg("Price could not be saved. Check your internet and try again." + (detail ? " (" + detail + ")" : ""));
+      }
+    }).catch(function(){
+      showPriceMsg("Could not connect. Check your internet and try again.");
+    }).then(function(){
+      priceSaving = false;
+      priceSaveBtn.disabled = priceState === "setup";
+      priceSaveBtn.textContent = "Save Price";
+    });
+  });
+
+  function deleteOverride(row){
+    if (priceConfirmDeleteId !== row.id){
+      armPriceDeleteConfirm(row.id);
+      priceDeleteBtn.textContent = "Tap again to delete";
+      renderSavedOverrides();
+      return;
+    }
+    resetPriceDeleteConfirm();
+    var token = getToken();
+    if (!token){ priceSessionExpired(); return; }
+    hidePriceMsg();
+    fetch(SUPABASE_URL + "/rest/v1/price_overrides?id=eq." + encodeURIComponent(row.id), {
+      method: "DELETE",
+      headers: priceAuthHeaders(token, { "Prefer": "return=representation" })
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).then(function(r){
+      if (r.status === 401){ priceSessionExpired(); return; }
+      if (r.ok && Array.isArray(r.data) && r.data.length){
+        priceOverrides = priceOverrides.filter(function(o){ return o.id !== row.id; });
+        updatePriceSummary();
+        renderSavedOverrides();
+        fillPriceForm();
+        showPriceMsg("Saved price deleted for " + brandName(row.brand) + " " + row.model + " " + row.variant +
+          ". The price list price will be used again.", "success");
+      } else if (isSetupError(r.status, r.data)){
+        priceState = "setup";
+        priceSetupSqlEl.textContent = priceSetupSql();
+        priceSetupEl.classList.remove("hidden");
+        updatePriceSummary();
+        showPriceMsg("Delete is not allowed yet — run the one-time setup SQL above, then try again.");
+      } else {
+        var detail = (r.data && (r.data.message || r.data.hint)) || "";
+        showPriceMsg("Could not delete. Check your internet and try again." + (detail ? " (" + detail + ")" : ""));
+        renderSavedOverrides();
+      }
+    }).catch(function(){
+      showPriceMsg("Could not connect. Check your internet and try again.");
+      renderSavedOverrides();
+    });
+  }
+
+  priceDeleteBtn.addEventListener("click", function(){
+    var sel = currentSelection();
+    if (!sel) return;
+    var saved = overrideById(priceId(sel.brand, sel.model, sel.variant));
+    if (saved) deleteOverride(saved);
+  });
+
+  /* PDF-PARSER-START — pure price-list text parser (no DOM), unit-tested
+     with sample Hyundai/Toyota price-list text. Input: brand, pages
+     (array of page texts, one line per table row), catalog, field keys.
+     Output rows carry only the price fields actually read from the PDF;
+     the caller merges them over the current prices before saving. */
+  function pdfNormTokens(text){
+    return String(text || "").toUpperCase()
+      .replace(/[^A-Z0-9]+/g, " ").trim().split(/\s+/)
+      .filter(function(t){ return t.length > 0; })
+      .map(function(t){ return t.replace(/0/g, "O").replace(/1/g, "I"); });
+  }
+  function pdfContainsSeq(tokens, seq){
+    if (!seq.length || seq.length > tokens.length) return false;
+    for (var i = 0; i + seq.length <= tokens.length; i++){
+      var ok = true;
+      for (var j = 0; j < seq.length; j++){
+        if (tokens[i + j] !== seq[j]){ ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+  function pdfExtractNumbers(line){
+    /* Price-like numbers only: comma format or 4+ digits (so variant
+       numbers like 7S, 4x4, 2.0, i20 are ignored), plus a standalone 0
+       for TCS columns. */
+    var out = [];
+    var re = /\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d{4,}(?:\.\d+)?/g;
+    var m;
+    while ((m = re.exec(line)) !== null){
+      var v = Number(m[0].replace(/,/g, ""));
+      if (isFinite(v) && v >= 1000) out.push(v);
+    }
+    if (!out.length) return out;
+    var zeroRe = /(^|[\s|])0(?=$|[\s|])/g;
+    var zeros = [];
+    while ((m = zeroRe.exec(line)) !== null){
+      zeros.push(m.index + m[1].length);
+    }
+    if (zeros.length){
+      /* merge zeros back in reading order using match positions */
+      var withPos = [];
+      re.lastIndex = 0;
+      while ((m = re.exec(line)) !== null){
+        var v2 = Number(m[0].replace(/,/g, ""));
+        if (isFinite(v2) && v2 >= 1000) withPos.push({ pos: m.index, v: v2 });
+      }
+      zeros.forEach(function(p){ withPos.push({ pos: p, v: 0 }); });
+      withPos.sort(function(a, b){ return a.pos - b.pos; });
+      out = withPos.map(function(x){ return x.v; });
+    }
+    return out;
+  }
+  function pdfHeaderColumns(brand, line, fieldKeys){
+    /* Detect price columns from a header line, in left-to-right order.
+       Returns [{field, pos}] or null when the line is not a header. */
+    var up = " " + String(line || "").toUpperCase() + " ";
+    var found = [];
+    function add(field, pos){
+      if (field !== "ignore" && fieldKeys.indexOf(field) === -1) return;
+      found.push({ field: field, pos: pos });
+    }
+    var m;
+    var reShow = /EX[\s-]*SHOW[\s-]*ROOM|SHOWROOM/g;
+    while ((m = reShow.exec(up)) !== null) add("ex_showroom", m.index);
+    var reIns = /INSURANCE/g;
+    while ((m = reIns.exec(up)) !== null){
+      /* 3+3 / 1+3 label sits right next to its own INSURANCE word;
+         look only a few characters away so the next column's label
+         is not picked up */
+      var after = up.slice(m.index, m.index + 20);
+      var before = up.slice(Math.max(0, m.index - 9), m.index);
+      if (/1\s*\+\s*3/.test(after)) add("insurance_1_3", m.index);
+      else if (/3\s*\+\s*3/.test(after)) add("insurance", m.index);
+      else if (/1\s*\+\s*3/.test(before)) add("insurance_1_3", m.index);
+      else add("insurance", m.index);
+    }
+    var reRto = /\bRTO\b|REGISTRATION/g;
+    while ((m = reRto.exec(up)) !== null){
+      var after2 = up.slice(m.index, m.index + 24);
+      var before2 = up.slice(Math.max(0, m.index - 13), m.index);
+      var iInd = after2.search(/INDIVIDUAL/);
+      var iCom = after2.search(/COMPANY/);
+      if (iCom !== -1 && (iInd === -1 || iCom < iInd)) add("rto_company", m.index);
+      else if (iInd !== -1) add("rto", m.index);
+      else if (/COMPANY/.test(before2)) add("rto_company", m.index);
+      else add("rto", m.index);
+    }
+    var simple = [
+      [/\bTCS\b/g, "tcs"],
+      [/\bSMC\b/g, "smc"],
+      [/PAINT/g, "paint"],
+      [/\bSOT\b/g, "sot"],
+      [/ACCESSOR/g, "accessories"],
+      [/CERAMIC/g, "ceramic"],
+      [/ON[\s-]*ROAD/g, "ignore"],
+      [/\bTOTAL\b/g, "ignore"],
+      [/DISCOUNT|OFFER|BENEFIT|FASTAG|HANDLING/g, "ignore"]
+    ];
+    if (brand === "hyundai"){
+      simple.push([/\bEW\b|EXTENDED\s*WARRANTY|\bWARRANTY\b/g, "ew"]);
+    } else {
+      simple.push([/\bWARRANTY\b/g, "warranty"]);
+    }
+    simple.forEach(function(pair){
+      var r = pair[0];
+      while ((m = r.exec(up)) !== null) add(pair[1], m.index);
+    });
+    if (found.length < 2) return null;
+    found.sort(function(a, b){ return a.pos - b.pos; });
+    /* de-duplicate: a second plain Insurance/RTO column in a Toyota list
+       is the 1+3 / Company column even when the header omits the label */
+    var seen = {};
+    var cols = [];
+    found.forEach(function(c){
+      var f = c.field;
+      if (f !== "ignore" && seen[f]){
+        if (f === "insurance" && !seen.insurance_1_3 && fieldKeys.indexOf("insurance_1_3") !== -1) f = "insurance_1_3";
+        else if (f === "rto" && !seen.rto_company && fieldKeys.indexOf("rto_company") !== -1) f = "rto_company";
+        else return;
+      }
+      seen[f] = true;
+      cols.push(f);
+    });
+    var hasEx = cols.indexOf("ex_showroom") !== -1;
+    if (!hasEx && cols.length < 3) return null;
+    return cols;
+  }
+  function pdfAlignNumbers(numbers, columns, catalogPrices, fieldKeys){
+    /* Map row numbers onto header columns (order preserved). Counts may
+       differ (a "-" TCS, an extra discount column), so try every
+       order-preserving alignment and keep the most believable one:
+       ex-showroom near the catalog price, other fields small vs ex. */
+    var catalogEx = catalogPrices[fieldKeys.indexOf("ex_showroom")] || 0;
+    var best = null;
+    function score(prices){
+      var ex = prices.ex_showroom;
+      if (!(ex > 0)) return -Infinity;
+      var s = 0;
+      if (catalogEx > 0){
+        var ratio = ex / catalogEx;
+        if (ratio < 0.5 || ratio > 1.8) return -Infinity;
+        s += 100 - Math.abs(Math.log(ratio)) * 60;
+      }
+      Object.keys(prices).forEach(function(k){
+        if (k === "ex_showroom") return;
+        var v = prices[k];
+        var cat = catalogPrices[fieldKeys.indexOf(k)];
+        if (v > ex * 0.35) s -= 80;
+        else s += 6;
+        if (cat > 0 && v > 0){
+          var r = v / cat;
+          if (r >= 0.35 && r <= 2.8) s += 8; else s -= 25;
+        }
+        if (cat === 0 && v > 0 && k !== "tcs") s -= 10;
+      });
+      return s;
+    }
+    function consider(pairs){
+      var prices = {};
+      pairs.forEach(function(p){
+        if (p.field !== "ignore") prices[p.field] = p.value;
+      });
+      var s = score(prices);
+      if (s > -Infinity && (!best || s > best.score)){
+        best = { score: s, prices: prices };
+      }
+    }
+    var n = numbers.length, c = columns.length;
+    if (n === c){
+      consider(columns.map(function(f, i){ return { field: f, value: numbers[i] }; }));
+    } else if (n < c && c - n <= 3){
+      /* choose which columns are missing (e.g. "-" instead of a number) */
+      (function pick(colIdx, numIdx, pairs){
+        if (numIdx === n){ consider(pairs); return; }
+        if (colIdx >= c) return;
+        if (c - colIdx > n - numIdx) pick(colIdx + 1, numIdx, pairs);
+        pairs.push({ field: columns[colIdx], value: numbers[numIdx] });
+        pick(colIdx + 1, numIdx + 1, pairs);
+        pairs.pop();
+      })(0, 0, []);
+    } else if (n > c && n - c <= 3){
+      (function pick2(colIdx, numIdx, pairs){
+        if (colIdx === c){ consider(pairs); return; }
+        if (numIdx >= n) return;
+        if (n - numIdx > c - colIdx) pick2(colIdx, numIdx + 1, pairs);
+        pairs.push({ field: columns[colIdx], value: numbers[numIdx] });
+        pick2(colIdx + 1, numIdx + 1, pairs);
+        pairs.pop();
+      })(0, 0, []);
+    }
+    return best ? best.prices : null;
+  }
+  function parsePriceListText(brand, pages, catalog, fieldKeys){
+    var models = catalog[brand] || [];
+    var entries = [];
+    var modelTokens = [];
+    models.forEach(function(model){
+      modelTokens.push({ name: model[0], tokens: pdfNormTokens(model[0]) });
+      model[1].forEach(function(row){
+        entries.push({
+          model: model[0],
+          variant: row[0],
+          fuel: row[1],
+          catalogRow: row,
+          variantTokens: pdfNormTokens(row[0]),
+          modelTokens: pdfNormTokens(model[0])
+        });
+      });
+    });
+    var matchedById = {};
+    var matchedOrder = [];
+    var unmatched = [];
+    var duplicates = 0;
+    var currentModel = "";
+    var headerColumns = null;
+
+    (pages || []).forEach(function(pageText){
+      String(pageText || "").split(/\r?\n/).forEach(function(rawLine){
+        var line = rawLine.replace(/\s+/g, " ").trim();
+        if (line.length < 3) return;
+        var tokens = pdfNormTokens(line);
+        var numbers = pdfExtractNumbers(line);
+        var large = numbers.filter(function(v){ return v >= 100000; });
+
+        /* header line? (column names, no price-sized numbers) */
+        if (!large.length){
+          var cols = pdfHeaderColumns(brand, line, fieldKeys);
+          if (cols && cols.length >= 2){
+            headerColumns = cols;
+            return;
+          }
+        }
+
+        /* model heading sets the context for the rows below it */
+        var headingModel = "";
+        modelTokens.forEach(function(mt){
+          if (pdfContainsSeq(tokens, mt.tokens) &&
+              mt.tokens.length > (headingModel ? pdfNormTokens(headingModel).length : 0)){
+            headingModel = mt.name;
+          }
+        });
+        if (headingModel && !large.length){
+          currentModel = headingModel;
+          return;
+        }
+        if (!large.length) return;
+
+        /* find the catalog variant named in this line */
+        var lineFuel = "";
+        ["PETROL", "DIESEL", "CNG", "HYBRID", "ELECTRIC"].forEach(function(f){
+          if (tokens.indexOf(f) !== -1) lineFuel = f;
+        });
+        var best = null, second = null;
+        entries.forEach(function(entry){
+          var contiguous = pdfContainsSeq(tokens, entry.variantTokens);
+          var allPresent = entry.variantTokens.every(function(t){
+            return tokens.indexOf(t) !== -1;
+          });
+          if (!contiguous && !allPresent) return;
+          var s = contiguous ? 100 : 40;
+          s += entry.variantTokens.length * 12 + entry.variant.length;
+          var modelInLine = pdfContainsSeq(tokens, entry.modelTokens);
+          if (modelInLine) s += 60;
+          else if (currentModel && entry.model === currentModel) s += 45;
+          else if (currentModel) s -= 25;
+          if (lineFuel){
+            if (entry.fuel.toUpperCase() === lineFuel) s += 8;
+            else if (entry.variantTokens.indexOf(lineFuel) === -1) s -= 30;
+          }
+          var cand = { entry: entry, score: s, modelInLine: modelInLine };
+          if (!best || s > best.score){ second = best; best = cand; }
+          else if (!second || s > second.score){ second = cand; }
+        });
+        if (!best){
+          if (headingModel && large.length <= 1){ currentModel = headingModel; return; }
+          unmatched.push({ text: line, reason: "variant not recognised" });
+          return;
+        }
+        if (second && best.score - second.score < 5 &&
+            (second.entry.model !== best.entry.model ||
+             second.entry.variant !== best.entry.variant) &&
+            !best.modelInLine && best.entry.model !== currentModel){
+          unmatched.push({ text: line, reason: "could be " + best.entry.model +
+            " or " + second.entry.model + " — model name missing" });
+          return;
+        }
+        var entry = best.entry;
+        if (best.modelInLine) currentModel = entry.model;
+
+        /* read the prices */
+        var catalogPrices = entry.catalogRow.slice(2);
+        var catalogEx = catalogPrices[fieldKeys.indexOf("ex_showroom")] || 0;
+        var prices = null;
+        if (headerColumns && headerColumns.indexOf("ex_showroom") !== -1){
+          prices = pdfAlignNumbers(numbers, headerColumns, catalogPrices, fieldKeys);
+        }
+        if (!prices || !(prices.ex_showroom > 0)){
+          /* no usable header: ex-showroom is the large number closest
+             to the current price (usually the first large number) */
+          var pick = null, pickScore = Infinity;
+          large.forEach(function(v, idx){
+            var d = catalogEx > 0 ? Math.abs(Math.log(v / catalogEx)) : idx;
+            if (d < pickScore - 0.02){ pickScore = d; pick = v; }
+          });
+          if (pick && catalogEx > 0 && (pick / catalogEx < 0.5 || pick / catalogEx > 1.8)){
+            unmatched.push({ text: line, reason: "price does not look like " +
+              entry.model + " " + entry.variant });
+            return;
+          }
+          prices = { ex_showroom: pick };
+        }
+        /* drop other fields that cannot be right (misaligned columns) */
+        Object.keys(prices).forEach(function(k){
+          if (k === "ex_showroom") return;
+          var v = prices[k];
+          var cat = catalogPrices[fieldKeys.indexOf(k)];
+          if (v > prices.ex_showroom * 0.35) delete prices[k];
+          else if (cat > 0 && v > 0 && (v / cat < 0.3 || v / cat > 3)) delete prices[k];
+        });
+
+        var id = brand + "|" + entry.model + "|" + entry.variant;
+        if (matchedById[id]){
+          duplicates++;
+          var prev = matchedById[id];
+          if (Object.keys(prices).length >= Object.keys(prev.prices).length){
+            prev.prices = prices;
+          }
+          return;
+        }
+        var row = {
+          id: id, brand: brand, model: entry.model,
+          variant: entry.variant, fuel: entry.fuel,
+          catalogRow: entry.catalogRow, prices: prices
+        };
+        matchedById[id] = row;
+        matchedOrder.push(row);
+      });
+    });
+
+    return {
+      rows: matchedOrder,
+      unmatched: unmatched,
+      duplicates: duplicates,
+      headerColumns: headerColumns,
+      catalogTotal: entries.length
+    };
+  }
+  /* PDF-PARSER-END */
+
+
+  /* ---------- price list PDF upload ---------- */
+  var pdfFileEl = document.getElementById("pdfFile");
+  var pdfFileBtnEl = document.getElementById("pdfFileBtn");
+  var pdfStatusEl = document.getElementById("pdfStatus");
+  var pdfProgressEl = document.getElementById("pdfProgress");
+  var pdfProgressFillEl = document.getElementById("pdfProgressFill");
+  var pdfPreviewEl = document.getElementById("pdfPreview");
+  var pdfBrandBtns = document.querySelectorAll(".pdf-brand-btn");
+  var pdfBusy = false;
+  var pdfPreviewData = null;   /* { brand, rows, unmatched, ... } */
+  var pdfSavedIds = {};
+
+  function pdfSetStatus(text){ pdfStatusEl.textContent = text || ""; }
+  function pdfSetProgress(pct){
+    if (pct === null || pct === undefined){
+      pdfProgressEl.classList.remove("show");
+      pdfProgressFillEl.style.width = "0%";
+    } else {
+      pdfProgressEl.classList.add("show");
+      pdfProgressFillEl.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+  }
+  function resetPdfPreview(){
+    if (pdfBusy) return;
+    pdfPreviewData = null;
+    pdfSavedIds = {};
+    pdfPreviewEl.textContent = "";
+    pdfPreviewEl.classList.add("hidden");
+    if (!pdfBusy){
+      pdfSetStatus("");
+      pdfSetProgress(null);
+      if (pdfFileEl) pdfFileEl.value = "";
+    }
+    for (var i = 0; i < pdfBrandBtns.length; i++){
+      var on = pdfBrandBtns[i].getAttribute("data-pdf-brand") === priceBrand;
+      pdfBrandBtns[i].classList.toggle("on", on);
+      pdfBrandBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    if (pdfFileBtnEl){
+      pdfFileBtnEl.textContent = "Choose " + brandName(priceBrand) + " Price List PDF";
+    }
+  }
+  for (var pb = 0; pb < pdfBrandBtns.length; pb++){
+    (function(btn){
+      btn.addEventListener("click", function(){
+        if (pdfBusy) return;
+        hidePriceMsg();
+        setPriceBrand(btn.getAttribute("data-pdf-brand"));
+      });
+    })(pdfBrandBtns[pb]);
+  }
+
+  function loadScriptOnce(src, integrity){
+    return new Promise(function(resolve, reject){
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing){
+        if (existing.getAttribute("data-loaded")){ resolve(); return; }
+        existing.addEventListener("load", function(){ resolve(); });
+        existing.addEventListener("error", function(){ reject(new Error("load failed")); });
+        return;
+      }
+      var s = document.createElement("script");
+      s.src = src;
+      if (integrity){
+        s.integrity = integrity;
+        s.crossOrigin = "anonymous";
+      }
+      s.onload = function(){ s.setAttribute("data-loaded", "1"); resolve(); };
+      s.onerror = function(){ reject(new Error("load failed: " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function pdfPageText(page){
+    return page.getTextContent().then(function(tc){
+      var lines = {};
+      tc.items.forEach(function(item){
+        if (!item.str) return;
+        var y = Math.round(item.transform[5] / 3) * 3;
+        if (!lines[y]) lines[y] = [];
+        lines[y].push({ x: item.transform[4], str: item.str });
+      });
+      return Object.keys(lines)
+        .map(Number)
+        .sort(function(a, b){ return b - a; })
+        .map(function(y){
+          return lines[y]
+            .sort(function(a, b){ return a.x - b.x; })
+            .map(function(p){ return p.str; })
+            .join(" ");
+        })
+        .join("\n");
+    });
+  }
+
+  function ocrPdfPages(pdf){
+    return loadScriptOnce("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+        "sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F")
+      .then(function(){
+        if (!window.Tesseract) throw new Error("OCR library did not load");
+        var total = pdf.numPages;
+        var pages = [];
+        var worker = null;
+        var chain = window.Tesseract.createWorker("eng", 1, {
+          logger: function(m){
+            if (m && m.status === "recognizing text" && typeof m.progress === "number"){
+              var pageNo = pages.length + 1;
+              pdfSetStatus("Photo-scan PDF hai — page " + pageNo + " of " + total +
+                " padh rahe hain… " + Math.round(m.progress * 100) + "%");
+              pdfSetProgress(((pages.length + m.progress) / total) * 100);
+            }
+          }
+        }).then(function(w){ worker = w; });
+        var i;
+        var queue = chain;
+        for (i = 1; i <= total; i++){
+          (function(pageNo){
+            queue = queue.then(function(){
+              pdfSetStatus("Photo-scan PDF hai — page " + pageNo + " of " + total + " padh rahe hain…");
+              pdfSetProgress(((pageNo - 1) / total) * 100);
+              return pdf.getPage(pageNo).then(function(page){
+                var viewport = page.getViewport({ scale: 2 });
+                var canvas = document.createElement("canvas");
+                canvas.width = Math.min(2200, Math.floor(viewport.width));
+                canvas.height = Math.floor(viewport.height * (canvas.width / viewport.width));
+                var ctx = canvas.getContext("2d");
+                var renderViewport = page.getViewport({ scale: canvas.width / page.getViewport({ scale: 1 }).width });
+                return page.render({ canvasContext: ctx, viewport: renderViewport }).promise
+                  .then(function(){ return worker.recognize(canvas); })
+                  .then(function(result){
+                    pages.push(result && result.data ? result.data.text : "");
+                  });
+              });
+            });
+          })(i);
+        }
+        return queue.then(function(){
+          pdfSetProgress(100);
+          if (worker && worker.terminate) return worker.terminate().then(function(){ return pages; });
+          return pages;
+        }).catch(function(err){
+          if (worker && worker.terminate) worker.terminate();
+          throw err;
+        });
+      });
+  }
+
+  function readPriceListPdf(file){
+    return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+      "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e")
+      .then(function(){
+        if (!window.pdfjsLib) throw new Error("PDF reader did not load");
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        return file.arrayBuffer();
+      })
+      .then(function(buf){
+        return window.pdfjsLib.getDocument({ data: buf }).promise;
+      })
+      .then(function(pdf){
+        if (pdf.numPages > 40){
+          throw new Error("PDF bahut bada hai (" + pdf.numPages + " pages)");
+        }
+        var pages = [];
+        var chain = Promise.resolve();
+        var i;
+        for (i = 1; i <= pdf.numPages; i++){
+          (function(pageNo){
+            chain = chain.then(function(){
+              pdfSetStatus("PDF padh rahe hain — page " + pageNo + " of " + pdf.numPages + "…");
+              pdfSetProgress((pageNo / pdf.numPages) * 60);
+              return pdf.getPage(pageNo).then(pdfPageText).then(function(text){
+                pages.push(text);
+              });
+            });
+          })(i);
+        }
+        return chain.then(function(){
+          var chars = pages.join("").replace(/\s/g, "").length;
+          if (chars < Math.max(200, pdf.numPages * 60)){
+            pdfSetStatus("Is PDF mein text nahi hai (photo-scan hai) — OCR se padh rahe hain, thoda time lagega…");
+            pdfSetProgress(5);
+            return ocrPdfPages(pdf);
+          }
+          pdfSetProgress(80);
+          return pages;
+        });
+      });
+  }
+
+  function effectivePrices(row){
+    /* current prices for a preview row: catalog + any saved update */
+    var fields = PRICE_FIELDS[row.brand];
+    var out = {};
+    fields.forEach(function(f, i){ out[f.key] = row.catalogRow[2 + i]; });
+    var saved = overrideById(row.id);
+    if (saved && saved.prices){
+      fields.forEach(function(f){
+        if (saved.prices[f.key] !== undefined && saved.prices[f.key] !== null){
+          out[f.key] = saved.prices[f.key];
+        }
+      });
+    }
+    return out;
+  }
+  function fieldShortLabel(brand, key){
+    var labels = {
+      ex_showroom: "Ex-showroom", insurance: "Insurance", insurance_1_3: "Insurance 1+3",
+      rto: "RTO", rto_company: "RTO Company", tcs: "TCS", smc: "SMC",
+      paint: "Paint", ew: "EW", sot: "SOT", accessories: "Accessories",
+      ceramic: "Ceramic", warranty: "Warranty"
+    };
+    if (brand === "toyota" && key === "insurance") return "Insurance 3+3";
+    if (brand === "toyota" && key === "rto") return "RTO Individual";
+    return labels[key] || key;
+  }
+  function fmtNum(v){
+    return Number(v).toLocaleString("en-IN");
+  }
+
+  function renderPdfPreview(result, fileName){
+    pdfPreviewData = result;
+    pdfSavedIds = {};
+    pdfPreviewEl.textContent = "";
+    pdfPreviewEl.classList.remove("hidden");
+
+    var changedCount = 0;
+    result.rows.forEach(function(row){
+      var cur = effectivePrices(row);
+      row.current = cur;
+      row.changedFields = Object.keys(row.prices).filter(function(k){
+        return Number(row.prices[k]) !== Number(cur[k]);
+      });
+      row.changed = row.changedFields.length > 0;
+      if (row.changed) changedCount++;
+    });
+    /* changed rows first, then model/variant order */
+    result.rows.sort(function(a, b){
+      if (a.changed !== b.changed) return a.changed ? -1 : 1;
+      return (a.model + a.variant).localeCompare(b.model + b.variant);
+    });
+
+    var summary = el("p", "pdf-preview-summary");
+    summary.appendChild(el("strong", null, result.rows.length + " variant matched"));
+    summary.appendChild(document.createTextNode(
+      " of " + result.catalogTotal + " " + brandName(result.brand) + " variants · " +
+      changedCount + " price changed · " +
+      result.unmatched.length + " row" + (result.unmatched.length === 1 ? "" : "s") +
+      " could not be matched. Tick wale variant hi update honge — pehle price check kar lo."));
+    pdfPreviewEl.appendChild(summary);
+
+    var tools = el("div", "pdf-preview-tools");
+    var selChanged = el("button", "btn btn-small", "Tick changed only");
+    selChanged.type = "button";
+    var selAll = el("button", "btn btn-small", "Tick all");
+    selAll.type = "button";
+    var selNone = el("button", "btn btn-small", "Untick all");
+    selNone.type = "button";
+    tools.appendChild(selChanged);
+    tools.appendChild(selAll);
+    tools.appendChild(selNone);
+    pdfPreviewEl.appendChild(tools);
+
+    var wrap = el("div", "pdf-table-wrap");
+    var table = el("table", "pdf-table");
+    var thead = el("thead");
+    var htr = el("tr");
+    ["", "Variant", "Old price", "New price"].forEach(function(h, i){
+      htr.appendChild(el("th", i >= 2 ? "num" : null, h));
+    });
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = el("tbody");
+    result.rows.forEach(function(row){
+      var tr = el("tr", row.changed ? "changed" : "unchanged");
+      tr.setAttribute("data-row-id", row.id);
+      var tdCheck = el("td");
+      var check = el("input", "pdf-check");
+      check.type = "checkbox";
+      check.checked = row.changed;
+      check.setAttribute("data-pdf-check", row.id);
+      check.setAttribute("aria-label", "Update " + row.model + " " + row.variant);
+      tdCheck.appendChild(check);
+      tr.appendChild(tdCheck);
+
+      var tdVar = el("td");
+      tdVar.appendChild(el("span", "pdf-variant", row.model + " " + row.variant));
+      var sub = row.fuel;
+      var otherChanged = row.changedFields.filter(function(k){ return k !== "ex_showroom"; });
+      if (otherChanged.length){
+        sub += " · " + otherChanged.map(function(k){
+          return fieldShortLabel(result.brand, k) + " " +
+            fmtNum(row.current[k]) + " → " + fmtNum(row.prices[k]);
+        }).join(", ");
+      } else if (Object.keys(row.prices).length > 1){
+        sub += " · " + (Object.keys(row.prices).length - 1) + " other price" +
+          (Object.keys(row.prices).length > 2 ? "s" : "") + " bhi PDF se mile";
+      }
+      tdVar.appendChild(el("span", "pdf-variant-sub", sub));
+      if (row.changed) tdVar.appendChild(el("span", "pdf-changed-pill", "CHANGED"));
+      tr.appendChild(tdVar);
+
+      tr.appendChild(el("td", "num", fmtNum(row.current.ex_showroom)));
+      tr.appendChild(el("td", "num new-price", fmtNum(row.prices.ex_showroom)));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    pdfPreviewEl.appendChild(wrap);
+
+    function setChecks(mode){
+      var boxes = pdfPreviewEl.querySelectorAll("[data-pdf-check]");
+      result.rows.forEach(function(row, idx){
+        if (pdfSavedIds[row.id]) return;
+        boxes[idx].checked = mode === "all" ? true :
+          mode === "none" ? false : row.changed;
+      });
+      updateConfirmLabel();
+    }
+    selChanged.addEventListener("click", function(){ setChecks("changed"); });
+    selAll.addEventListener("click", function(){ setChecks("all"); });
+    selNone.addEventListener("click", function(){ setChecks("none"); });
+
+    if (result.unmatched.length){
+      var details = el("details", "pdf-unmatched");
+      details.appendChild(el("summary", null,
+        result.unmatched.length + " row" + (result.unmatched.length === 1 ? "" : "s") +
+        " could not be matched — tap to see"));
+      var ul = el("ul");
+      result.unmatched.slice(0, 30).forEach(function(u){
+        ul.appendChild(el("li", null, u.text.slice(0, 140) + "  (" + u.reason + ")"));
+      });
+      if (result.unmatched.length > 30){
+        ul.appendChild(el("li", null, "…aur " + (result.unmatched.length - 30) + " rows"));
+      }
+      details.appendChild(ul);
+      pdfPreviewEl.appendChild(details);
+    }
+
+    var confirmBtn = el("button", "btn btn-primary pdf-confirm", "");
+    confirmBtn.type = "button";
+    confirmBtn.id = "pdfConfirmBtn";
+    pdfPreviewEl.appendChild(confirmBtn);
+
+    function checkedRows(){
+      var boxes = pdfPreviewEl.querySelectorAll("[data-pdf-check]");
+      return result.rows.filter(function(row, idx){
+        return boxes[idx] && boxes[idx].checked && !pdfSavedIds[row.id];
+      });
+    }
+    function updateConfirmLabel(){
+      var n = checkedRows().length;
+      confirmBtn.textContent = n
+        ? "Update all prices (" + n + " variant" + (n === 1 ? "" : "s") + ")"
+        : "Update all prices";
+      confirmBtn.disabled = pdfBusy || n === 0 || priceState === "setup";
+    }
+    pdfPreviewEl.querySelectorAll("[data-pdf-check]").forEach(function(box){
+      box.addEventListener("change", updateConfirmLabel);
+    });
+    updateConfirmLabel();
+
+    confirmBtn.addEventListener("click", function(){
+      var rows = checkedRows();
+      if (!rows.length || pdfBusy) return;
+      var token = getToken();
+      if (!token){ priceSessionExpired(); return; }
+      pdfBusy = true;
+      confirmBtn.disabled = true;
+      hidePriceMsg();
+      var payload = rows.map(function(row){
+        var prices = {};
+        PRICE_FIELDS[result.brand].forEach(function(f){
+          prices[f.key] = row.prices[f.key] !== undefined
+            ? Number(row.prices[f.key]) : Number(row.current[f.key]);
+        });
+        return {
+          id: row.id, brand: result.brand, model: row.model,
+          variant: row.variant, prices: prices,
+          updated_at: new Date().toISOString()
+        };
+      });
+      var done = 0;
+      var failed = null;
+      function sendBatch(start){
+        if (start >= payload.length || failed){
+          pdfBusy = false;
+          pdfSetProgress(null);
+          if (failed){
+            pdfSetStatus(done + " of " + payload.length + " price update hue. Baaki nahi hue — " +
+              failed + " Internet check karke phir Update dabao, ya PDF Muse ko chat mein bhej do.");
+            showPriceMsg("Price update adhoora raha: " + done + " of " + payload.length + " saved.");
+          } else {
+            pdfSetStatus("Ho gaya ✓ " + done + " variant ke naye price save ho gaye. " +
+              "Ab " + brandName(result.brand) + " app mein nayi quotation par naye price dikhenge.");
+            showPriceMsg(done + " price update save ho gaye (" + brandName(result.brand) +
+              " price list PDF se).", "success");
+            loadPriceOverrides();
+          }
+          updateConfirmLabel();
+          return;
+        }
+        var batch = payload.slice(start, start + 50);
+        pdfSetStatus("Price save ho rahe hain… " + done + " of " + payload.length);
+        pdfSetProgress((done / payload.length) * 100);
+        fetch(SUPABASE_URL + "/rest/v1/price_overrides", {
+          method: "POST",
+          headers: priceAuthHeaders(token, { "Prefer": "resolution=merge-duplicates,return=representation" }),
+          body: JSON.stringify(batch)
+        }).then(function(res){
+          return res.json().catch(function(){ return null; }).then(function(data){
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        }).then(function(r){
+          if (r.status === 401){ pdfBusy = false; priceSessionExpired(); return; }
+          if (!r.ok){
+            if (isSetupError(r.status, r.data)){
+              priceState = "setup";
+              priceSetupSqlEl.textContent = priceSetupSql();
+              priceSetupEl.classList.remove("hidden");
+              updatePriceSummary();
+              failed = "one-time setup SQL abhi baki hai (upar dekho).";
+            } else {
+              failed = ((r.data && (r.data.message || r.data.hint)) || "server error") + ".";
+            }
+            sendBatch(payload.length);
+            return;
+          }
+          var savedRows = Array.isArray(r.data) ? r.data : batch;
+          savedRows.forEach(function(savedRow){
+            pdfSavedIds[savedRow.id] = true;
+            var existing = overrideById(savedRow.id);
+            if (existing) priceOverrides[priceOverrides.indexOf(existing)] = savedRow;
+            else priceOverrides.push(savedRow);
+            var tr = pdfPreviewEl.querySelector('tr[data-row-id="' + savedRow.id.replace(/"/g, "") + '"]');
+            if (tr){
+              tr.className = "saved";
+              var box = tr.querySelector("[data-pdf-check]");
+              if (box){ box.checked = false; box.disabled = true; }
+            }
+          });
+          done += batch.length;
+          updatePriceSummary();
+          renderSavedOverrides();
+          sendBatch(start + 50);
+        }).catch(function(){
+          failed = "internet connect nahi hua.";
+          sendBatch(payload.length);
+        });
+      }
+      sendBatch(0);
+    });
+
+    pdfSetStatus(fileName + " — preview ready hai. Price check karke neeche Update all prices dabao. " +
+      "Abhi kuch save nahi hua hai.");
+    pdfSetProgress(null);
+    if (pdfPreviewEl.scrollIntoView){
+      pdfPreviewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  pdfFileEl.addEventListener("change", function(){
+    var file = pdfFileEl.files && pdfFileEl.files[0];
+    if (!file || pdfBusy) return;
+    var brand = priceBrand;
+    hidePriceMsg();
+    pdfPreviewData = null;
+    pdfPreviewEl.textContent = "";
+    pdfPreviewEl.classList.add("hidden");
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf"){
+      pdfSetStatus("Ye PDF file nahi lagti. Price list ki PDF file choose karo, ya PDF Muse ko chat mein bhej do.");
+      pdfFileEl.value = "";
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024){
+      pdfSetStatus("PDF bahut badi hai (25 MB se zyada). Chhoti PDF bhejo, ya ye PDF Muse ko chat mein bhej do.");
+      pdfFileEl.value = "";
+      return;
+    }
+    pdfBusy = true;
+    pdfFileBtnEl.textContent = "Reading PDF…";
+    pdfSetStatus(file.name + " padh rahe hain…");
+    pdfSetProgress(5);
+    readPriceListPdf(file).then(function(pages){
+      if (brand !== priceBrand){
+        pdfBusy = false;
+        resetPdfPreview();
+        pdfSetStatus("Brand badal gaya tha, isliye PDF cancel kar di. Sahi brand select karke PDF phir choose karo.");
+        return;
+      }
+      pdfSetStatus("Variant aur price match kar rahe hain…");
+      pdfSetProgress(90);
+      var fieldKeys = PRICE_FIELDS[brand].map(function(f){ return f.key; });
+      var result = parsePriceListText(brand, pages, PRICE_CATALOG, fieldKeys);
+      result.brand = brand;
+      pdfBusy = false;
+      pdfFileBtnEl.textContent = "Choose " + brandName(priceBrand) + " Price List PDF";
+      if (!result.rows.length){
+        pdfSetProgress(null);
+        pdfSetStatus("Is PDF se koi " + brandName(brand) + " variant price match nahi hua. " +
+          "Check karo brand sahi select hai (" + brandName(brand) + ") aur ye price list PDF hi hai. " +
+          "Phir bhi na ho to ye PDF Muse ko chat mein bhej do — Muse price update kar dega.");
+        showPriceMsg("Price list PDF se price nahi mile. PDF Muse ko chat mein bhej do.");
+        return;
+      }
+      renderPdfPreview(result, file.name);
+    }).catch(function(err){
+      pdfBusy = false;
+      pdfFileBtnEl.textContent = "Choose " + brandName(priceBrand) + " Price List PDF";
+      pdfSetProgress(null);
+      pdfSetStatus("PDF padh nahi paye" + (err && err.message ? " (" + err.message + ")" : "") +
+        ". Internet check karke phir try karo. Phir bhi na ho to ye PDF Muse ko chat mein bhej do — " +
+        "Muse saare price update kar dega.");
+      showPriceMsg("Price list PDF read nahi hui. PDF Muse ko chat mein bhej do.");
+    }).then(function(){
+      pdfFileEl.value = "";
+    });
+  });
+
+  /* test hook: lets the parser be checked with sample price-list text */
+  window.__hqPricePdf = { parse: parsePriceListText };
+
+  function resetPricePanel(){
+    priceOpen = false;
+    priceBodyEl.classList.add("hidden");
+    priceToggleBtn.textContent = "₹ Update Price";
+    priceToggleBtn.setAttribute("aria-expanded", "false");
+    priceOverrides = [];
+    priceState = "idle";
+    hidePriceMsg();
+    priceSetupEl.classList.add("hidden");
+    resetPriceDeleteConfirm();
+    pdfBusy = false;
+    setPriceBrand("hyundai");
+    renderSavedOverrides();
+    updatePriceSummary();
+  }
+
+  /* build the form now so the panel is ready the moment it opens */
+  setPriceBrand("hyundai");
+  renderSavedOverrides();
+  updatePriceSummary();
 
   /* ---------- start ---------- */
   updateDealerUI();

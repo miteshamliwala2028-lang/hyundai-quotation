@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Hyundai Quote">
 <title>Hyundai Quick Quote</title>
-<meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items (any row set to No is left out of the PDF/JPG/WhatsApp text/compare/quote-list output entirely, with no '-' row), EMI compare (3/5/7 years with down-payment slider), running cost for the selected car's fuel only, Add to quote list (up to 3 variants) for a full side-by-side price compare table on screen and in the PDF, and a two-variant compare with a Share compare PDF button (full price table, difference and extra features); the full price compare is also added to the quote PDF when a second variant is chosen. Easy Layout: Step 1 choose model, Step 2 choose variant with fast fuel and Manual/Automatic filter chips, variant search, Price low-to-high or Name sort, compact rows, variant count, recently used variant pinned on top marked Recent and the selected variant highlighted, Step 3 price with sticky Final On-Road, PDF / JPG format toggle and WhatsApp / Download buttons in the chosen format; extra boxes stay closed until tapped. Prices can be updated from Admin (Supabase price_overrides, brand=hyundai) without uploading a new file; last fetched prices are cached on the phone for offline use and prices edited on the phone still win. Dealer (Monarch/Navjivan/Ganesh) comes from the ?dealer= link; the Settings dealer selector and header Dealer line show only to admin (admin login token or ?admin=1), never to normal users; the dealer name still comes on the PDF/JPG/WhatsApp title and Admin saving. Separate Accessories tab (own button beside Quotation) with Hyundai Mobis genuine accessories price lists for 10 models (Grand i10 Nios, Aura, i20, Verna, Venue, Bayon, Creta E, Creta S/SX, Creta Electric, Alcazar; 490 items, MRP with labour): model buttons, search, tick items with prices, selected count and total in a sticky bottom bar, discount and final total, clear selection, Share/Download PDF or JPG accessories list with dealer name, model, items and total, WhatsApp text, a Mobis Genuine Accessories website link, and Mobis product thumbnail photos beside matched items (468 of 490; clean placeholder icon where no photo matches), category filter chips (All / Seat Cover / Mat / Garnish / Dashcam / Cover / Cushion and more, from item names) with bigger Seat Cover photo cards for every Mobis seat cover design of the selected model (design name, real photo, price-list price), tap any photo for a full-HD lightbox (name, price, tick button; HD originals in assets/acc-hd, list thumbnails stay small), and an 'Add image in PDF/JPG: Yes/No' toggle (default Yes, remembered) that includes item photos in the shared list or keeps it text/price only. Accessories are separate and never change the quotation total. The name typed in Your details for PDF is saved automatically with each quotation for Admin (maker_name column when present, otherwise a 'Made by: name' line appended to the saved quote text) and with live presence, with no extra name box or popup; location saving is unchanged, so a Piplod quotation shows its location and who made it. Once a name is typed in Your details it is remembered permanently on that device (hq_maker_name, separate from the Your details box) and included in every future quotation and presence beat even if the box is later cleared or not typed that time; typing a new name updates the remembered maker name.">
+<meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items (any row set to No is left out of the PDF/JPG/WhatsApp text/compare/quote-list output entirely, with no '-' row), EMI compare (3/5/7 years with down-payment slider), running cost for the selected car's fuel only, Add to quote list (up to 3 variants) for a full side-by-side price compare table on screen and in the PDF, and a two-variant compare with a Share compare PDF button (full price table, difference and extra features); the full price compare is also added to the quote PDF when a second variant is chosen. Easy Layout: Step 1 choose model, Step 2 choose variant with fast fuel and Manual/Automatic filter chips, variant search, Price low-to-high or Name sort, compact rows, variant count, recently used variant pinned on top marked Recent and the selected variant highlighted, Step 3 price with sticky Final On-Road, PDF / JPG format toggle and WhatsApp / Download buttons in the chosen format; extra boxes stay closed until tapped. Prices can be updated from Admin (Supabase price_overrides, brand=hyundai) without uploading a new file; last fetched prices are cached on the phone for offline use and prices edited on the phone still win. Dealer (Monarch/Navjivan/Ganesh) comes from the ?dealer= link; the Settings dealer selector and header Dealer line show only to admin (admin login token or ?admin=1), never to normal users; the dealer name still comes on the PDF/JPG/WhatsApp title and Admin saving. Separate Accessories tab (own button beside Quotation) with Hyundai Mobis genuine accessories price lists for 10 models (Grand i10 Nios, Aura, i20, Verna, Venue, Bayon, Creta E, Creta S/SX, Creta Electric, Alcazar; 490 items, MRP with labour): model buttons, search, tick items with prices, selected count and total in a sticky bottom bar, discount and final total, clear selection, Share/Download PDF or JPG accessories list with dealer name, model, items and total, WhatsApp text, a Mobis Genuine Accessories website link, and Mobis product thumbnail photos beside matched items (468 of 490; clean placeholder icon where no photo matches), category filter chips (All / Seat Cover / Mat / Garnish / Dashcam / Cover / Cushion and more, from item names) with bigger Seat Cover photo cards for every Mobis seat cover design of the selected model (design name, real photo, price-list price), tap any photo for a full-HD lightbox (name, price, tick button; HD originals in assets/acc-hd, list thumbnails stay small), and an 'Add image in PDF/JPG: Yes/No' toggle (default Yes, remembered) that includes item photos in the shared list or keeps it text/price only. Accessories are separate and never change the quotation total. The name typed in Your details for PDF is saved automatically with each quotation for Admin (maker_name column when present, otherwise a 'Made by: name' line appended to the saved quote text) and with live presence, with no extra name box or popup; location saving is unchanged, so a Piplod quotation shows its location and who made it. Once a name is typed in Your details it is remembered permanently on that device (hq_maker_name, separate from the Your details box) and included in every future quotation and presence beat even if the box is later cleared or not typed that time; typing a new name updates the remembered maker name. Admin saving happens only on actual share/download/send (WhatsApp PDF/JPG, Download, Send text, Share quote, Share compare) after it completes; filling, editing, selecting, add-to-list, opening the PDF preview/print view and cancelling the share sheet save nothing, and the same quote within 2 minutes is deduped to one Admin row.">
 <style>
 :root{--bg:#f5f7fa;--fg:#14202e;--mut:#6b7785;--card:#fff;--line:#e3e8ee;--navy:#002c5f;--inp:#fff;--inpfg:#002c5f;--rowa:#e8f1fb;--tot:#d4e4f7;--rowb:#eff2f6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#0f141b;--fg:#e8eef5;--mut:#93a0b0;--card:#1a222d;--line:#2b3644;--navy:#4d86e8;--inp:#1f2a38;--inpfg:#9cc2ff;--rowa:#1d3050;--tot:#27406a;--rowb:#222d3b;color-scheme:dark}
@@ -874,7 +874,7 @@ document.addEventListener('input',e=>{const id=e.target.id;
  if(/^rc(Km|PP|PM|DP|DM|CP|CM|EP|EM)$/.test(id))saveRun();
  if(cur&&/^v\d+$/.test(id))savePrices();if(cur)calc()});
 document.addEventListener('click',e=>{if(handleNew(e))return;if(e.target.closest('#dla')){e.preventDefault();downloadPdf();return}const b=e.target.closest('.sw button');if(b){o[b.parentNode.dataset.k]=+b.dataset.v;calc();return}
- if(e.target.closest('#opa')||e.target.id==='pr'){e.preventDefault();if(cur){const m=mk();logQuote(m);quoteOut(m).then(out=>{const u=URL.createObjectURL(out.blob);if(!window.open(u,'_blank')){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}msg(out.word+' opened in a new tab. Use Share or Print there to print / save it.')}).catch(()=>msg(fmtWord()+' could not be made. Please try again.'))}return}if(e.target.id==='sh')share();if(e.target.id==='wa')waShare();if(e.target.id==='waDirect')waDirect();});
+ if(e.target.closest('#opa')||e.target.id==='pr'){e.preventDefault();if(cur){const m=mk();/* open/preview/print only - NOT saved to Admin; only actual share/download/send saves */quoteOut(m).then(out=>{const u=URL.createObjectURL(out.blob);if(!window.open(u,'_blank')){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}msg(out.word+' opened in a new tab. Use Share or Print there to print / save it.')}).catch(()=>msg(fmtWord()+' could not be made. Please try again.'))}return}if(e.target.id==='sh')share();if(e.target.id==='wa')waShare();if(e.target.id==='waDirect')waDirect();});
 document.addEventListener('keydown',e=>{if(e.target.id==='wn'&&e.key==='Enter'){e.preventDefault();waDirect()}if(e.key==='Escape'&&$('ov').classList.contains('open')){$('ov').classList.remove('open');if(window.setEasyStep)setEasyStep(window.__prevStep||(cur?3:1))}});
 const COL={g:[.91,.945,.984],o:[.91,.945,.984],b:[1,1,1],y:[.831,.894,.969],gr:[.937,.949,.965],dg:[0,.173,.373]};
 function pdfOld(d){
@@ -933,7 +933,12 @@ function mk(){const items=quoteItems(),P=x=>x?'Rs '+N(x):'-';
  return{d,tx:tx.join('\n'),name};
 }
 // ---- quotation record (Supabase): fire-and-forget, never blocks PDF/WhatsApp sharing.
-// One row per shared/downloaded/sent quotation. Customer WhatsApp number is never sent.
+// One row per shared/downloaded/sent quotation ONLY: logQuote is called
+// after an actual WhatsApp PDF/JPG share, Download, Send text, Share quote
+// or Share compare completes. Filling, editing, selecting a variant,
+// add-to-list, opening the PDF preview/print view, or cancelling the share
+// sheet saves NOTHING to Admin. Same quote again within 2 minutes is
+// deduped to one row. Customer WhatsApp number is never sent.
 // Maker name: taken automatically from the name typed in "Your details for PDF"
 // - no extra name box and no popup, ever. Once typed, the name is remembered
 // permanently on that device in localStorage (hq_maker_name, separate from the
@@ -1131,11 +1136,14 @@ function logQuote(m){try{
 function refresh(){if(!cur||!$('dla'))return;try{const m=mk(),s=pdfBuild(m.d);
  const da=$('dla');da.href='data:application/pdf;base64,'+btoa(s);da.download=m.name;
  if(_u)URL.revokeObjectURL(_u);_u=URL.createObjectURL(new Blob([s],{type:'application/pdf'}));$('opa').href=_u;$('st').textContent=''}catch(er){$('st').textContent='PDF could not be made: '+er.message}}
-async function downloadPdf(){if(!cur)return;const m=mk();logQuote(m);const out=await quoteOut(m);
- if(navigator.canShare&&navigator.canShare({files:[out.file]})){try{await navigator.share({files:[out.file]});return}catch(er){if(er.name==='AbortError')return}}
+async function downloadPdf(){if(!cur)return;const m=mk();const out=await quoteOut(m);
+ // Save to Admin only after the download/share actually happens - a
+ // cancelled share sheet (AbortError) saves nothing.
+ if(navigator.canShare&&navigator.canShare({files:[out.file]})){try{await navigator.share({files:[out.file]});logQuote(m);return}catch(er){if(er.name==='AbortError')return}}
  const url=URL.createObjectURL(out.blob);
- if(out.word==='JPG'){const a=document.createElement('a');a.href=url;a.download=out.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('st').textContent='JPG image downloaded. Attach it in WhatsApp (paperclip or + button) and send.';return}
+ if(out.word==='JPG'){const a=document.createElement('a');a.href=url;a.download=out.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);logQuote(m);$('st').textContent='JPG image downloaded. Attach it in WhatsApp (paperclip or + button) and send.';return}
  if(!window.open(url,'_blank')){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+ logQuote(m);
  $('st').textContent='PDF opened. Tap the Share icon at the bottom, then Save to Files (or Print).'}
 function wnum(){let n=($('wn').value||'').replace(/\D/g,'');if(n.length===11&&n[0]==='0')n=n.slice(1);if(n.length===10)n='91'+n;return n}
 function waValidNum(){const raw=($('wn').value||'').trim();let n=raw.replace(/\D/g,'');
@@ -1154,15 +1162,20 @@ async function waShare(){if(!cur)return;const wm=$('waMsg'),wnEl=$('wn');let num
  if(wnEl&&wnEl.value.trim()){const v=waValidNum();if(v.err){const ws=$('waSec');if(ws)ws.open=true;if(wm){wm.textContent=v.err;wm.classList.add('err')}msg(v.err);wnEl.focus();return}num=v.num}
  const hint=num?'Send to: +'+num+' – in the share sheet tap WhatsApp, then pick this customer chat.':'In the share sheet tap WhatsApp, then pick the customer chat.';
  if(wm){wm.textContent=hint;wm.classList.remove('err')}msg(hint);
- const m=mk();logQuote(m);const out=await quoteOut(m);
- try{if(navigator.canShare&&navigator.canShare({files:[out.file]})){await navigator.share({files:[out.file]});if(wm)wm.textContent=num?out.word+' shared via share sheet for customer +'+num+'.':out.word+' shared via share sheet.';return}}catch(er){if(er.name==='AbortError'){if(wm)wm.textContent=hint;return}}
+ const m=mk();const out=await quoteOut(m);
+ // Save to Admin only after the WhatsApp share/download actually happens -
+ // a cancelled share sheet (AbortError) saves nothing.
+ try{if(navigator.canShare&&navigator.canShare({files:[out.file]})){await navigator.share({files:[out.file]});logQuote(m);if(wm)wm.textContent=num?out.word+' shared via share sheet for customer +'+num+'.':out.word+' shared via share sheet.';return}}catch(er){if(er.name==='AbortError'){if(wm)wm.textContent=hint;return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;document.body.appendChild(a);a.click();a.remove();
+ logQuote(m);
  if(num)window.open('https://wa.me/'+num,'_blank');
  const done=out.word+(out.word==='JPG'?' image':'')+' downloaded. In WhatsApp'+(num?' chat of +'+num:'')+', attach the '+(out.word==='JPG'?'image':'PDF')+' from Downloads (paperclip or + button) and send.';
  if(wm){wm.textContent=done;wm.classList.remove('err')}$('st').textContent=done}
-async function share(){if(!cur)return;const m=mk();logQuote(m);const out=await quoteOut(m);
- try{if(navigator.canShare&&navigator.canShare({files:[out.file]})){await navigator.share({files:[out.file]});return}}catch(er){if(er.name==='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(out.word+(out.word==='JPG'?' image':'')+' downloaded. Attach it in WhatsApp (paperclip or + button) and send.')}
+async function share(){if(!cur)return;const m=mk();const out=await quoteOut(m);
+ // Save to Admin only after the share/download actually happens - a
+ // cancelled share sheet (AbortError) saves nothing.
+ try{if(navigator.canShare&&navigator.canShare({files:[out.file]})){await navigator.share({files:[out.file]});logQuote(m);return}}catch(er){if(er.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);logQuote(m);msg(out.word+(out.word==='JPG'?' image':'')+' downloaded. Attach it in WhatsApp (paperclip or + button) and send.')}
 renderDealer();
 
 // ===== v4 additions =====
@@ -1733,14 +1746,16 @@ function cmpPdfBuild(d){
  o2+='xref\n0 '+Np+'\n0000000000 65535 f \n'+off.map(q=>String(q).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+Np+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
  return o2}
 async function shareCompare(){if(!cur||!cmp){msg('Choose a second variant first, then tap Share compare '+fmtWord()+'.');return}
- const cd=cmpData();if(!cd)return;logQuote();
+ const cd=cmpData();if(!cd)return;
  const date=new Date().toLocaleDateString('en-IN');
  const d={date,seller:youDetails().seller,contact:youDetails().contact,ht:true,hc:true,...cd};
  const word=fmtWord(),blob=isJpg()?await compareJpgBlob(d):new Blob([cmpPdfBuild(d)],{type:'application/pdf'});
  const name=('Compare_'+cd.nameA+'_vs_'+cd.nameB+'_'+date).replace(/[^A-Za-z0-9]+/g,'_')+(word==='JPG'?'.jpg':'.pdf');
  const file=new File([blob],name,{type:word==='JPG'?'image/jpeg':'application/pdf'});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(er){if(er.name==='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ // Save to Admin only after the compare share/download actually happens -
+ // a cancelled share sheet (AbortError) saves nothing.
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});logQuote();return}}catch(er){if(er.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);logQuote();
  msg('Compare '+word+(word==='JPG'?' image':'')+' downloaded. Attach it in WhatsApp (paperclip or + button) and send.')}
 function renderFeat(){const b=$('featBox');if(!cur||!b)return;
  const q=($('featQ')?$('featQ').value:'').trim().toLowerCase();

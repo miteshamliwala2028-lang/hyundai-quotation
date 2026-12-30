@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Hyundai Quote">
 <title>Hyundai Quick Quote</title>
-<meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items (any row set to No is left out of the PDF/JPG/WhatsApp text/compare/quote-list output entirely, with no '-' row), EMI compare (3/5/7 years with down-payment slider), running cost for the selected car's fuel only, Add to quote list (up to 3 variants) for a full side-by-side price compare table on screen and in the PDF, and a two-variant compare with a Share compare PDF button (full price table, difference and extra features); the full price compare is also added to the quote PDF when a second variant is chosen. Easy Layout: Step 1 choose model, Step 2 choose variant with fast fuel and Manual/Automatic filter chips, variant search, Price low-to-high or Name sort, compact rows, variant count, recently used variant pinned on top marked Recent and the selected variant highlighted, Step 3 price with sticky Final On-Road, PDF / JPG format toggle and WhatsApp / Download buttons in the chosen format; extra boxes stay closed until tapped. Prices can be updated from Admin (Supabase price_overrides, brand=hyundai) without uploading a new file; last fetched prices are cached on the phone for offline use and prices edited on the phone still win. Dealer (Monarch/Navjivan/Ganesh) comes from the ?dealer= link; the Settings dealer selector and header Dealer line show only to admin (admin login token or ?admin=1), never to normal users; the dealer name still comes on the PDF/JPG/WhatsApp title and Admin saving. Separate Accessories tab (own button beside Quotation) with Hyundai Mobis genuine accessories price lists for 10 models (Grand i10 Nios, Aura, i20, Verna, Venue, Bayon, Creta E, Creta S/SX, Creta Electric, Alcazar; 490 items, MRP with labour): model buttons, search, tick items with prices, selected count and total in a sticky bottom bar, discount and final total, clear selection, Share/Download PDF or JPG accessories list with dealer name, model, items and total, WhatsApp text, a Mobis Genuine Accessories website link, and Mobis product thumbnail photos beside matched items (468 of 490; clean placeholder icon where no photo matches), category filter chips (All / Seat Cover / Mat / Garnish / Dashcam / Cover / Cushion and more, from item names) with bigger Seat Cover photo cards for every Mobis seat cover design of the selected model (design name, real photo, price-list price), tap any photo for a full-HD lightbox (name, price, tick button; HD originals in assets/acc-hd, list thumbnails stay small), and an 'Add image in PDF/JPG: Yes/No' toggle (default Yes, remembered) that includes item photos in the shared list or keeps it text/price only. Accessories are separate and never change the quotation total.">
+<meta name="claude:search" content="Car price quotation tool for a Hyundai dealership price list dated 01-12-2026. Tap Select variant, search a model such as Venue or Creta, pick a variant and the on-road quotation block fills in with colour, offer, discount, optional items (any row set to No is left out of the PDF/JPG/WhatsApp text/compare/quote-list output entirely, with no '-' row), EMI compare (3/5/7 years with down-payment slider), running cost for the selected car's fuel only, Add to quote list (up to 3 variants) for a full side-by-side price compare table on screen and in the PDF, and a two-variant compare with a Share compare PDF button (full price table, difference and extra features); the full price compare is also added to the quote PDF when a second variant is chosen. Easy Layout: Step 1 choose model, Step 2 choose variant with fast fuel and Manual/Automatic filter chips, variant search, Price low-to-high or Name sort, compact rows, variant count, recently used variant pinned on top marked Recent and the selected variant highlighted, Step 3 price with sticky Final On-Road, PDF / JPG format toggle and WhatsApp / Download buttons in the chosen format; extra boxes stay closed until tapped. Prices can be updated from Admin (Supabase price_overrides, brand=hyundai) without uploading a new file; last fetched prices are cached on the phone for offline use and prices edited on the phone still win. Dealer (Monarch/Navjivan/Ganesh) comes from the ?dealer= link; the Settings dealer selector and header Dealer line show only to admin (admin login token or ?admin=1), never to normal users; the dealer name still comes on the PDF/JPG/WhatsApp title and Admin saving. Separate Accessories tab (own button beside Quotation) with Hyundai Mobis genuine accessories price lists for 10 models (Grand i10 Nios, Aura, i20, Verna, Venue, Bayon, Creta E, Creta S/SX, Creta Electric, Alcazar; 490 items, MRP with labour): model buttons, search, tick items with prices, selected count and total in a sticky bottom bar, discount and final total, clear selection, Share/Download PDF or JPG accessories list with dealer name, model, items and total, WhatsApp text, a Mobis Genuine Accessories website link, and Mobis product thumbnail photos beside matched items (468 of 490; clean placeholder icon where no photo matches), category filter chips (All / Seat Cover / Mat / Garnish / Dashcam / Cover / Cushion and more, from item names) with bigger Seat Cover photo cards for every Mobis seat cover design of the selected model (design name, real photo, price-list price), tap any photo for a full-HD lightbox (name, price, tick button; HD originals in assets/acc-hd, list thumbnails stay small), and an 'Add image in PDF/JPG: Yes/No' toggle (default Yes, remembered) that includes item photos in the shared list or keeps it text/price only. Accessories are separate and never change the quotation total. The name typed in Your details for PDF is saved automatically with each quotation for Admin (maker_name column when present, otherwise a 'Made by: name' line appended to the saved quote text) and with live presence, with no extra name box or popup; location saving is unchanged, so a Piplod quotation shows its location and who made it. Once a name is typed in Your details it is remembered permanently on that device (hq_maker_name, separate from the Your details box) and included in every future quotation and presence beat even if the box is later cleared or not typed that time; typing a new name updates the remembered maker name.">
 <style>
 :root{--bg:#f5f7fa;--fg:#14202e;--mut:#6b7785;--card:#fff;--line:#e3e8ee;--navy:#002c5f;--inp:#fff;--inpfg:#002c5f;--rowa:#e8f1fb;--tot:#d4e4f7;--rowb:#eff2f6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#0f141b;--fg:#e8eef5;--mut:#93a0b0;--card:#1a222d;--line:#2b3644;--navy:#4d86e8;--inp:#1f2a38;--inpfg:#9cc2ff;--rowa:#1d3050;--tot:#27406a;--rowb:#222d3b;color-scheme:dark}
@@ -903,7 +903,15 @@ function fromLine(seller,contact,ph,sep){const p=[];if(seller)p.push('From: '+se
 let _youMem=null;
 function youDetails(){const n=$('youName'),p=$('youPhone');return{seller:n?n.value.trim():'',contact:p?p.value.trim():''}}
 function youPreview(){const pv=$('youPrev');if(!pv)return;const d=youDetails(),fl=fromLine(d.seller,d.contact);pv.textContent=fl?'PDF mein dikhega: '+fl:'';pv.style.display=fl?'':'none'}
-function saveYou(){_youMem=youDetails();try{localStorage.setItem('hq_you',JSON.stringify(_youMem))}catch(e){}youPreview()}
+let _youBeatT=null;
+function saveYou(){_youMem=youDetails();try{localStorage.setItem('hq_you',JSON.stringify(_youMem))}catch(e){}
+ // A typed name also becomes the device's permanent maker name for Admin.
+ // Clearing the box (empty name) does NOT clear the remembered maker name.
+ if(_youMem.seller&&typeof rememberMaker==='function')rememberMaker(_youMem.seller);
+ youPreview();
+ // Let Admin's live list pick up the typed name soon, not only on the
+ // next 30s heartbeat. Debounced so typing does not send a beat per keystroke.
+ try{clearTimeout(_youBeatT);_youBeatT=setTimeout(()=>{if(typeof presenceBeat==='function')presenceBeat()},2000)}catch(e){}}
 function restoreYou(){let sv=_youMem;if(!sv){try{sv=JSON.parse(localStorage.getItem('hq_you'))}catch(e){}}const n=$('youName'),p=$('youPhone');if(n)n.value=(sv&&sv.seller)||'';if(p)p.value=(sv&&sv.contact)||'';youPreview()}
 let _u=null;
 function mk(){const items=quoteItems(),P=x=>x?'Rs '+N(x):'-';
@@ -926,7 +934,31 @@ function mk(){const items=quoteItems(),P=x=>x?'Rs '+N(x):'-';
 }
 // ---- quotation record (Supabase): fire-and-forget, never blocks PDF/WhatsApp sharing.
 // One row per shared/downloaded/sent quotation. Customer WhatsApp number is never sent.
+// Maker name: taken automatically from the name typed in "Your details for PDF"
+// - no extra name box and no popup, ever. Once typed, the name is remembered
+// permanently on that device in localStorage (hq_maker_name, separate from the
+// Your details box), so every future quotation and presence beat includes it
+// even if the box is later cleared or not typed that time; typing a new name
+// updates the remembered maker name. It is saved as maker_name when that column
+// exists; if the insert is rejected (column not created yet) the row is saved
+// again without maker_name and with a "Made by: name" line appended to the
+// saved quote_text, so Admin can still see who made the quotation. The
+// placeholder example name is never used: only a name the person actually
+// typed counts. Location saving is unchanged.
 const SB_URL='https://rsusurcmbmsoyybswauz.supabase.co',SB_KEY='sb_publishable_j25Orxi9ykki3m3l_cLuyw_486hXTvW';
+function rememberMaker(name){const n=String(name||'').trim().slice(0,80);
+ if(n)try{if(localStorage.getItem('hq_maker_name')!==n)localStorage.setItem('hq_maker_name',n)}catch(e){}
+ return n}
+function makerName(){try{
+ const el=$('youName');
+ const typed=el?(el.value||'').trim().slice(0,80):''; // typed value only, never the placeholder
+ if(typed)return rememberMaker(typed); // newest typed name wins and is remembered
+ const saved=(localStorage.getItem('hq_maker_name')||'').trim().slice(0,80);
+ if(saved)return saved; // permanent device maker name, even if the box was cleared
+ if(_youMem&&_youMem.seller)return rememberMaker(_youMem.seller);
+ const sv=JSON.parse(localStorage.getItem('hq_you')); // name typed before this remembering existed
+ return sv&&sv.seller?rememberMaker(sv.seller):'';
+}catch(e){return ''}}
 let _lastLogKey='',_lastLogTs=0;
 function deviceId(){try{let d=localStorage.getItem('hq_device');if(!d){d='d-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('hq_device',d)}return d}catch(e){return ''}}
 // Location of the person making the quotation, fetched quietly in the background.
@@ -1028,10 +1060,21 @@ function presenceBeat(){try{
  ensureLocation();
  let id=deviceId();
  if(!id){if(!_presenceMemId)_presenceMemId='d-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);id=_presenceMemId}
- const body={device_id:id,last_seen:new Date().toISOString(),dealer:DEALER_KEY};
+ // maker_name: the device's remembered maker name (typed once in Your
+ // details, kept permanently), so Admin's live list shows who is using the
+ // app even if the box is cleared or not typed this time. null only when no
+ // name has ever been typed on this device.
+ const body={device_id:id,last_seen:new Date().toISOString(),dealer:DEALER_KEY,maker_name:makerName()||null};
  if(_loc&&_loc.location)body.location=_loc.location;
  const beat=b=>fetch(SB_URL+'/rest/v1/app_presence?on_conflict=device_id',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(b)});
- beat(body).then(r=>{if(r.ok)return;const b2=Object.assign({},body);delete b2.location;return beat(b2).then(r2=>{if(r2.ok)return;const b3=Object.assign({},b2);delete b3.dealer;return beat(b3)})}).catch(()=>{});
+ const drop=(b,keys)=>{const c=Object.assign({},b);keys.forEach(k=>delete c[k]);return c};
+ // Optional columns (maker_name/location/dealer) may not exist yet: retry
+ // dropping them in turn - maker_name first, so location still saves when only
+ // the maker_name column is missing - until the heartbeat lands.
+ const variants=[body,drop(body,['maker_name']),drop(body,['location']),drop(body,['maker_name','location']),drop(body,['maker_name','location','dealer'])];
+ const seen={},uniq=variants.filter(b=>{const k=JSON.stringify(b);if(seen[k])return false;seen[k]=1;return true});
+ const tryBeat=i=>beat(uniq[i]).then(r=>{if(r.ok||i+1>=uniq.length)return;return tryBeat(i+1)});
+ tryBeat(0).catch(()=>{});
 }catch(e){}}
 presenceBeat();
 setInterval(presenceBeat,30000);
@@ -1046,7 +1089,9 @@ function logQuote(m){try{
  const cs=items.map(calcItem);
  const sum=f=>cs.reduce((a,c)=>a+(f(c)||0),0);
  const join=f=>items.map(f).filter(Boolean).join(' + ');
+ const maker=makerName();
  const base={model:join(it=>it.v[0]),variant:join(it=>lab(it.v)),fuel:join(it=>it.v[2]),colour:join(it=>it.col||''),registration:items[0].reg||'',ex_showroom:sum(c=>c.vals[0][1]),total_price:sum(c=>c.total),consumer_offer:sum(c=>c.off),discount:sum(c=>c.dis),final_price:sum(c=>c.final),quote_text:tx,device_id:deviceId(),dealer:DEALER_KEY};
+ if(maker)base.maker_name=maker;
  const post=r=>fetch(SB_URL+'/rest/v1/quotations',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)});
  let saved=false;
  const save=()=>{if(saved)return;saved=true;try{
@@ -1054,17 +1099,24 @@ function logQuote(m){try{
   // IP-lookup coordinates are never saved - they can be kilometres off.
   const freshGps=_loc&&_loc.gps&&_loc.latitude!=null&&_loc.longitude!=null&&Date.now()-_gpsTs<300000;
   const row=Object.assign({},base,{location:(_loc&&_loc.location)||null,latitude:freshGps?_loc.latitude:null,longitude:freshGps?_loc.longitude:null});
-  post(row).then(r=>{
-    if(r.ok)return;
-    // location/dealer columns may not exist yet: save again without them (dealer kept
-    // first, dropped only if needed) so the quotation is never lost
-    const r2=Object.assign({},row);delete r2.location;delete r2.latitude;delete r2.longitude;
-    return post(r2).then(r3=>{
-     if(r3.ok)return;
-     const r4=Object.assign({},r2);delete r4.dealer;
-     return post(r4).then(r5=>{if(!r5.ok&&_lastLogKey===tx)_lastLogKey=''});
-    });
-   }).catch(()=>{if(_lastLogKey===tx)_lastLogKey=''});
+  // maker_name/location/dealer columns may not exist yet: save again dropping
+  // them in turn so the quotation is never lost. Dropping maker_name appends
+  // "Made by: name" to the saved quote_text instead, so Admin still sees who
+  // made it; maker_name is dropped first, so the Piplod location still saves
+  // when only the maker_name column is missing.
+  const variant=(dropMaker,dropLoc,dropDealer)=>{const r=Object.assign({},row);
+   if(dropMaker){delete r.maker_name;if(maker)r.quote_text=tx+(tx?'\n':'')+'Made by: '+maker}
+   if(dropLoc){delete r.location;delete r.latitude;delete r.longitude}
+   if(dropDealer)delete r.dealer;
+   return r};
+  const attempts=[variant(false,false,false),variant(true,false,false),variant(false,true,false),variant(true,true,false),variant(true,true,true)];
+  const seen={},uniq=attempts.filter(r=>{const k=JSON.stringify(r);if(seen[k])return false;seen[k]=1;return true});
+  const trySave=i=>post(uniq[i]).then(r=>{
+   if(r.ok)return;
+   if(i+1<uniq.length)return trySave(i+1);
+   if(_lastLogKey===tx)_lastLogKey=''; // every attempt failed: allow a later retry
+  });
+  trySave(0).catch(()=>{if(_lastLogKey===tx)_lastLogKey=''});
  }catch(e){if(_lastLogKey===tx)_lastLogKey=''}};
  // Refresh GPS at this moment before saving, if permission is already granted.
  // This runs in the background: logQuote returns at once, so PDF/WhatsApp sharing

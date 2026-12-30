@@ -1548,7 +1548,7 @@
       var row = el("div", "live-device");
       var personName = presenceNameOf(r);
       var whereText = (personName ? "👤 " + personName + " · " : "") +
-        "📍 " + (r.location ? String(r.location) : "Location not available");
+        "📍 " + (displayLocationOf(r) || "Location not available");
       row.appendChild(el("span", "where", whereText));
       row.appendChild(el("span", "ago", agoText(r.last_seen)));
       frag.appendChild(row);
@@ -1650,6 +1650,10 @@
     /* drop a trailing phone number, e.g. "Mitesh - 9876543210" */
     t = t.replace(/\s*[-–—(]?\s*(?:\+?91[\s-]?)?[6-9]\d{9}\)?\s*$/, "").trim();
     t = t.replace(/[\s.,:;-]+$/, "").trim();
+    /* drop a leftover phone label, e.g. "Affan Mansuri Ph" left from
+       "Affan Mansuri Ph: 9876543210" once the number is removed */
+    t = t.replace(/\s*[-–—(]?\s*\bPh\.?\)?\s*$/i, "").trim();
+    t = t.replace(/[\s.,:;-]+$/, "").trim();
     if (t.length < 2 || t.length > 60) return "";
     if (/₹|https?:|www\.|@/i.test(t)) return "";
     if (/^\d+$/.test(t)) return "";
@@ -1699,14 +1703,44 @@
   }
 
   /* ---------- Piplod / Surat location filter ---------- */
-  /* Piplod matches only when the saved location text itself says Piplod.
-     Piplod is part of Surat, so a Piplod quotation also counts as Surat. */
+  /* A quotation is Piplod when the saved location text says Piplod, OR
+     when its saved GPS point is within 2 km of Piplod centre
+     (21.160, 72.778) — the saved city text alone usually only says
+     "Surat", which is why Piplod showed 0. A city-only row with no GPS
+     cannot be placed in Piplod, so it stays Surat. Piplod is part of
+     Surat, so a Piplod quotation also counts as Surat. */
+  function distanceKm(lat1, lng1, lat2, lng2){
+    var toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad;
+    var dLng = (lng2 - lng1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  function isPiplodByGps(q){
+    var c = coordsOf(q);
+    if (!c) return false;
+    return distanceKm(c.lat, c.lng, 21.160, 72.778) <= 2;
+  }
   function isPiplod(q){
-    return locationTextOf(q).toLowerCase().indexOf("piplod") !== -1;
+    return locationTextOf(q).toLowerCase().indexOf("piplod") !== -1 ||
+           isPiplodByGps(q);
   }
   function isSurat(q){
     var t = locationTextOf(q).toLowerCase();
-    return t.indexOf("surat") !== -1 || t.indexOf("piplod") !== -1;
+    return t.indexOf("surat") !== -1 || isPiplod(q);
+  }
+  /* Location as shown on cards, the map and the CSV: a GPS-detected
+     Piplod row is labelled Piplod even though its saved city text only
+     says "Surat" (or is just the coordinates). */
+  function displayLocationOf(q){
+    var t = locationTextOf(q);
+    if (!isPiplod(q) || /piplod/i.test(t)) return t;
+    var savedText = (q && q.location) ? String(q.location).trim() : "";
+    if (!savedText) return "Piplod, Surat" + (t ? " (" + t + ")" : "");
+    if (/surat/i.test(savedText)) return "Piplod, " + savedText;
+    return "Piplod, Surat";
   }
   function inLocationFilter(q){
     if (locationFilter === "piplod") return isPiplod(q);
@@ -1743,7 +1777,7 @@
     main.appendChild(el("div", "loc-car",
       ((q.model || brandLabelOf(q)) + " " + (q.variant || "")).trim()));
     main.appendChild(el("div", "loc-where",
-      "👤 " + makerLabelOf(q) + " · 📍 " + locationTextOf(q) +
+      "👤 " + makerLabelOf(q) + " · 📍 " + displayLocationOf(q) +
       " · " + fmtDate(q.created_at) + ", " + fmtTime(q.created_at)));
     row.appendChild(main);
     var side = el("div", "loc-side");
@@ -1788,7 +1822,7 @@
         disc > 0 ? money(disc) : "No discount"));
       item.appendChild(discRow);
 
-      item.appendChild(el("div", "qp-where", "📍 " + locationTextOf(q)));
+      item.appendChild(el("div", "qp-where", "📍 " + displayLocationOf(q)));
       var c = coordsOf(q);
       if (c){
         var open = el("a", "qp-open", "Open in Maps ↗");
@@ -1957,6 +1991,7 @@
   function matches(q, term){
     if (!term) return true;
     var hay = [q.model, q.variant, q.fuel, q.colour, q.location,
+               displayLocationOf(q),
                q.registration, dealerLabel(dealerKeyOf(q)),
                makerLabelOf(q), isPiplod(q) ? "Piplod" : "",
                isSurat(q) ? "Surat" : ""]
@@ -2273,7 +2308,7 @@
         q.fuel || "", q.colour || "", q.registration || "",
         csvNum(q.ex_showroom), csvNum(q.total_price),
         csvNum(q.consumer_offer), csvNum(q.discount),
-        totalDiscount(q), csvNum(q.final_price), locationTextOf(q)
+        totalDiscount(q), csvNum(q.final_price), displayLocationOf(q)
       ]);
     });
     var csv = "\ufeff" + rows.map(function(r){
@@ -2476,7 +2511,7 @@
     if (q.location || coords){
       var loc = el("div", "loc");
       loc.appendChild(el("span", "loc-label", "Location"));
-      var locText = locationTextOf(q);
+      var locText = displayLocationOf(q);
       if (coords){
         var mapLink = el("a", "loc-link", "📍 " + locText);
         mapLink.href = "https://www.google.com/maps?q=" + coords.lat + "," + coords.lng;
